@@ -1,0 +1,376 @@
+WEBVTT
+
+00:00:17.690 --> 00:00:33.865
+Nine papers today, and I have led with the one that matters most for a technical governance reader: a position paper from R I S E in Sweden on how anyone should test whether a trained model can be called anonymous under the European Data Protection Board's new guidelines.
+
+00:00:33.865 --> 00:00:51.740
+After that come two papers worth your attention: Spec2Weights, on proving that a network written by a language model is exact in the arithmetic it really runs in, and a controlled comparison showing that two families of world model differ sharply in whether their uncertainty signal can notice anything at all.
+
+00:00:51.740 --> 00:01:06.040
+Then a Dutch workshop report on running academic language models, a honeypot paper, a sparse autoencoder paper, a defence of context in data centre impact claims, a trading agent, and a fair division result about chores.
+
+00:01:11.860 --> 00:01:30.485
+The lead paper is Model Weights, Airlocks and Sandboxes: a call for technical validation of re-identification tests under the E D P B anonymisation guidelines. It is a position paper, from Rickard Brännvall and colleagues at R I S E Research Institutes of Sweden. There are no new experiments.
+
+00:01:30.485 --> 00:01:34.610
+The argument is about what a negative test result is worth.
+
+00:01:35.260 --> 00:01:51.760
+The setting is the E D P B's Guidelines zero two of twenty twenty-six on anonymisation, published for consultation on the seventh of July. They bring A I models into scope, treating a model as aggregated data from which inferences can be drawn by querying or prompting.
+
+00:01:51.760 --> 00:02:06.110
+They ask for testing to be documented, and they describe a comparison for whether an inference relies on an individual's data: take one version of the data produced with the individual's records and one without, and ask whether the inference changes.
+
+00:02:06.110 --> 00:02:15.610
+What they do not say is how a re-identification test should be designed, how its uncertainty should be reported, or how the test method should be validated.
+
+00:02:15.610 --> 00:02:31.560
+The authors note that at least thirteen of the sixty-two published replies to the Board's earlier pseudonymisation consultation asked for a risk assessment methodology, and that a report for the Board on large language model privacy calls for robust testing and validation.
+
+00:02:32.210 --> 00:02:50.285
+The paper builds a framework in three parts. First, a secure processing environment: a platform where sensitive data is analysed under the operator's control, with defined roles, logging and no free import of outside data. Everything leaving it passes an output review the authors call the airlock.
+
+00:02:50.285 --> 00:03:07.835
+Because you know who is inside and what means they have, the guidelines' contextual approach, which assesses each entity's realistic means, can be applied. For a published release that anyone can obtain, the authors think the simplified approach, which ignores differences between recipients, is the natural choice.
+
+00:03:08.485 --> 00:03:25.410
+Second, five forms of release: records, aggregates, synthetic data, model weights, and a query service. Weights matter here because they can be copied and probed without limit and cannot be withdrawn. A query service can be switched off, although answers already given cannot be taken back.
+
+00:03:26.060 --> 00:03:46.485
+Third, three kinds of evidence: formal, such as differential privacy, which holds against any attacker but costs utility; empirical, from attack-based tests such as membership inference, which measure only what the chosen attack can detect; and indirect, such as training documentation and risk indicators, which are cheap but give no measurement or bound.
+
+00:03:47.135 --> 00:04:02.810
+The central claim is that a failed attack may only mean the test was weak. The paper works an example. Take a thousand training records and a membership test whose false positive rate is one in a thousand. If the model leaks nothing, you expect one flag by chance.
+
+00:04:02.810 --> 00:04:20.985
+The chance of three or more flags is eight percent, and of four or more is one point nine percent, so you need four hits before the result differs from chance at the five percent level. The authors then compute the detection limit, the smallest share of leaking records the test would catch with ninety-five percent probability.
+
+00:04:20.985 --> 00:04:38.910
+It is zero point seven seven percent, which is about seven leaking records, or four if exactly four leak. And that assumes the attack finds every leaking record. At fifty percent sensitivity the limit rises to thirteen and a half records, and at ten percent sensitivity to sixty-seven.
+
+00:04:38.910 --> 00:04:50.460
+So a result of no leakage detected on a thousand records is compatible with several individuals being exposed, while the guidelines require insignificant risk for every individual.
+
+00:04:50.460 --> 00:05:01.960
+A bigger test helps: at ten thousand records the same false positive rate needs sixteen hits, and the limit is about thirteen records, a share of only zero point one three percent.
+
+00:05:02.610 --> 00:05:06.385
+They back this with evidence that tests differ by setup.
+
+00:05:06.385 --> 00:05:24.460
+Against a fine-tuned language model, one cited study found an attack identified eighteen point nine percent of training records at one percent false positives when the reference model was trained on data from the same source, and four point nine percent when the reference data came from another source.
+
+00:05:24.460 --> 00:05:39.585
+In the authors' own earlier study, the same attack on an image benchmark identified twelve point nine percent with sixty-four reference models, but nine point two percent or two point seven percent with eight, depending on how the variance was estimated.
+
+00:05:39.585 --> 00:05:58.360
+They are explicit that reading this as bias in the test, and not only as a weaker attack, is their interpretation. And one cited audit found the most exposed record identified ninety-nine point nine percent of the time at a false positive rate of one in a thousand, where the figure for the whole dataset was four percent.
+
+00:05:58.360 --> 00:06:01.260
+Averages hide the records at risk.
+
+00:06:01.910 --> 00:06:06.135
+From this come seven open questions, each with a scenario.
+
+00:06:06.135 --> 00:06:42.585
+They include how a detection limit should be documented; what an aggregate test can say about one person, for example when someone requests erasure after release and the data has been deleted so the comparison cannot be rerun; how the contextual approach applies inside a secure environment; weights versus a restricted query service; how to treat attacks that do not exist yet, for releases that cannot be withdrawn; when a differential privacy guarantee can satisfy the no inference criterion; and when documentation alone can suffice, as in a heavily regularised logistic regression with a handful of coefficients.
+
+00:06:42.585 --> 00:06:49.210
+The authors note they know of no data protection authority that has set privacy parameter values.
+
+00:06:49.860 --> 00:07:09.585
+On weights, the point about query limits is practical. A limit applies per account, and the paper cites one provider's report of extraction campaigns using about twenty-four thousand fraudulent accounts and over sixteen million exchanges. A test that assumes a single user's query budget may understate what an attacker obtains.
+
+00:07:09.585 --> 00:07:22.635
+For future attacks they suggest a safety margin, testing against stronger attacker assumptions than expected, but that covers a better-informed attacker and not a better attack, which is why formal guarantees matter.
+
+00:07:23.285 --> 00:07:40.935
+On airlocks, the authors cite interviews with twenty trusted research environments that found no mature process or tools for assessing models, and they point to Finland's Findata, which uses a questionnaire on how a model was built, and to the SACRO-ML tools, which check model settings and run attacks.
+
+00:07:40.935 --> 00:08:00.835
+On sandboxes, they look at the A I Act's regulatory sandboxes, which member states must have operational by the second of August twenty twenty-seven, and the European Health Data Space, where access bodies review downloads. In a sandbox, an authority could agree a test protocol, with attacks, metrics and thresholds, in advance.
+
+00:08:00.835 --> 00:08:05.635
+They flag the conflict of interest when a provider chooses its own tests.
+
+00:08:06.285 --> 00:08:26.435
+The recommendation is metrology-style. Validate the test method beforehand on reference cases where leakage is known, for example by inserting canary records. Report the measurement with its uncertainty, including results for the most exposed records at a low false positive rate. Run the test independently of the release decision.
+
+00:08:26.435 --> 00:08:40.710
+When few or no successes are seen, report an upper confidence bound on the tested attack, not a claim of zero risk. Formal guarantees give an upper limit on leakage, a validated attack gives a lower one, and the truth lies between.
+
+00:08:41.360 --> 00:09:00.960
+The authors state their limits: no empirical evaluation of test methods, legal readings that are their own, and a focus on the no inference criterion. The governance read, which is mine as well as the reader notes': this is a direct argument that safety-case style evidence needs a stated detection limit and independent testing.
+
+00:09:00.960 --> 00:09:11.260
+The same logic applies to a dangerous-capability evaluation that finds nothing. The transferable question is not whether the evaluation passed, but what it could have caught.
+
+00:09:16.730 --> 00:09:27.530
+Next, a governance paper: Towards democratised academic L L M hosting, practical insights from needs, implementations and governance across Dutch institutions.
+
+00:09:27.530 --> 00:09:42.430
+It synthesises a workshop held in Delft on the sixteenth of March twenty twenty-six, with over eighty participants from Dutch universities, national infrastructure bodies, European public-interest A I initiatives and research support groups.
+
+00:09:42.430 --> 00:09:49.505
+The authors say plainly that the findings are practice-derived observations, not statistically representative.
+
+00:09:50.155 --> 00:10:08.880
+The framing is that hosting is a governance and infrastructure problem of routing different academic use cases through a portfolio of local, shared and commercial pathways, not a choice between self-hosting and commercial A P Is. The paper explicitly does not argue that universities should replicate frontier systems.
+
+00:10:08.880 --> 00:10:13.980
+The case is for stable, governed, equitable, domain-relevant capability.
+
+00:10:14.630 --> 00:10:33.155
+Some numbers show the state of play. One institution reported around three and a half million A P I calls a month from its network to commercial providers, which shows how much unmanaged usage already exists. A single three-hundred-student engineering course at Delft needs stable, fair access for ten weeks.
+
+00:10:33.155 --> 00:10:51.130
+On the infrastructure side, the Nebula platform at V U runs several open models on two G P Us and handles a maximum of around thirty-five concurrent users. The T U L I P platform at Delft runs several models on one node with three N V I D I A L forty S G P Us.
+
+00:10:51.130 --> 00:11:12.305
+The shared Dutch pilot, SURF's A I Hub, and the Helmholtz Blablador service show how small setups grow. Many serving needs can be met with limited hardware, and usage patterns, such as benchmarking and agentic workloads causing spikes, drive capacity more than user counts. Blablador needed rate limiting once agentic workflows became common.
+
+00:11:12.955 --> 00:11:33.355
+Five tensions run through the paper: control versus operational burden, flexibility versus production readiness, open ecosystem versus commercial maturity, institutional capability versus shared infrastructure, and performance ambition versus sustainability. Two of the details are worth carrying. One concerns telemetry.
+
+00:11:33.355 --> 00:11:52.430
+The Nebula gateway records token counts, model use and active users but deliberately does not log conversation content. In the authors' words, the more detailed the telemetry, the easier it is to optimise the service, and the more it reveals about users, the greater the governance burden. The other concerns costs.
+
+00:11:52.430 --> 00:12:06.580
+High Dutch electricity prices may make token-based commercial access cheaper than local hosting for low-utilisation workloads, and some deployments reported failures with L forty S and R T X four thousand G P Us.
+
+00:12:07.230 --> 00:12:29.855
+The suggested directions include classifying use cases by data sensitivity and risk and routing them to pre-approved green lanes or deeper review, central governance of commercial adoption with portable interfaces and exit options, alias-based model access so that lifecycle changes do not break users, and honest communication about how long a model will be supported.
+
+00:12:30.505 --> 00:12:46.705
+The governance read: three points. Guidance lags use, since shadow I T and unmanaged A P I volume show control gaps that policy has not closed. The telemetry versus privacy tension is a concrete design problem for any oversight regime that relies on logging.
+
+00:12:46.705 --> 00:13:03.630
+And liability for dual-use or harmful applications of self-hosted open models is unallocated between developers, operators, institutions and users. The evidence base is a single workshop with no quantitative evaluation, so treat the claims as informed opinion.
+
+00:13:09.450 --> 00:13:25.950
+The AI Safety paper is Not all world models can doubt: how training objective and architecture shape epistemic uncertainty in J E P A and R S S M world models, from Simon Baur, Wojciech Samek and Jackie Ma at Fraunhofer Heinrich-Hertz-Institut.
+
+00:13:26.600 --> 00:13:48.125
+An agent that plans inside a learned world model is only as reliable as the model's sense of where its experience ends. Epistemic uncertainty is meant to supply that sense, and it underlies exploration, offline optimisation and safety filtering. The paper compares post-hoc uncertainty in two families on ten simulated visual control environments.
+
+00:13:48.125 --> 00:14:06.350
+One is LeWorldModel, a joint-embedding predictive architecture with no decoder. The other is DreamerV3, a recurrent state-space model trained to reconstruct pixels. Both use the same estimator, a last-layer Laplace approximation, so any difference comes from the features it reads.
+
+00:14:07.000 --> 00:14:23.325
+The method is a controlled perturbation. Displace one state coordinate by a fraction of its standard deviation, re-render, and measure how much of that change survives at each stage up to the final uncertainty. The key finding is that Dreamer attenuates the signal at two points.
+
+00:14:23.325 --> 00:14:42.875
+The first is architectural: the recurrent update acts as a moving average. A one-frame perturbation passes through at about a fifth of its size, and holding it for eight frames largely restores it. The second is the training objective: reconstruction weights an entity by the pixels it covers, so small objects get little gradient.
+
+00:14:42.875 --> 00:15:01.975
+The object-to-body sensitivity ratio in Dreamer follows the gradient ratio with a Spearman correlation of zero point nine three across seven object environments. LeWorldModel has neither feature, and its sensitivity is at least zero point nine four in every environment, in four of them between seven and twenty.
+
+00:15:02.625 --> 00:15:14.725
+Downstream, this matters. On unfamiliar-state detection, with a quadrant withheld, LeWorldModel reaches an A U R O C of at least zero point nine six on the body in six of ten environments.
+
+00:15:14.725 --> 00:15:33.300
+Dreamer ranges from zero point four eight to zero point nine eight, and falls to zero point four eight and zero point six seven on the small objects in two environments. On physical-violation detection, Dreamer is at chance on every violation in three environments where reconstruction weights the object least.
+
+00:15:33.300 --> 00:15:52.775
+Under visual distribution shifts, LeWorldModel flags seventeen of twenty-three cases at zero point eight three or better, while Dreamer exceeds zero point six in only seven. In uncertainty-penalised planning, LeWorldModel gains seventeen to twenty-eight points in four environments, while Dreamer's gains mostly stay under ten.
+
+00:15:53.425 --> 00:16:07.975
+The controls are what make the causal story credible. A Laplace head fitted on Dreamer's posterior feature, read before the recurrent update, detects violations at LeWorldModel's level, which pins the recurrent update as the cause.
+
+00:16:07.975 --> 00:16:24.275
+But that feature needs the observed frame, so it does not exist along an imagined rollout and cannot replace the head for planning. Swapping the Laplace head for a five-head ensemble leaves the picture almost unchanged, so this is a property of the features, not the estimator.
+
+00:16:24.925 --> 00:16:45.875
+The limits are real: one instance per paradigm, last-layer estimators only, small simulated control tasks, and a trace that needs a simulator, so large pretrained models such as V-JEPA two are untested. The governance read: an uncertainty or out-of-distribution flag on a learned world model is not a model-agnostic safety control.
+
+00:16:45.875 --> 00:16:59.750
+Whether it fires depends on the training objective and architecture. Anyone relying on uncertainty-gated action or abstention should test sensitivity per entity and per event duration, not only overall calibration.
+
+00:17:05.570 --> 00:17:25.220
+Also in AI Safety: Make the adversary spend more, stateful deception as a cost-exchange primitive for A I-era cyber defence. It was presented at the Active Defence and Deception workshop at E S O R I C S in Rome, by Alessandro Cantelli-Forti and colleagues from Pisa, Bologna, Parma and Wilmington.
+
+00:17:25.870 --> 00:17:33.570
+The argument is that deception should be judged by the cost it imposes on an adversary, not by realism or detection rate.
+
+00:17:33.570 --> 00:17:50.945
+The proposed unit is adversary-specific persistent state: each recognised adversary returns to the world it believes it compromised, consistent with its own past actions and isolated from every other adversary, with the language model rendering explicit state and never storing it.
+
+00:17:50.945 --> 00:18:02.920
+They define a Deception Exchange Rate, the mission-weighted adversary resources burned divided by the defender's total cost, covering infrastructure, state, inference, human oversight and risk.
+
+00:18:02.920 --> 00:18:16.945
+The authors are candid about the asymmetry: the denominator is measurable, while the numerator is inferred from proxies such as dwell time and command volume. So it is a ranking instrument, not a claim of precise adversary expense.
+
+00:18:17.595 --> 00:18:35.595
+What is actually built is an S S H honeypot pairing Cowrie, which owns transport, authentication and the virtual filesystem, with a local language model that renders only commands Cowrie does not handle. A blacklist, native commands and a response cache absorb most traffic at no token cost.
+
+00:18:36.245 --> 00:18:53.745
+The measured results are defender side only. Across five open-weight models, benchmark quality did not predict production quality. Gemma four, twenty-six billion, scored about ninety-seven percent good on a forty-four-command benchmark but about fifty-seven percent in naive production.
+
+00:18:53.745 --> 00:19:12.370
+Qwen three point six, thirty-five billion, was worst, at seventy-two percent falling to about fourteen percent, because reasoning models leak their chain of thought into the shell output. A thirty-pattern filter and a no-think directive recovered the Gemma model to about a hundred percent on a thirteen-command suite.
+
+00:19:12.370 --> 00:19:21.770
+Per-session tokens fell from about thirteen thousand to about forty-nine hundred, a cut of about sixty-three percent, and model calls from ten to four.
+
+00:19:22.420 --> 00:19:41.320
+Be careful with that sixty-three percent. It is the defender's own token saving against a naive baseline. No attacker was run, the per-adversary state and the continuity controller are specified but not wired in, and "good" means passing automatic sanity checks, not being indistinguishable from a real host.
+
+00:19:41.320 --> 00:19:54.470
+The two transferable lessons are small but concrete: benchmark scores can mislead about deployed behaviour once a deterministic layer absorbs the easy cases, and reasoning models leak thought unless suppressed.
+
+00:19:54.470 --> 00:20:11.320
+The most interesting link to safety is the stated future work, deceiving A I attack agents and using their prompt injections as an identity signal. The governance section asserts non-retaliation, production isolation and output validation without mechanisms or tests.
+
+00:20:16.790 --> 00:20:28.590
+The AI Alignment paper is Spec2Weights: certifying networks that a language model writes from a specification, from a group at B U E T and the University of Asia Pacific in Dhaka.
+
+00:20:29.240 --> 00:20:45.940
+A language model can write the weights of a small network directly from a plain-language specification, with no data and no gradient step. The question is when such a network can be proved exact in the float thirty-two arithmetic it actually runs in, and where it stops being exact.
+
+00:20:45.940 --> 00:21:05.065
+The central tool is a theorem that makes exhaustive float thirty-two enumeration a proof in any summation order, provided inputs, weights and biases sit on binary grids and every sum of absolute scaled terms stays within two to the twenty-fourth. Where weights are not short binary fractions, a layered rounding bound is used.
+
+00:21:05.065 --> 00:21:14.115
+Other certificates use dynamic programming, template checks, an S M T proof, breadth-first search and an induction for weight-tied recurrences.
+
+00:21:14.765 --> 00:21:35.140
+Twelve of fifteen networks in the suite are certified, in about a minute of C P U or less each. Examples: a Luhn checksum network certified on every one of ten to the sixteen strings in a tenth of a second; a routing network on all two to the thirty-two addresses; a chess-check network proved by an S M T solver in sixty-three seconds.
+
+00:21:35.140 --> 00:21:51.465
+A shortest-path network is exact if and only if the distance is at most four thousand and ninety-six, so it first fails at hop eight hundred and twenty on a path with edge length five, and at hop four thousand and ninety-seven on a unit path. Both were predicted before the run and held.
+
+00:21:51.465 --> 00:22:02.115
+A test up to two hundred nodes passes this network, which is wrong from distance four thousand and ninety-seven. In float sixteen and bfloat sixteen it fails from hop one.
+
+00:22:02.765 --> 00:22:17.740
+The fresh test: thirty new specifications from a seeded generator, in four families, each written by a fresh session of Claude Opus five point five. Twenty-five first submissions were certified exact, and all thirty passed a pre-fixed rule.
+
+00:22:17.740 --> 00:22:36.440
+The tax networks pass a rule of at most one dollar error but fail exactness to the cent, and only one is certified by the layered bound within one dollar. The authors warn that the lower confidence bounds of sixty-eight and ninety point five percent treat specifications as independent when they come from four families.
+
+00:22:36.440 --> 00:22:46.565
+A second writer family, Qwen, passed twenty-three in a basic run and twenty-five in an expanded run, against Claude's thirty, so the method transfers in part.
+
+00:22:47.215 --> 00:22:59.640
+They also prove two limits on learning the same functions from examples, and show tuned gradient descent agrees. A coordinate that is zero on all training data keeps a data-independent weight column.
+
+00:22:59.640 --> 00:23:15.690
+And Luhn-type checksums give nearly orthogonal labelings, so gradients carry almost no information about which scheme is in use; tuned runs sit at chance. Roman numerals trained on one to nine hundred and ninety-nine get zero percent on numerals of a thousand and above.
+
+00:23:15.690 --> 00:23:23.040
+But a conjecture that Sudoku is unlearnable was withdrawn, because tuned gradient descent reached a hundred percent.
+
+00:23:23.690 --> 00:23:42.315
+The limits are the authors' own: one writer family for the main result, familiar families of tasks, a prompt that hinted at the construction, a self-attested prediction log, no transformers certified, and small networks only. A certificate shows conformance to the specification, not that the specification is right.
+
+00:23:42.315 --> 00:23:59.740
+The governance read: this is a worked example of a checkable guarantee on a model-written artefact, which names its domain, its arithmetic assumptions and its failure point. It fails silently outside that domain, and silently if a deployment moves to T F thirty-two or float sixteen.
+
+00:23:59.740 --> 00:24:17.815
+The mutation result is the usable argument: random tests of twenty thousand inputs missed forty-two of five hundred and sixty-seven exactness-breaking mutants, or seven point four percent. That supports asking for certificates or stated envelopes over sample testing, for small written components.
+
+00:24:23.635 --> 00:24:31.210
+The interpretability paper is Carrying feature ablations across sparse autoencoder seeds, by Karl Li at Columbia.
+
+00:24:31.860 --> 00:24:43.610
+Sparse autoencoders trained on the same layer with different seeds learn different features. Earlier work pairs them one to one by decoder cosine and treats high-cosine pairs as features that recur.
+
+00:24:43.610 --> 00:25:01.160
+This paper asks the behavioural question: if you ablate a feature in one S A E and its matched feature in another seed's S A E, does the encoder's output change in nearly the same way? A pair passes this output test if the difference between the two effects has a norm at most half the norm of the first effect.
+
+00:25:01.810 --> 00:25:19.935
+The setup is DINOv2 and SigLIP vision encoders, three settings, five seeds each, a hundred and twenty-eight features sampled per S A E, giving two thousand five hundred and sixty matched pairs per setting, on COCO images. The result: between twelve and seventy percent of matched pairs pass.
+
+00:25:19.935 --> 00:25:36.035
+That is three hundred and four pairs at DINOv2 layer six, which is eleven point nine percent, one thousand and fifty-seven at SigLIP layer eleven, which is forty-one point three percent, and seventeen hundred and ninety at half width, which is sixty-nine point nine percent.
+
+00:25:36.035 --> 00:25:51.035
+Controls almost never pass: none of the thirty-two hundred pairs into random-decoder S A Es. A close direction does not ensure a close effect. Two features can add the same direction but fire on different tokens, so their ablations differ.
+
+00:25:51.685 --> 00:26:09.910
+A cheap post hoc rule, comparing what the two features add at the edited layer, predicts the output test better than the cosines: it errs on twenty-three to thirty-four pairs, against fifty-seven to eighty-six for the cosine rule. It costs about ten milliseconds a pair against about a second for running the later layers.
+
+00:26:09.910 --> 00:26:18.260
+But one wrong prediction persists on independent images, so the authors say the output should still be measured when the final effect matters.
+
+00:26:18.910 --> 00:26:35.035
+Limits: two vision encoders, ablation at one layer, five seeds, one image dataset, and the layer rule and its threshold were added after seeing results. One of the three pre-specified comparisons could not be made, because object labels name too few features.
+
+00:26:35.035 --> 00:26:51.810
+The governance read is modest: it cautions against treating S A E features as stable, transferable units in audits that depend on them, and it supports reporting behavioural checks beside geometric similarity. No language model or safety-relevant behaviour was tested.
+
+00:26:57.630 --> 00:27:12.005
+From Compute and Hardware: Data centres, the error of generalising environmental and socioeconomic impacts, by Elzo Brito dos Santos Filho. It is an eleven-page qualitative position paper, with no new measurements.
+
+00:27:12.655 --> 00:27:30.780
+The claim is that impacts depend on the place: the climate, power mix, cooling technology, regulation and economy. So US evidence or global averages cannot settle claims about a facility in Brazil, and this cuts both ways, for claims of harm and claims of safety. The author walks through Brazil.
+
+00:27:30.780 --> 00:27:44.055
+Renewables supplied eighty-six point eight percent of electricity in twenty twenty-five, and curtailment of wind and solar makes data centres a possible way to absorb surplus, though not a substitute for grid studies.
+
+00:27:44.055 --> 00:27:57.655
+On water, closed-loop cooling is not equivalent to evaporative cooling, and an industry-backed survey estimates about eighty percent of Brazilian stock uses closed loops, which the author flags as needing independent measurement.
+
+00:27:58.305 --> 00:28:13.055
+The case study is the Pecém facility in Caucaia, planned at three hundred megawatts. The company says consumption is under thirty cubic metres a day. Federal prosecutors point to a discrepancy and a report cited in the press mentions eighty-eight.
+
+00:28:13.055 --> 00:28:23.805
+In September twenty twenty-six they filed a civil action seeking a halt until a full environmental study and pumping tests are done and the Anacé people are consulted.
+
+00:28:23.805 --> 00:28:36.155
+Brazil's Redata law sets a water usage effectiveness target of zero point zero five litres per kilowatt hour, but the author notes it measures volume, not source, and participation is optional.
+
+00:28:36.805 --> 00:28:53.780
+The paper also critiques a Northern Virginia study, The Cloud Next Door, mainly on noise. It reported twenty-two point three decibels at a control site and twenty-eight point zero near a facility, using a smartphone app that reports time-weighted averages, an occupational metric.
+
+00:28:53.780 --> 00:29:13.180
+For short readings that sits well below the equivalent level used in Brazilian standards, and no duration or procedure was reported. So the gap of five point seven decibels is only meaningful if the readings had equal duration. The author's framework has nine dimensions, from country down to site, technology and governance.
+
+00:29:13.830 --> 00:29:26.680
+For compute governance, the useful point is evidentiary: siting, water and energy rules need facility-level measurement and independent verification, not imported averages or operator self-reports.
+
+00:29:26.680 --> 00:29:39.705
+The weaknesses are that it supplies little independent Brazilian data, leans on industry-sourced figures, and does not address A I load growth, interconnection queues or diesel generator emissions quantitatively.
+
+00:29:45.525 --> 00:30:01.800
+The A I Capabilities paper is a self-supervised clipped-objective reinforcement learning framework for risk-aware portfolio management, from Zongshen Mu at a Chinese securities firm. I will keep this brief, because it is a narrow system, not a frontier result.
+
+00:30:02.450 --> 00:30:21.175
+The system, called S C P, fuses daily market data with intraday order book data using two Transformer encoders and a sector-aware graph layer, then trains a long-short allocation policy with a clipped policy-gradient objective plus a buffer that keeps only the best trajectories by Sharpe ratio.
+
+00:30:21.175 --> 00:30:35.525
+It was tested on constituents of the three Chinese A-share indices, C S I three hundred, five hundred and a thousand, from January twenty twenty-two to April twenty twenty-four, after training on twenty fourteen to twenty twenty-one.
+
+00:30:35.525 --> 00:30:49.400
+The headline: long-short Sharpe ratios of one point nine seven, one point six and two point four three, against zero point zero six, one point zero three and zero point seven one for the strongest baseline, MetaTrader.
+
+00:30:50.050 --> 00:31:04.150
+The evidence is thin. One test window of about twenty-eight months in a falling market, no seeds or intervals despite a claim of significance, no transaction costs reported, and unreleased code. It does not win everywhere.
+
+00:31:04.150 --> 00:31:23.725
+On C S I five hundred its maximum drawdown is worse than MetaTrader's, and in the ablation the clipped objective alone beats the full system on the thousand index. The text's claims of improvement do not match the table. The long-short results also rely on shorting that the author says is not available to the target investors.
+
+00:31:24.375 --> 00:31:44.350
+Governance relevance is low and indirect. The interest is as an example of autonomous trading agents optimised for a differential-Sharpe reward under a price-taker assumption and unlimited liquidity, which are exactly the assumptions that fail when many agents trade alike. Nothing here addresses market impact or systemic risk.
+
+00:31:49.820 --> 00:31:59.970
+The last paper is outside A I, a theory result from twenty twenty-three: Chore cutting, envy and truth, by Mohammad Azharuddin Sanpui at I I T Kharagpur.
+
+00:32:00.620 --> 00:32:21.195
+A chore is a divisible bad, modelled as the interval from zero to one, and agents want as little of it as possible. Each reports a piecewise-constant value density, and a deterministic mechanism returns an allocation. A mechanism is truthful if honest reporting is a dominant strategy, and envy-free if nobody would swap shares.
+
+00:32:21.195 --> 00:32:38.920
+The paper proves that no deterministic mechanism achieves both under four different side conditions, each already with two agents: when pieces must be connected, when pieces must be connected and agents value every point positively, when the mechanism is non-wasteful, and when it is a dictatorship.
+
+00:32:39.570 --> 00:32:56.845
+The proofs are short constructions. For the hungry case, for example, two uniform agents force a half-and-half split. Changing one agent's report forces the allocation to stay the same, and then a third instance forces each agent to take a quarter from each half, which contradicts connectedness.
+
+00:32:56.845 --> 00:33:05.745
+The paper considers only deterministic mechanisms, and the summary notes some inconsistent-looking constants in one proof that were not verified.
+
+00:33:06.395 --> 00:33:24.020
+The governance relevance is indirect. It is a formal example of fairness and incentive compatibility conflicting once agents can misreport, which is the kind of tradeoff behind burden-sharing, compliance-cost and liability-allocation schemes where participants report their own costs.
+
+00:33:24.020 --> 00:33:35.595
+A designer must then give up one property or restrict the valuations. No experiments, no randomised or approximate alternatives, and direct relevance to A I governance is low.

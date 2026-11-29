@@ -1,0 +1,45 @@
+{
+  "version": "1.2.0",
+  "chapters": [
+    {
+      "startTime": 0,
+      "title": "Introduction"
+    },
+    {
+      "startTime": 66,
+      "title": "Testing anonymity"
+    },
+    {
+      "startTime": 551,
+      "title": "Academic model hosting"
+    },
+    {
+      "startTime": 784,
+      "title": "World models and doubt"
+    },
+    {
+      "startTime": 1020,
+      "title": "Stateful deception"
+    },
+    {
+      "startTime": 1211,
+      "title": "Certifying written networks"
+    },
+    {
+      "startTime": 1458,
+      "title": "Seed-stable features"
+    },
+    {
+      "startTime": 1612,
+      "title": "Data centre impacts"
+    },
+    {
+      "startTime": 1780,
+      "title": "Risk-aware trading"
+    },
+    {
+      "startTime": 1905,
+      "title": "Chore cutting"
+    }
+  ]
+}
