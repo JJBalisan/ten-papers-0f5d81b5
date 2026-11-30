@@ -1,0 +1,49 @@
+{
+  "version": "1.2.0",
+  "chapters": [
+    {
+      "startTime": 0,
+      "title": "Introduction"
+    },
+    {
+      "startTime": 53,
+      "title": "Watermarking repeated samples"
+    },
+    {
+      "startTime": 504,
+      "title": "Being seen as AI"
+    },
+    {
+      "startTime": 693,
+      "title": "Manipulating agents with true images"
+    },
+    {
+      "startTime": 916,
+      "title": "Auditing agent harnesses"
+    },
+    {
+      "startTime": 1101,
+      "title": "Rewards that can be hacked"
+    },
+    {
+      "startTime": 1290,
+      "title": "Forecast or recall"
+    },
+    {
+      "startTime": 1442,
+      "title": "Influence functions tested"
+    },
+    {
+      "startTime": 1594,
+      "title": "Shifter quantization"
+    },
+    {
+      "startTime": 1737,
+      "title": "Attention process rewards"
+    },
+    {
+      "startTime": 1888,
+      "title": "Quantum technologies nationally"
+    }
+  ]
+}

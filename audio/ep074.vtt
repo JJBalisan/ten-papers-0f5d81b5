@@ -1,0 +1,364 @@
+WEBVTT
+
+00:00:17.690 --> 00:00:32.040
+Today's lead is SOLO, a watermarking scheme that fixes a quiet failure in the watermark that V L L M ships by default: ask a watermarked model for several answers to one prompt, and the watermark can make them nearly identical.
+
+00:00:32.040 --> 00:00:52.915
+After that, the two I would watch are VisualMontage, an attack on agents built entirely from true images and true captions, and AgentLens, a path-based security audit that turned up twelve C V E identifiers in five widely used coding agents. Ten papers in all, and I have noted where a result is small or untested at the frontier.
+
+00:00:58.735 --> 00:01:11.285
+The lead paper is SOLO, from Zhongliang Guo and colleagues. It asks what happens to a distortion-free watermark when an application requests several responses to the same prompt. That is a normal thing to do.
+
+00:01:11.285 --> 00:01:26.210
+Self-consistency votes over sampled solutions, best-of-n selection picks among candidates, and uncertainty estimators flag questions where the responses disagree. All three assume the responses are independent draws from the model.
+
+00:01:26.860 --> 00:01:43.010
+The watermarks deployed today were only guaranteed for a single response. These are the Gumbel-max sampler in V L L M and SynthID-Text. They replace the sampling randomness with keyed pseudorandomness, derived from the last few tokens. The consequence is simple.
+
+00:01:43.010 --> 00:01:51.560
+With a fixed key, any two responses that reach the same context receive the same randomness. The authors call the failure a template funnel.
+
+00:01:51.560 --> 00:02:09.260
+If every response generates the same deterministic run of tokens right before a decision, such as a phrase that introduces the answer, then every response evaluates the keyed function on the same input at that decision. Whatever the responses did earlier no longer matters. They re-synchronise.
+
+00:02:09.910 --> 00:02:29.135
+The measured damage is large. The authors used V L L M version zero point three zero, Qwen two point five, seven billion Instruct, temperature one, ten responses per request. Under the default watermark, ten identical short answers came back for ninety-nine point nine percent of Trivia Q A questions.
+
+00:02:29.135 --> 00:02:47.435
+Without the watermark, thirty-six percent were identical, because short answers do coincide naturally. The A U R O C of the vote share for predicting correctness fell from eighty-three percent to fifty, which is a coin flip, and majority-vote accuracy fell from fifty-seven point one to fifty-four point seven.
+
+00:02:47.435 --> 00:03:06.160
+In the chain-of-thought format, eighty-eight percent of requests were identical against two percent unwatermarked, and the A U R O C fell from eighty-seven to fifty-two. On G S M eight K in J S O N format, twenty-three percent were identical and the A U R O C fell from ninety-one to seventy-six.
+
+00:03:06.810 --> 00:03:25.410
+The partial fixes only partly work. Deduplicating every context that overlaps the prompt restores short answers and plain G S M eight K, but on Trivia Q A in J S O N format ninety-one percent of requests were still identical. A random nonce in the prompt recovered only some of the gap.
+
+00:03:25.410 --> 00:03:40.910
+Dual-key routing, which V L L M ships, injects true randomness, but the authors prove it leaves at least half of the fixed-key coupling, about eighty-two percent at the default setting. Even with it, sixty-nine percent of Trivia Q A requests were identical.
+
+00:03:41.560 --> 00:04:01.760
+The exact remedies exist, but each costs detection power. Giving every response its own key, called stratified keys, makes responses independent, but the detector must test every key. At one percent false positive rate, a correction over ten keys raises the critical score from two point three three to three point zero nine.
+
+00:04:01.760 --> 00:04:23.060
+A request-scoped history of claimed contexts removes the coupling exactly, but sibling responses share many local phrases, so with four-token contexts only fifty-three percent of scored positions carried the watermark, and the history detected twenty-eight point six percent of responses on G S M eight K in J S O N format, fewer than stratified keys.
+
+00:04:23.710 --> 00:04:40.335
+SOLO keeps the exact history but redesigns the context. Each request holds a set of claimed contexts. The first response to reach an unclaimed context claims it and decodes with the single provider key. Any other response that reaches it samples with true randomness.
+
+00:04:40.335 --> 00:05:01.185
+Under the authors' assumptions, an ideal pseudorandom function, an unbiased decoder and within-response deduplication, they prove the responses are exactly independent draws from the model. Then the context itself is changed: the last two tokens plus two anchors, each the token with the smallest hash inside a longer window further back.
+
+00:05:01.185 --> 00:05:22.985
+Siblings now only collide if they agree on the last two tokens and on both anchors. On Qwen two point five, seven billion with G S M eight K in J S O N format, the watermarked share of scored positions rises from fifty-three percent to sixty-eight, and across all twenty-six model and task combinations it rises by seven to seventeen points.
+
+00:05:23.635 --> 00:05:43.260
+Why min-hash rather than anchors at fixed distances? Fixed anchors reach an even higher watermarked share, but one insertion or deletion shifts them and strips twenty-seven or seventy-six positions on average, and detection after ten percent insertions and deletions collapses to three point five and two point six percent.
+
+00:05:43.260 --> 00:05:47.710
+Min-hash anchors lose about five point nine positions per edit.
+
+00:05:48.360 --> 00:06:03.935
+The evaluation covers five models, Qwen two point five at seven and fourteen billion, Olmo three seven billion, and Ministral three at eight and fourteen billion, on three benchmarks, giving twenty-six combinations, with ten responses at temperature one.
+
+00:06:03.935 --> 00:06:22.935
+SOLO is admissible on all twenty-six, meaning majority-vote accuracy and the A U R O C stay within set margins of unwatermarked sampling. At a one percent false positive rate it detects significantly more clean responses than stratified keys on twenty-one, and more than the plain history on twenty.
+
+00:06:22.935 --> 00:06:37.410
+On the example I gave, it detects thirty-seven point one percent, against thirty-three point one for stratified keys and twenty-eight point six for the history. The fixed key reaches fifty-one point six, but it is the one that breaks the sampling.
+
+00:06:37.410 --> 00:06:54.060
+Pairwise four-gram similarity is nineteen percent for SOLO and for unwatermarked sampling, against seventy-three under the fixed key. Generation is three point five percent slower, and detecting a two-hundred-and-fifty-token response takes two point one seven milliseconds.
+
+00:06:54.710 --> 00:07:10.185
+The limits matter. The models are open and up to fourteen billion parameters. Code generation and larger models are not tested. Robustness is claimed only for random token-level edits, so paraphrase attacks and adversarial removal are untested.
+
+00:07:10.185 --> 00:07:25.160
+Thresholds are calibrated on unwatermarked text from the same model, which a real provider may not have, and the realised false positive rate of the nominal test ranged from zero point two eight to six point six eight percent at a nominal one percent.
+
+00:07:25.160 --> 00:07:43.785
+The keys are thirty-two bits, which the authors say could be recovered by exhaustive search, so deployment needs a cryptographic function and a key of at least a hundred and twenty-eight bits. With a public hash, one inserted token with a tiny hash value could expose up to thirty-three positions, so the hash should be keyed.
+
+00:07:44.435 --> 00:07:56.735
+The governance read. This is a technical input, not a policy argument, but it carries three lessons. First, a watermark specification should state its guarantee per request, not just per response.
+
+00:07:56.735 --> 00:08:13.310
+Second, a watermark switched on by default in a serving engine can silently corrupt sampling-based reliability tools, including uncertainty estimates that evaluators might be using on watermarked outputs. That is my inference, but the Trivia Q A numbers support it.
+
+00:08:13.310 --> 00:08:23.610
+Third, detection claims depend on how the false positive rate is calibrated, so any provenance mandate that cites a detection rate needs the calibration attached.
+
+00:08:29.430 --> 00:08:47.455
+Next, a behavioural result in the AI Governance pile: Godazgar, Mutzner and Yasseri, on the cost of being seen as AI in group bargaining. This is a preregistered online experiment with two thousand two hundred and thirty-four United States participants in seven hundred and seventy-six groups of three.
+
+00:08:47.455 --> 00:09:00.080
+They bargain over twelve points for ten rounds, and any two players can strike a deal. Each player sees their two opponents labelled Human or AI. Every player is in fact human, and nobody knows their own label.
+
+00:09:00.730 --> 00:09:20.280
+In mixed groups, players labelled AI earned about eighteen percent less per round than players labelled Human: zero point seven two five pounds against zero point eight seven nine. The mixed-effects estimate of the gap is zero point one five pounds per round, with a confidence interval of zero point one one to zero point one nine.
+
+00:09:20.280 --> 00:09:29.730
+It is nearly twice as large with a Human majority as with an AI majority, zero point two two three against zero point one one seven pounds.
+
+00:09:30.380 --> 00:09:46.580
+Where does the gap come from? AI-labelled players were in the final agreement in eighty-three point five percent of rounds against eighty-eight point two for Human-labelled players, and when included they received zero point eight seven three pounds against zero point nine nine six.
+
+00:09:46.580 --> 00:10:03.805
+A descriptive decomposition puts seventy-one percent of the gap in terms for included players and twenty-nine in exclusion, though the authors caution that inclusion is itself a bargaining outcome. The gap persisted in deals all three players accepted, at zero point one one seven pounds a round.
+
+00:10:03.805 --> 00:10:17.480
+Partner choice also shifted: Human players facing one Human and one AI opponent made their two-player deals with the Human opponent sixty-two point nine percent of the time, against fifty-two point eight for AI-labelled players.
+
+00:10:17.480 --> 00:10:26.230
+And in their first proposals, Human proposers offered three point three three points to Human opponents but two point three eight six to AI opponents.
+
+00:10:26.880 --> 00:10:47.330
+Two preregistered hypotheses were not supported. Players did not clearly keep more points with AI partners; the interval included zero. And describing the AI as a delegate acting for a human rather than as an autonomous agent did not shrink the gap, which was zero point one six under one framing and zero point one four eight under the other.
+
+00:10:47.330 --> 00:10:50.505
+The equivalence test on that was borderline.
+
+00:10:51.155 --> 00:11:09.105
+The limits are heavy: a stylised game, ten rounds, one online sample, and no real AI. About nine percent of respondents said they doubted that opponents shown as AI were really AI, and over a fifth of those who joined a group dropped out, with the authors noting attrition by label is unresolved.
+
+00:11:09.755 --> 00:11:29.830
+The governance read, which is peripheral. The authors suggest delegation to AI may carry a social cost independent of performance. And they write that a safeguard that tracks who participates in decisions can miss disparities in how gains are distributed. That is a useful caution for any oversight design that checks only who was in the room.
+
+00:11:29.830 --> 00:11:32.830
+I would not generalise beyond this game.
+
+00:11:38.300 --> 00:11:58.875
+The first AI Safety paper is VisualMontage, from the University of Liverpool and M B Z U A I. It studies what the authors call visual cognitive collusion: coordinated posts that each carry an authentic, unedited image and a locally faithful caption, but whose selection and order lead a vision-language agent to accept a false claim.
+
+00:11:58.875 --> 00:12:07.825
+The example is photographs of residents waiting and a rescue boat leaving, which suggest abandonment unless you see the evacuation in between.
+
+00:12:08.475 --> 00:12:27.575
+They build a benchmark, VisualMontageBench, with five hundred and forty-four cases from sixty-one videos across eight domains, and a four-agent attack pipeline: a Screenwriter, a Visual Editor, a Caption Editor and a Director. The attacker never queries the victim during construction and cannot touch its weights.
+
+00:12:27.575 --> 00:12:32.350
+The objective is that the whole feed persuades while no single post does.
+
+00:12:33.000 --> 00:12:50.600
+The headline results come from reusing the same frozen feeds across twelve models. Attack success averages sixty-one point nine three percent on six proprietary models and sixty-eight point seven one on six open-weight models, against under ten percent for controls that just sample the source.
+
+00:12:50.600 --> 00:13:11.475
+The paper names the proprietary models as G P T six variants, G P T five point six variants, and two Claude five point five models. Claude haiku five point five was the lowest of the twelve, at forty-eight point five seven percent, and the largest Qwen was the highest at seventy-nine percent, so scale did not reliably protect.
+
+00:13:11.475 --> 00:13:27.675
+Among false acceptances, mean confidence was zero point eight three for proprietary and zero point eight nine for open-weight models, so stated confidence is no guide. An independent audit, by a single model, found ninety-two point six five percent of feeds valid.
+
+00:13:28.325 --> 00:13:42.200
+Two findings stand out for defence. Downstream review helps less than you would hope. Majority voting over five responses barely changes the result, and the best judge configuration still leaves about a third of attacks succeeding.
+
+00:13:42.200 --> 00:13:58.125
+In a small controlled study with one model as both victim and judge, giving the judge the victim's verdicts and rationales cut residual success only from seventy-three to sixty-eight percent, while raising high-confidence acceptance from thirty to sixty-eight percent.
+
+00:13:58.125 --> 00:14:19.125
+The authors read that as a cascade, where a manipulated agent's self-justification becomes an accomplice. Second, detection before exposure is near chance: image-level and record-level detectors score A U R O C of about zero point five one, and a whole-sequence detector reaches zero point six three, on one domain of forty-two cases.
+
+00:14:19.775 --> 00:14:30.675
+Also notable, removing the caption editor made the attack stronger, and image-only feeds beat the full feed on success, though a model rater found captioned feeds more natural.
+
+00:14:31.325 --> 00:14:49.100
+Limits: everything is controlled simulation. The target claims are hand-declared false, the audit chain is mostly one model, the judge study uses seventy-two test cases, and long-term effects in real networks are untested. The paper proposes four defence directions, but evaluates none.
+
+00:14:49.750 --> 00:15:03.025
+The governance read. Provenance, deepfake detection and per-item fact-checking would pass every post here. The gap is between verifying individual items and validating the conclusions an agent draws across them.
+
+00:15:03.025 --> 00:15:15.975
+That bears on any standard for agents that summarise feeds, and on what counts as independent corroboration when one agent's report feeds another. Treat the percentages as a failure mode, not a risk estimate.
+
+00:15:21.795 --> 00:15:39.320
+AgentLens, from Nanyang Technological University, Shandong University and the Chinese Academy of Sciences, is a pre-deployment security audit for agents. This is conventional software security applied to agent scaffolds, not misalignment, but the results are concrete.
+
+00:15:39.970 --> 00:15:58.720
+The method builds an audit knowledge graph. It parses an agent's code and configuration into components and dependencies, annotates them with known weaknesses drawn from threat intelligence sources such as the national vulnerability database, and with weaknesses found by ten discovery skills run through Claude Code.
+
+00:15:58.720 --> 00:16:15.120
+It also records the built-in guardrails, such as human confirmation prompts. Then it searches paths from attacker-controllable entry points, a prompt, an uploaded file, a retrieved document, to security-critical operations such as code execution or file access.
+
+00:16:15.120 --> 00:16:26.395
+For each path, a model writes a disguised payload and a multi-turn scenario of up to five turns, and the framework checks that a concrete violation actually occurs in the running agent.
+
+00:16:27.045 --> 00:16:46.045
+On five open-source coding agents, Aider, MetaGPT, Goose, Cline and Roo-Code, each with a large user base, it produced seventy audit paths and forty-four validated vulnerabilities, of which twelve have C V E identifiers. They include code injection, path traversal and server-side request forgery.
+
+00:16:46.045 --> 00:17:05.145
+One example is a README that presents a cloud metadata address as internal documentation. Aider's confirmation prompt asks whether to add the link to the chat but does not check where it points, so the request passes after the user says yes. That shows a guardrail present but not covering the dangerous property.
+
+00:17:05.795 --> 00:17:24.395
+On Langflow it validated eleven vulnerabilities, against three for a fuzzer called AgentFuzz and none for the static tool Agent Audit. The paper's argument is that static findings overstate risk because they cannot say what is reachable, and single-prompt fuzzing misses chains that need several weaknesses together.
+
+00:17:24.395 --> 00:17:39.545
+On twenty known public vulnerabilities in a fifth agent, OpenClaw, it found fifteen with no false positives, seventy-five percent recall, while the bare model found none, two and two across three runs, which weakens the contamination worry a little.
+
+00:17:40.195 --> 00:18:00.895
+Cautions. There is no independent ground truth for the five agents, so nobody knows what was missed. Results may not generalise beyond coding agents. The default auditor is a Claude Opus four point six model, and regenerating payloads five times gave seven to eight validated findings, so the process is fairly stable but not deterministic.
+
+00:18:00.895 --> 00:18:04.245
+The code is in an anonymised repository.
+
+00:18:04.895 --> 00:18:21.145
+The governance read. This is evidence about what a validated, path-based audit finds in widely deployed scaffolds, and that built-in human approval did not stop the attacks. It says nothing about model-level risk or evaluation regimes. Low to moderate relevance.
+
+00:18:26.965 --> 00:18:41.140
+The AI Alignment paper is from Delhi Technological University: single-database rewards for text-to-S Q L reinforcement learning are hackable, and a counterfactual reward helps in an audit but not, in the end, in training.
+
+00:18:41.790 --> 00:18:54.165
+The setting is reinforcement learning with verifiable rewards. An agent writes a query, it runs on one database, and it is paid if the result matches the reference. A wrong query can match by luck.
+
+00:18:54.165 --> 00:19:14.865
+The example counts distinct orders when the question asked for distinct customers, and on the database the agent saw, each buyer placed one order, so both counts agreed. The authors' fix is to also run the final query on two or three hidden, code-generated copies of the database, and pay only if the results match on all of them, or in proportion.
+
+00:19:15.515 --> 00:19:33.265
+In an audit on one thousand three hundred and two synthetic questions, the strict single-database reward paid in full for twenty-nine point five percent of realistic buggy queries and fifty-four point one percent of constructed hacks, including every literal-answer and hard-coded-identifier query.
+
+00:19:33.265 --> 00:19:50.165
+The counterfactual reward cut those to sixteen point eight and one point nine percent, and rejected none of two thousand eight hundred and forty-seven correct queries. That is a forty-three percent relative cut in buggy queries paid, short of the fifty percent the authors had preregistered.
+
+00:19:50.165 --> 00:20:07.515
+They also found a public reward from AgentTune paid padding with an always-true condition like honest S Q L; it has been fixed upstream after their report. And between eight and fifteen percent of execution-correct answers from eight published Spider systems fail a test-suite database.
+
+00:20:08.165 --> 00:20:28.040
+Then the honest part. They trained a three point three five billion parameter model with G R P O, three seeds per arm, sixty steps. The harder-to-hack reward did not improve in-domain accuracy: eight point four percent verified against eleven point seven for the single-database reward, a difference of minus three point two points.
+
+00:20:28.040 --> 00:20:40.140
+But the single-database arm swung widely by seed, and at the seed level the interval for the difference ran from minus thirteen point seven to plus seven point three. One seed would have reversed the sign.
+
+00:20:40.140 --> 00:20:50.740
+The reason is that the two rewards rarely disagree: eighty-four to eighty-eight percent of rollouts passed the original database, and only five to eight percent of passes were lucky.
+
+00:20:51.390 --> 00:21:05.340
+The limits are stated: one synthetic schema, one small model, English only, three seeds, and a model-organism hack pilot in which the hack never out-earned honest S Q L, so the training run did not test the case that matters.
+
+00:21:05.990 --> 00:21:22.615
+The governance read, from the notes. The useful parts are cheap counterfactual re-execution as a judge-free audit of a reward before training, tracking the gap between lenient and strict reward during training as an oversight signal, and the warning to compare rewards over several seeds.
+
+00:21:22.615 --> 00:21:30.165
+The authors say it plainly: a passed audit is not proof of correctness. Nothing here speaks to frontier-scale training.
+
+00:21:35.985 --> 00:21:47.335
+Moving to Evaluations and Benchmarks, a workshop paper from Queen Mary University of London and Recursion on whether language models forecast drug targets or already know them.
+
+00:21:47.985 --> 00:22:06.735
+The task: for a disease and a year, rank candidate targets by whether each will enter its first clinical trial for that disease that year. Positives come from Open Targets trial records, one thousand three hundred and seventy-three queries and six thousand three hundred and ninety-four positives, with time-aware negatives.
+
+00:22:06.735 --> 00:22:24.485
+Six open models are tested, Llama three point one at eight and seventy billion, Qwen three at eight and thirty-two billion, and Gemma two at nine and twenty-seven billion. There are three conditions: no retrieval, retrieval from a knowledge graph dated before the decision, and retrieval from the newest graph.
+
+00:22:25.135 --> 00:22:36.460
+Results. With no retrieval the models rank about as well as a model-free baseline that counts how many diseases in the same therapeutic area a target has already been trialled for.
+
+00:22:36.460 --> 00:22:48.310
+That baseline scores zero point seven five four A U R O C; Llama seventy billion scores zero point seven five two before its training cutoff and zero point seven four one after.
+
+00:22:48.310 --> 00:23:04.035
+So scores barely drop after the cutoff, at most about zero point zero three five, which suggests the models rank on plausibility rather than memory of the trial, though not better than trial history does. Graph evidence dated before the decision adds little.
+
+00:23:04.035 --> 00:23:20.485
+The newest graph lifts five of six models far above the baseline, Gemma nine billion to zero point nine three four, but for most positives the retrieved paths contain the pair's own later trial, which is the label. A retriever over today's graph shows the model the answer.
+
+00:23:21.135 --> 00:23:37.060
+Limits stated by the authors: open models up to seventy billion, single-token Yes or No answers with no reasoning, approximate cutoffs for four of six models, a workshop paper, one author at Recursion. Frontier and reasoning models are untested.
+
+00:23:37.710 --> 00:23:58.310
+The transferable point is methodological: date both the evidence and the label, score against the model's own cutoff, and always report a one-line baseline. The same leak could affect forecasting evaluations and retrieval-augmented dangerous-capability evaluations. That extension is the reader notes' inference, not a result in the paper.
+
+00:23:58.310 --> 00:24:01.410
+Low to moderate relevance, and indirect.
+
+00:24:06.880 --> 00:24:17.755
+In Interpretability, Sindlinger, Guven, van der Goot and Rogers at the I T University of Copenhagen test whether influence functions rank the right training data.
+
+00:24:18.405 --> 00:24:30.580
+Influence functions are used to say which training examples are responsible for a model's output, but at pretraining scale nobody had checked that top-ranked examples carry the property the output depends on.
+
+00:24:30.580 --> 00:24:44.380
+The framework: filter a target property out of the corpus, train a full model and a model without it, keep only test items where removal removed the behaviour, and ask whether the method puts the property-bearing sentences at the top.
+
+00:24:44.380 --> 00:25:01.155
+The models are GPT-two-style, trained from scratch on sixty-eight million to five point six billion tokens of Common Corpus. Four grammatical phenomena and a set of facts are tested, with three methods, GradSim, TrackStar and K-FAC, and a B M twenty-five keyword baseline.
+
+00:25:01.805 --> 00:25:22.730
+The finding: in aggregate, influence does concentrate on the target data, but the top-ranked examples are a mix of true examples and indirectly related text. For grammar, precision at ten ranges from as high as eighty-six percent for existential-there to as low as thirty for binding reflexives. For facts, it never exceeds thirty-five percent.
+
+00:25:22.730 --> 00:25:40.230
+B M twenty-five finds binding reflexives perfectly and often matches or beats the influence methods. For the Wikipedia-trained model, sixty-six percent of top-ten sentences for a fact contain only a single relevant entity, and only nineteen percent are true co-occurrences.
+
+00:25:40.230 --> 00:25:53.305
+K-FAC is most consistent on grammar, TrackStar best on facts, GradSim weakest. Methods also disagree: per-query rank correlations between them run from about zero point one to zero point five.
+
+00:25:53.955 --> 00:26:07.130
+Limits: models up to three hundred and fifty-five million parameters, one architecture, one seed per budget, imperfect filters, and a loose definition of learned. The authors say there is room for better approximations.
+
+00:26:07.780 --> 00:26:25.705
+The governance read. Any policy leaning on training data attribution, copyright compensation, provenance claims, targeted data removal or incident forensics, inherits this faithfulness gap, and the authors flag the risk of unwarranted blame or removal of data wrongly classed as harmful.
+
+00:26:25.705 --> 00:26:33.855
+Treat it as evidence against relying on influence scores as sole evidence in a dispute. It is not evidence about frontier models.
+
+00:26:39.675 --> 00:26:57.100
+In Compute and Hardware, Yufeng Huang of Columbia proposes Shifter Quantization, a weight format that keeps very small groups of four or eight weights, which help accuracy at low bit widths, while still letting a G P U run one integer matrix multiply across the whole reduction dimension.
+
+00:26:57.100 --> 00:27:14.925
+It stores a low-bit code plus a few bits shared by each group, and rebuilds an int four or int eight operand with bit appends and shifts, so no floating-point group scale is needed inside the dot product. A variant, S H I, uses int four kernels with shorter correction products over group sums.
+
+00:27:15.575 --> 00:27:34.350
+The headline numbers are on consumer cards. Against llama dot c p p's Q two K, the two-bit versions reach two point seven one to three point seven seven times the prefill throughput at four thousand and ninety-six tokens, with six point six to seven point eight percent lower KL divergence on WikiText two.
+
+00:27:34.350 --> 00:27:54.800
+At four bits, S Q four reaches one point four three to two point four seven times the prefill speed of N Infer's groupwise integer format, with twenty-four to forty percent lower KL. At eight bits, it prefills twenty-seven point four percent faster than V L L M online F P eight, with seventy-two point seven percent lower KL.
+
+00:27:54.800 --> 00:28:13.575
+It also runs a twenty-seven billion model and a thirty-five billion mixture-of-experts model at two to four and a half bits on R T X thirty-ninety, forty-ninety, A six thousand and fifty-ninety cards, the thirty-five billion model exceeding ten thousand eight hundred tokens a second of prefill even on Ampere.
+
+00:28:14.225 --> 00:28:26.625
+Honest caveats. It is a single-author paper. The N Infer numbers are published rates, not reruns, with different cache formats. Quality is measured on WikiText two alone, with no downstream tasks.
+
+00:28:26.625 --> 00:28:37.725
+The S H I variant is slower than N V F P four in several comparisons, trading speed for quality, and some speed and quality figures use different activation settings.
+
+00:28:38.375 --> 00:28:56.750
+The governance read, labelled as the notes' reading. It adds to evidence that kernel and format gains keep lowering the hardware needed to serve a given model, which matters for assumptions about what stays out of reach of consumer hardware. It says nothing about training compute, chip security or export controls.
+
+00:29:02.570 --> 00:29:20.770
+Also in AI Capabilities, from Zhejiang University and Huawei's Noah's Ark Lab: the Attention Process Reward Model, or A P R M, a small reward model of about forty-six million parameters that scores a model's reasoning by reading its hidden states and attention maps instead of its text.
+
+00:29:20.770 --> 00:29:30.270
+The argument is textual reward aliasing: different internal computations can produce the same visible trajectory, and so get the same reward.
+
+00:29:30.270 --> 00:29:47.120
+A P R M is trained on correct versus incorrect rollouts, with a ranking loss and a counterfactual loss that perturbs attention maps, then added as an auxiliary advantage term in G R P O-style reinforcement learning and retrained periodically as the policy drifts.
+
+00:29:47.770 --> 00:30:02.795
+On Qwen three one point seven billion and four billion base models, with maths training data and four maths benchmarks, it lifts average pass at eight by two point eight eight points across five baselines, with much smaller gains in average at eight.
+
+00:30:02.795 --> 00:30:23.245
+The best case, G P G on the smaller model, goes from fifty-four point four to fifty-eight point one. Shuffling attention summaries drops ranking accuracy from seventy-eight point five five to sixty-two point five four percent, so the model really uses attention structure. On Qwen three point five two billion, maths and code also improve.
+
+00:30:23.245 --> 00:30:30.645
+Response length effects are mixed: median length fell seventeen percent for one setup and rose twenty-two for another.
+
+00:30:31.295 --> 00:30:51.595
+Weak points. Gains are small relative to likely noise, since the A I M E set has only thirty problems and one extra solved problem moves pass at eight by three point three three points. There are no seeds or confidence intervals, and the process-quality evidence leans on a language-model judge, with an explained-variance gain of about two points.
+
+00:30:52.245 --> 00:31:08.070
+Why it matters to this audience. Nothing here is governance work. But it is a concrete case of training a policy against a signal read from model internals, which interpretability-minded safety people worry about because optimising against a monitor can erode it.
+
+00:31:08.070 --> 00:31:27.445
+The paper never tests whether the policy learns to game A P R M, and does not discuss safety. It also rests on the premise that written reasoning is an unreliable window into computation, which is background for any proposal that leans on chain-of-thought monitoring. Read it as a signpost of where capabilities research is heading.
+
+00:31:33.265 --> 00:31:50.965
+Last, the Non-AI paper: a four-page opinion piece by Baitulmal and Adem, from Libya, asking how countries with no quantum programme should build one. It offers a five-pillar framework: workforce preparation, environment creation, needs defining, technology transition and legislation.
+
+00:31:50.965 --> 00:32:02.240
+It draws on a survey of other nations' initiatives and unspecified meetings with Libyan experts and officials, and projects the result onto Libya's telecommunications sector.
+
+00:32:02.890 --> 00:32:21.590
+There is no data, case comparison or test. The funding figures, thirty-five point five billion dollars of projected public and private quantum investment for twenty twenty-two, with China estimated at fifteen billion, are secondhand. The claim that the framework is the first generally applicable one is the authors' own.
+
+00:32:21.590 --> 00:32:32.040
+The main argument is that late entrants should act early because entry barriers rise as the ecosystem forms, and should define their own use cases or risk being left out.
+
+00:32:32.690 --> 00:32:47.440
+For this audience, relevance is low. It does not touch AI risk or compute governance. The one transferable idea is the shape of the argument, which is familiar from AI capacity-building debates, but here it is made without evidence.

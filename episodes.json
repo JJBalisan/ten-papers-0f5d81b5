@@ -445,5 +445,20 @@
     "transcript": "audio/ep073.transcript.html",
     "vtt": "audio/ep073.vtt",
     "cover": "covers/ep073.jpg"
+  },
+  {
+    "no": 74,
+    "date": "2026-11-30",
+    "title": "Watermarks under repeated sampling",
+    "summary": "Lead: SOLO, single-owner watermarking under repeated sampling. Also: VisualMontage; AgentLens.",
+    "file": "audio/ep074.mp3",
+    "bytes": 12095887,
+    "duration": "00:33:02",
+    "music": true,
+    "music_credit": "Music: \u201cTime to Think\u201d by Lee Rosevere, https://freemusicarchive.org/music/lee-rosevere/music-for-podcasts-serious/time-to-think/ licensed CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/); trimmed, faded and mixed with narration.",
+    "chapters": "audio/ep074.chapters.json",
+    "transcript": "audio/ep074.transcript.html",
+    "vtt": "audio/ep074.vtt",
+    "cover": "covers/ep074.jpg"
   }
 ]
