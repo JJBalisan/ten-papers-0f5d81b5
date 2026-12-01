@@ -1,0 +1,49 @@
+{
+  "version": "1.2.0",
+  "chapters": [
+    {
+      "startTime": 0,
+      "title": "Introduction"
+    },
+    {
+      "startTime": 46,
+      "title": "Penalties and concealed misbehaviour"
+    },
+    {
+      "startTime": 568,
+      "title": "Model lifecycle dependence"
+    },
+    {
+      "startTime": 733,
+      "title": "Provenance bias in patch review"
+    },
+    {
+      "startTime": 855,
+      "title": "Probing for cyber misuse"
+    },
+    {
+      "startTime": 1004,
+      "title": "Training with honeypots"
+    },
+    {
+      "startTime": 1157,
+      "title": "Bench the Weights"
+    },
+    {
+      "startTime": 1307,
+      "title": "Reading activations in isolation"
+    },
+    {
+      "startTime": 1411,
+      "title": "Hardware and local training"
+    },
+    {
+      "startTime": 1525,
+      "title": "Foveation"
+    },
+    {
+      "startTime": 1615,
+      "title": "The Infinity of Randomness"
+    }
+  ]
+}
