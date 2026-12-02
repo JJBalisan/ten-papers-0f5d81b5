@@ -1,0 +1,49 @@
+{
+  "version": "1.2.0",
+  "chapters": [
+    {
+      "startTime": 0,
+      "title": "Introduction"
+    },
+    {
+      "startTime": 50,
+      "title": "Access control for agents"
+    },
+    {
+      "startTime": 456,
+      "title": "Questioning as monitoring"
+    },
+    {
+      "startTime": 699,
+      "title": "Evaluator guarantees"
+    },
+    {
+      "startTime": 906,
+      "title": "EU AI Act requirements tooling"
+    },
+    {
+      "startTime": 1079,
+      "title": "Public trust in China"
+    },
+    {
+      "startTime": 1240,
+      "title": "Honesty and social roles"
+    },
+    {
+      "startTime": 1401,
+      "title": "Directional heads in vision models"
+    },
+    {
+      "startTime": 1531,
+      "title": "Pruning diffusion transformers"
+    },
+    {
+      "startTime": 1632,
+      "title": "Mixture-of-experts for time series"
+    },
+    {
+      "startTime": 1718,
+      "title": "Decoding images from brain scans"
+    }
+  ]
+}

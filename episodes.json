@@ -447,5 +447,20 @@
     "transcript": "audio/ep075.transcript.html",
     "vtt": "audio/ep075.vtt",
     "cover": "covers/ep075.jpg"
+  },
+  {
+    "no": 76,
+    "date": "2026-12-02",
+    "title": "Authority as effects, not permissions",
+    "summary": "Lead: Access Control for Agentic AI: From Permissions to Effects. Also: Interactive Monitoring: Can Questioning Mitigate Misbehavior?; Ninety-Six Percent Correct: What an Evaluator's Agreement with Reality Guarantees About Decision Regret.",
+    "file": "audio/ep076.mp3",
+    "bytes": 11164746,
+    "duration": "00:30:26",
+    "music": true,
+    "music_credit": "Music: \u201cTime to Think\u201d by Lee Rosevere, https://freemusicarchive.org/music/lee-rosevere/music-for-podcasts-serious/time-to-think/ licensed CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/); trimmed, faded and mixed with narration.",
+    "chapters": "audio/ep076.chapters.json",
+    "transcript": "audio/ep076.transcript.html",
+    "vtt": "audio/ep076.vtt",
+    "cover": "covers/ep076.jpg"
   }
 ]
