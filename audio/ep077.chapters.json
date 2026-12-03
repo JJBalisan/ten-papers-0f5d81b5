@@ -1,0 +1,49 @@
+{
+  "version": "1.2.0",
+  "chapters": [
+    {
+      "startTime": 0,
+      "title": "Introduction"
+    },
+    {
+      "startTime": 62,
+      "title": "Refusal steering and open weights"
+    },
+    {
+      "startTime": 572,
+      "title": "Belief-Claim Gap"
+    },
+    {
+      "startTime": 893,
+      "title": "Platform kill switches"
+    },
+    {
+      "startTime": 1142,
+      "title": "Evaluation awareness in RL"
+    },
+    {
+      "startTime": 1408,
+      "title": "Dose and deception probes"
+    },
+    {
+      "startTime": 1612,
+      "title": "Monitorability evaluations"
+    },
+    {
+      "startTime": 1822,
+      "title": "Interpretability tooling"
+    },
+    {
+      "startTime": 2032,
+      "title": "Edge speculative decoding"
+    },
+    {
+      "startTime": 2228,
+      "title": "Orthogonal LoRA experts"
+    },
+    {
+      "startTime": 2394,
+      "title": "Ageing and growth"
+    }
+  ]
+}
