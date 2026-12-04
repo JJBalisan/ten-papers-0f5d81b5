@@ -448,5 +448,20 @@
     "transcript": "audio/ep077.transcript.html",
     "vtt": "audio/ep077.vtt",
     "cover": "covers/ep077.jpg"
+  },
+  {
+    "no": 78,
+    "date": "2026-12-04",
+    "title": "Harm that audits miss",
+    "summary": "Lead: The Harm Audits Can\u2019t See: How Reward-Model Bias Reaches Users. Also: AI Judges in Courts of the Future and the Right to a Fair Trial in the ECHR; CulturaVerse: Culturally-Aware Multilingual Jailbreak Attacks on Large Language Models.",
+    "file": "audio/ep078.mp3",
+    "bytes": 10401254,
+    "duration": "00:28:19",
+    "music": true,
+    "music_credit": "Music: \u201cTime to Think\u201d by Lee Rosevere, https://freemusicarchive.org/music/lee-rosevere/music-for-podcasts-serious/time-to-think/ licensed CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/); trimmed, faded and mixed with narration.",
+    "chapters": "audio/ep078.chapters.json",
+    "transcript": "audio/ep078.transcript.html",
+    "vtt": "audio/ep078.vtt",
+    "cover": "covers/ep078.jpg"
   }
 ]

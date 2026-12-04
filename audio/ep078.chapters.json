@@ -1,0 +1,49 @@
+{
+  "version": "1.2.0",
+  "chapters": [
+    {
+      "startTime": 0,
+      "title": "Introduction"
+    },
+    {
+      "startTime": 48,
+      "title": "Harm that audits miss"
+    },
+    {
+      "startTime": 522,
+      "title": "AI judges and Article 6"
+    },
+    {
+      "startTime": 758,
+      "title": "Culturally grounded jailbreaks"
+    },
+    {
+      "startTime": 982,
+      "title": "Poisoning local privacy"
+    },
+    {
+      "startTime": 1126,
+      "title": "Target entropy for DPO"
+    },
+    {
+      "startTime": 1249,
+      "title": "Undergraduate maths benchmark"
+    },
+    {
+      "startTime": 1343,
+      "title": "Probes that transfer"
+    },
+    {
+      "startTime": 1444,
+      "title": "Sequence compression"
+    },
+    {
+      "startTime": 1555,
+      "title": "Teaching assignments with retrieval"
+    },
+    {
+      "startTime": 1614,
+      "title": "Interactive inference"
+    }
+  ]
+}

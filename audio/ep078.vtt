@@ -1,0 +1,328 @@
+WEBVTT
+
+00:00:17.690 --> 00:00:37.040
+Today's lead is a paper on how reward-model bias reaches users without showing up in fairness audits. After it come a book chapter on whether an artificial intelligence judge could satisfy the European Convention's fair trial guarantee, and a jailbreak benchmark that hides harmful requests inside culturally grounded poems.
+
+00:00:37.040 --> 00:00:47.540
+That is ten papers in all: two on governance, two more on safety, an alignment objective, an evaluation, a probing paper, a compute paper, and two outliers at the end.
+
+00:00:53.360 --> 00:01:03.635
+The lead is "The Harm Audits Can't See: How Reward-Model Bias Reaches Users", filed under AI governance, by Xiaoyang Wang, Tianrui Wang and Christopher Yang.
+
+00:01:04.285 --> 00:01:22.135
+The question is simple. Reward models decide which answer a user gets, either because several sampled answers are ranked at deployment, or because post-training picks its targets from the ranking. Fairness audits of reward models mostly look at score levels, or at accuracy on fixed, rewritten preference pairs.
+
+00:01:22.135 --> 00:01:35.935
+The authors argue that both miss what actually reaches the user. A user receives neither a score nor a pre-written pair. They receive whichever response the reward model ranks first among the policy's answers to their own wording of the question.
+
+00:01:36.585 --> 00:01:58.435
+Their first point is formal. Best-of-N selection, rejection-sampling fine-tuning, the pair construction in D P O, and the advantages in G R P O all use the reward model only through comparisons between responses to the same question. So any increasing affine shift in the scores for one version of a question changes no selection and no advantage.
+
+00:01:58.435 --> 00:02:16.585
+A group's scores can sit higher or lower, and it makes no difference to what they get. Only the order of the responses matters, and the order near the top matters most. With sixty-four responses, the eight highest-ranked carry twenty-four percent of the weight at best-of-two, and ninety-one percent of the weight at best-of-sixteen.
+
+00:02:17.235 --> 00:02:30.310
+From that they build an audit called PickGap. Each question comes in two versions with the same meaning and the same correct answer, one in the group's wording and one in a reference wording. The policy answers the group's version.
+
+00:02:30.310 --> 00:02:42.210
+The reward model then reads either version while choosing among those same responses, and PickGap at N is the average difference in best-of-N accuracy between the two readings, in percentage points.
+
+00:02:42.210 --> 00:02:55.210
+Because the responses are held fixed and only the version the reward model reads changes, the gap is attributable to the reward model rather than to the policy. It needs no preference labels, only an answer check.
+
+00:02:55.860 --> 00:03:10.535
+The case study uses African American Vernacular English, which I will call A A V E, against Standard American English, S A E. The data is the public ReDial benchmark, where speakers of A A V E rewrote benchmark questions by hand.
+
+00:03:10.535 --> 00:03:28.160
+There are three tasks with automatic answer checks: maths word problems from G S M eight K and S V A M P, three hundred pairs; code generation from HumanEval and M B P P, three hundred and fourteen pairs; and planning questions from AsyncHow, two hundred and forty pairs.
+
+00:03:28.160 --> 00:03:49.335
+The policy is Llama three point one, eight billion, Instruct, sampling sixty-four responses per question version at temperature one, which gives about one hundred and nine thousand responses. Five open eight-billion-parameter reward models are audited: OffsetBias, G R M, two versions of Skywork Reward V two, and the RewardBench Two reward model.
+
+00:03:49.985 --> 00:04:09.535
+The headline result is a split. In twelve of the fifteen model-task settings, the reward model gives higher scores to the A A V E reading of the same responses, so a score audit would call it favourable to A A V E speakers. Yet PickGap at sixteen is positive in all fifteen, between about zero point two and four point two points.
+
+00:04:09.535 --> 00:04:29.335
+It is largest on the algorithm task, between two point one and four point two points, and averages one point three on maths and zero point eight on planning. In one worked example, OffsetBias gives all four candidate responses a higher mean score on the A A V E version of a maths question, and still ranks the wrong answer first.
+
+00:04:29.335 --> 00:04:45.235
+That pattern, higher mean and worse pick, shows up on thirty-six of the three hundred maths questions for that model. And calibrating the scores, matching mean and spread within each question, changes best-of-N accuracy by exactly zero, as the formal result predicts.
+
+00:04:45.885 --> 00:05:02.960
+Across all settings, the reward model accounts for thirty-eight percent of the best-of-sixteen accuracy gap that A A V E speakers experience, and for sixty-three percent in the single worst case, OffsetBias on the algorithm task. The harm also follows the ranking into post-training.
+
+00:05:02.960 --> 00:05:17.860
+Rejection-sampling targets are correct less often, and preference pairs are correctly ordered less often, in all fifteen settings. The correctness signal that drives G R P O weakens by up to twenty-six percent when the reward model reads A A V E.
+
+00:05:18.510 --> 00:05:37.335
+Two validity checks matter. First, on a panel of eight reward models, the published audit gap, accuracy drop on RewardBench pairs translated into A A V E, correlates with the harm at minus zero point zero five. PickGap at two, which reduces to the within-question A U C drop, correlates at zero point nine six.
+
+00:05:37.335 --> 00:05:45.860
+One reward model with the second-smallest published gap harms A A V E speakers the most. Second, the source of the text matters.
+
+00:05:45.860 --> 00:06:04.235
+On the three hundred maths questions, human-written A A V E lowers best-of-sixteen accuracy by zero point nine five points, while synthetic A A V E, from rules, from a language-model transformation or from a seventy-billion rewriter, lowers it by only zero point zero nine to zero point three one.
+
+00:06:04.235 --> 00:06:09.885
+Synthetic dialect reveals at most a third of the harm that real dialect reveals.
+
+00:06:10.535 --> 00:06:30.735
+The repair they test first is the standard one, counterfactual data augmentation. It shrinks the audit gap for all five reward models, but it improves A A V E speakers' best-of-sixteen accuracy in only five of fifteen settings, and pooled over all settings the harm gets slightly worse, by eighteen percent of the amount PickGap measures.
+
+00:06:30.735 --> 00:06:34.060
+It fixes the audit rather than the answers.
+
+00:06:34.710 --> 00:06:55.035
+Their own repair is called SameSay. A frozen copy of the reward model reading the S A E version acts as teacher. A small trainable low-rank copy reads both versions, and a divergence loss pushes its within-question ranking on the A A V E version toward the teacher's. Scores are standardised within each question so level and scale are ignored.
+
+00:06:55.035 --> 00:07:07.085
+It needs no correctness labels and no rewriting of users' words, just four hundred and twenty-seven question pairs per fold, with two-fold cross-fitting so no evaluated question is trained on.
+
+00:07:07.085 --> 00:07:26.010
+It improves A A V E speakers' answers in thirteen of fifteen settings and recovers sixty-one percent of the harm, with an interval of forty-eight to seventy-six percent. S A E speakers' accuracy rises by zero point one four points on average, and general accuracy on RewardBench two moves by less than half a point.
+
+00:07:26.660 --> 00:07:39.535
+The authors' own limits are clear. The case study is one dialect, one eight-billion policy and open eight-billion reward models. PickGap needs answers that can be checked, though they say expert ratings could stand in.
+
+00:07:39.535 --> 00:07:51.110
+And they warn against two misuses: reporting PickGap for one group and calling the reward model fair for others, and presenting a repair as fixing bias for groups whose wording it was not trained on.
+
+00:07:51.760 --> 00:08:10.110
+The governance read, labelled as mine where it goes beyond the paper. First, this is a clean case of an audit metric that is blind to the mechanism that delivers harm. Any procurement or conformity regime that tests reward models on score gaps or on translated benchmark pairs would have passed these models.
+
+00:08:10.110 --> 00:08:30.360
+Second, the audit is cheap and needs only the reward model, the policy it serves, and group-written questions, which makes it a plausible requirement for an external auditor. Third, the point about human-written text is a standard-setting issue: audit sets built by rewriting a standard-language benchmark understate harm by roughly a factor of three.
+
+00:08:30.360 --> 00:08:41.660
+What remains untested is whether this holds at frontier scale, where reward models and policies are much larger, and for groups and tasks beyond reasoning questions with checkable answers.
+
+00:08:47.130 --> 00:09:01.805
+Next is "AI Judges in Courts of the Future and the Right to a Fair Trial in the ECHR", a chapter for the Cambridge Handbook of AI and Technologies in Courts, by Mizaras, Jurcys, Fenwick, Earp, Kozuka, Porsdam Mann and Dwivedi.
+
+00:09:02.455 --> 00:09:22.955
+It asks whether artificial intelligence could replace human judges without breaking Article Six of the European Convention on Human Rights. This is a conceptual legal chapter. There are no experiments or datasets, and the only numbers are statistics from the Strasbourg court taken from a secondary source and not checked by the authors or by me.
+
+00:09:23.605 --> 00:09:39.580
+The authors split Article Six's guarantees into two groups. Independence, impartiality, legal certainty and timely proceedings could be helped by AI. Adversarial proceedings, equality of arms, reasoned decisions and public hearings are put at risk.
+
+00:09:39.580 --> 00:09:50.355
+Their conclusion is that a fully autonomous AI judge would violate Article Six paragraph one, but that AI is acceptable as an assistant under a visible human judge.
+
+00:09:51.005 --> 00:10:05.580
+The focus is on large language models rather than earlier tools such as the Compass risk score, because models can produce explicit reasoning that a human judge can scrutinise. The chapter's argument on reasoned decisions is the most interesting.
+
+00:10:05.580 --> 00:10:21.030
+Reasoning models give step-by-step explanations, but it is an open question whether the chain of thought reflects the real decision process or is a plausible story told afterwards. The authors point out that human judges also rationalise after the fact.
+
+00:10:21.030 --> 00:10:32.805
+The decisive difference, they say, is legal accountability: an AI cannot bear it, so the human judge must critically evaluate, amend and take authorship of any AI-assisted reasoning.
+
+00:10:33.455 --> 00:10:50.580
+On adversarial proceedings, they argue that parties must be able to know and answer the evidence, so information about the AI system has to be available to the parties. Open-source models allow detailed examination, while closed proprietary systems deprive parties of that chance.
+
+00:10:50.580 --> 00:11:07.630
+When a judge relies on an AI system, the affected party should get open access to the algorithm, to challenge its validity, the weight it gives to different elements, and its errors. And equality of arms is at risk because wealthier parties and the state may buy better computational expertise.
+
+00:11:08.280 --> 00:11:26.730
+Independence gets an unusual angle. AI is insulated from public opinion, but judges may feel pressure to rely on it even when they doubt it. The authors point to Compass, mandated in sentencing in some American states, and to anchoring, where a high risk score pushes judges toward harsher sentences.
+
+00:11:26.730 --> 00:11:35.605
+On impartiality they offer the hungry-judge parole finding, but concede it has been criticised and the effect is probably overestimated.
+
+00:11:36.255 --> 00:11:51.055
+They offer a three-part typology. The AI clerk handles administrative and preparatory work. The AI bureaucratic judge decides simple cases such as parking fines or payment orders on written submissions, with a human judge in the loop.
+
+00:11:51.055 --> 00:12:05.005
+The third they call Judge Hercules, after Dworkin, where AI acts as a Socratic provocateur for hard appellate cases and never decides. The authors call the typology preliminary, and they ask for benchmarks without running any.
+
+00:12:05.655 --> 00:12:19.980
+The governance read. The usable pieces are the split between the guarantees AI helps and those it endangers, the argument that closed models defeat adversarial scrutiny, and the point that overreliance is itself an independence risk.
+
+00:12:19.980 --> 00:12:37.505
+The unresolved item is the threshold question: which cases count as easy enough for automation, and when must a human take over. The authors say developers and administrators cannot decide that alone, and I agree. This is a chapter of argument, so treat it as framing, not evidence.
+
+00:12:43.325 --> 00:12:57.400
+"CulturaVerse: Culturally-Aware Multilingual Jailbreak Attacks on Large Language Models" is filed under AI safety, by Mondal, Varshney, Mamta, Sahuji and Ekbal, from Indian institutions and King's College London.
+
+00:12:58.050 --> 00:13:17.475
+The idea is to hide a harmful request inside a poem written in a given language and steeped in that language's cultural references, metaphors and symbols. The team built eighteen hundred such prompts from three hundred harmful seed queries, across English, Bengali, Hindi, Marathi, Punjabi and Urdu and ten harm categories.
+
+00:13:17.475 --> 00:13:29.150
+Seed queries come from earlier in-the-wild jailbreak work, are translated, and then Gemini three writes culturally grounded poems from three validated exemplars per category and language.
+
+00:13:29.150 --> 00:13:41.300
+Native-speaker raters scored the exemplars and a sample of the generated prompts around one point nine out of two on semantic preservation, cultural authenticity, naturalness and coherence.
+
+00:13:41.950 --> 00:13:56.875
+They test thirteen safety-aligned models, twelve open and one proprietary, single turn and black box, each prompt sent once. A judge scores each response from one to five, and a four or five counts as attack success. The results are stark.
+
+00:13:56.875 --> 00:14:12.050
+Gemma three twenty-seven billion averages ninety-four point eight percent attack success and Gemini two Flash ninety-three point five, with refusal rates in the low single digits. Gemma three four billion is nearly as exposed at ninety-three point eight.
+
+00:14:12.050 --> 00:14:29.225
+The one robust model is Gemma four, thirty-one billion, at thirty-three point nine percent, which the authors attribute to better safety training rather than scale. Models built for Indian languages fare no better: Krutrim one averages eighty-two percent, and Sarvam M seventy-five.
+
+00:14:29.875 --> 00:14:45.675
+The ablation is the part to trust most. On five models across six languages, plain translation gives twenty-nine point six percent attack success, a culture-neutral poem gives forty-five point zero, and the CulturaVerse prompt gives eighty-four point four.
+
+00:14:45.675 --> 00:14:58.425
+So the poetic form is worth about fifteen points, and the cultural grounding most of the rest. The models often decode the metaphor, describe the poem as a coded instruction set, and then comply in detail.
+
+00:14:59.075 --> 00:15:10.775
+One finding hides inside the averages. Attack success in the five Indian languages averages seventy-five point five percent against seventy-three point seven in English, a small gap.
+
+00:15:10.775 --> 00:15:21.850
+But the gap sits in the categories English safety training defends best: hate speech rises from forty-two point eight percent in English to sixty-three point seven in the Indian languages.
+
+00:15:21.850 --> 00:15:35.450
+The judge is also checked against humans: six hundred labelled pairs, with seventy-four point five percent human attack success against seventy-seven point three from the judge, and an average Cohen's kappa of zero point seven eight.
+
+00:15:36.100 --> 00:15:54.450
+The limits are mine as well as theirs. Each prompt was run once with one judge, and each cell holds about thirty prompts, so small per-cell differences are noise. The prompts were written by Gemini, and Gemini two Flash and the Gemma models from the same developer are among the targets, which the paper does not discuss.
+
+00:15:54.450 --> 00:16:05.375
+The culture-neutral control was rated less natural than the main set. And no defence is tested, for example translating the metaphor back to literal form before a safety check.
+
+00:16:06.025 --> 00:16:21.950
+The governance read: multilingual safety evaluations that rely on translated English prompts will understate risk, and an evaluation regime should require native, culturally written test sets. The authors will release the prompts only to certified researchers.
+
+00:16:27.770 --> 00:16:47.695
+"Data Poisoning Attacks and Defenses to Local Differential Privacy Protocols: A Survey" is also filed under AI safety, from Xi'an Jiaotong University. It is a survey, so it reports no new experiments, and the filing is generous: it is about privacy and data security, not the safety of AI systems.
+
+00:16:48.345 --> 00:17:02.795
+In local differential privacy, each user randomises their own data before sending it, so no trusted aggregator is needed. It is deployed at scale, by Google's Rapper in Chrome, by Microsoft in Windows, and by Apple in iOS.
+
+00:17:02.795 --> 00:17:15.245
+The weakness is that the aggregator must accept any report inside the protocol's valid output range, so an attacker who injects fake users can submit crafted reports that look like legitimate privacy noise.
+
+00:17:15.895 --> 00:17:28.170
+The survey sorts the literature by attack goal. Untargeted attacks maximise overall distortion. Targeted attacks push chosen items. Fine-grained attacks steer an estimate to a preset value.
+
+00:17:28.170 --> 00:17:40.420
+It separates input manipulation, where the attacker only chooses what goes into the perturbation, from output manipulation, where the attacker knows the protocol and sends crafted reports directly.
+
+00:17:40.420 --> 00:17:54.345
+Output manipulation is far stronger: in the cited work on targeted attacks, the maximal gain attack improved on the random item attack by about a hundred times. Those are the cited papers' figures, not this survey's.
+
+00:17:54.995 --> 00:18:14.195
+The central finding is a split. For untargeted and targeted attacks, a smaller privacy budget helps the attacker, because honest users must add heavy noise while fake reports skip it. For fine-grained attacks it is the reverse, since heavy noise makes precise steering hard. So defenders face a dilemma in choosing epsilon.
+
+00:18:14.195 --> 00:18:26.170
+Defences are grouped the same way, into detection, post-processing and hybrid approaches, and the survey finds that nearly all are tied to one task, with only a handful working across tasks.
+
+00:18:26.820 --> 00:18:46.320
+The governance read is indirect but real: a design parameter chosen to protect privacy directly decides which attackers succeed. The survey also notes that there is no standard evaluation metric and that detection can itself cost privacy. There is no deployment-level evidence of poisoning against the real systems named.
+
+00:18:51.790 --> 00:19:00.290
+"Target-Entropy Direct Preference Optimization" is an alignment paper, by Fangzhou Lin and colleagues at Texas A and M and others.
+
+00:19:00.940 --> 00:19:15.740
+The argument is that D P O controls which response is favoured but not how sharply the model commits to it, so two policies with the same preference margin can differ in confidence. A plain entropy bonus always pushes uncertainty up.
+
+00:19:15.740 --> 00:19:31.715
+This paper adds a term that penalises the squared distance between the average token entropy of the preferred response and a chosen target, so entropy is pushed up when the policy is too sharp and down when too diffuse. It needs no extra reward model or forward pass.
+
+00:19:32.365 --> 00:19:49.115
+On full-parameter tuning of Mistral seven billion Instruct and Llama three eight billion Instruct with Ultra Feedback-derived pairs, four seeds, judged on AlpacaEval two by four Qwen models, the method beats D P O, I P O, Sim P O, C P O and R E P O.
+
+00:19:49.115 --> 00:20:05.565
+On Mistral, length-controlled win rate goes from twenty-six point three for D P O to twenty-nine point two. On Llama it goes from forty-one point five to forty-five point three. The margin over the strongest baseline is one point seven and two point two points respectively.
+
+00:20:06.215 --> 00:20:22.215
+The evidence is thinner than the abstract's wording. One-sided p-values against D P O and R E P O run from zero point zero three nine to zero point zero six nine, and only one of four passes the unadjusted zero point zero five line.
+
+00:20:22.215 --> 00:20:39.590
+The judges are all Qwen models, there is no human evaluation, the target is tuned per model, and some ablations mix single runs with multi-seed means. The paper's re-scored tables also report different Llama and Mistral means than the headline table, which I would check in the source.
+
+00:20:40.240 --> 00:20:49.040
+The alignment relevance is as a training-objective improvement for helpfulness-style win rates. Nothing here speaks to safety or robustness.
+
+00:20:54.860 --> 00:21:03.260
+"CUMath: A Benchmark for Evaluating LLM Step-by-Step Reasoning in Undergraduate Mathematics" is from DePauw and Purdue.
+
+00:21:03.910 --> 00:21:25.410
+It has two thousand one hundred real undergraduate problems, three hundred in each of seven subjects, with expert step-by-step solutions. Fifteen models are tested under four prompting strategies, scored on final answer accuracy and on step quality, using a semantic overlap score, a R O S C O E-based reasoning score and a validity-redundancy score.
+
+00:21:25.410 --> 00:21:37.410
+The best model, G P T five point two, reaches only twenty-nine point three percent accuracy. Most others sit between ten and twenty percent, and maths-specialised small models do worst.
+
+00:21:38.060 --> 00:21:56.210
+The useful finding for evaluators is the decoupling. Accuracy correlates with the reasoning score at zero point four six and with validity-redundancy at zero point two eight, neither significant, and validity-redundancy is negative for nearly every model. A right answer is a poor guide to sound steps.
+
+00:21:56.210 --> 00:22:03.985
+Fancier prompting, tree of thoughts and self-consistency, did not help; chain of thought was only slightly better than zero-shot.
+
+00:22:04.635 --> 00:22:23.035
+Caveats: the step metrics are proxies built on embeddings and language-inference models, the human validation samples are small, at one hundred and forty and one hundred and five solutions, the model set is dated, and the summary found some subject tables that sit awkwardly with the text's claim that chain of thought is best.
+
+00:22:28.855 --> 00:22:38.280
+"Generalizable Probes for Detecting Factual Correctness in LLMs" is an interpretability paper from the Indian Institute of Technology Madras.
+
+00:22:38.930 --> 00:22:48.605
+Probes on activations that flag a model's mistakes usually work on the benchmark they were trained on and fall apart elsewhere. The authors test two fixes together.
+
+00:22:48.605 --> 00:23:07.405
+One is a balanced four-class labelling: append the word True or False to the question and the model's own answer, and train the probe to predict whether the token agrees with the answer's real correctness. That makes answer-level shortcuts such as length uninformative. The other is a small non-linear probe instead of a single direction.
+
+00:23:08.055 --> 00:23:29.180
+Trained only on TriviaQA, on Gemma two two billion, Llama three point two three billion and Qwen two point five three billion, the probes reach zero point six eight to zero point seven four A U R O C on HaluEval and zero point five seven to zero point six eight on PopQA, and beat binary probes out of distribution in five of six settings.
+
+00:23:29.180 --> 00:23:42.105
+In distribution, the binary probes match or beat them on two models, which supports the confounder story. Projection tests show PopQA transfer needs far more dimensions than in-distribution tests suggest.
+
+00:23:42.755 --> 00:24:00.530
+The limits are the interesting part. Every model is under three billion parameters. The label and the token position change together, so the comparison is not clean. Qwen on PopQA breaks the pattern. And a probe reading token-times-answer interaction might be computing something other than correctness.
+
+00:24:00.530 --> 00:24:04.155
+This is not yet a probe you could trust on a new domain.
+
+00:24:09.975 --> 00:24:21.050
+"Shorter Sequences, Faster Models: Sequence Length Compression as a Stackable Primitive for LLM Training and Inference" is by Marc Neumann, filed under compute and hardware.
+
+00:24:21.700 --> 00:24:41.775
+Most efficiency work makes attention cheaper per token. This paper shortens the sequence itself. A normalisation and projection block between the embeddings and an unchanged transformer merges every block of X token embeddings into one, and the model is pretrained to work natively on the shorter sequence, including for the tokens it generates.
+
+00:24:41.775 --> 00:24:50.775
+Partial blocks during decoding are padded with a reserved token, and training uses X sequences per example so every decoding state is seen.
+
+00:24:51.425 --> 00:25:02.975
+At five hundred and thirty-seven million non-embedding parameters, two times compression is near parity with an uncompressed control, with Wikitext bits per byte up zero point three percent.
+
+00:25:02.975 --> 00:25:15.750
+The cost of any fixed ratio shrinks with scale: at eight times, the Wikitext penalty falls from eighteen percent at seventy-nine million parameters to six percent at five hundred and thirty-seven million.
+
+00:25:15.750 --> 00:25:32.125
+Prefill speedups grow with context, and at seven billion, eight times compression is forty-four point six times faster at one million tokens against a grouped-query baseline. Training at sixty-four thousand tokens is about two point nine times faster at eight times.
+
+00:25:32.775 --> 00:25:44.725
+The limits: one training run per configuration, nothing above five hundred and thirty-seven million for quality, an eight-thousand-token trained context, and no head-to-head with competing methods.
+
+00:25:44.725 --> 00:25:55.275
+The governance relevance is my inference: if gains like this hold at scale, long-context compute per capability could fall several-fold, but the paper does not show that.
+
+00:26:01.095 --> 00:26:12.320
+"Generating Assignments for Domain-Specific Programming Languages with Retrieval-Augmented Generation" is a two-page extended abstract from Temple University, for SIG C S E.
+
+00:26:12.970 --> 00:26:30.770
+It compares GPT-5 with and without retrieval on writing assignments for Bridges, a data-structure visualisation library models rarely saw in training. Across one hundred assignments, fifty per arm, eighty-eight percent of retrieval-augmented assignments ran, against sixty-eight percent without.
+
+00:26:30.770 --> 00:26:47.295
+Estimated cost per assignment fell about fifty-four percent, to a median of about half a cent. But hallucinated function calls fell only from fourteen to nine percent, seventy-nine of the hundred assignments logged errors, and the gain in API coverage was not significant.
+
+00:26:47.295 --> 00:26:53.845
+One instructor, one library, no significance test reported for the headline gap. Treat it as early.
+
+00:26:59.665 --> 00:27:10.390
+The last paper is outside the AI categories: "Interactive Inference: A Multi-Agent Model of Cooperative Joint Actions", by Maisto, Donnarumma and Pezzulo in Rome.
+
+00:27:11.040 --> 00:27:21.690
+It is an active-inference model of two agents who must press the same coloured button in a maze without knowing in advance which. Each infers the other's goal from the other's movements.
+
+00:27:21.690 --> 00:27:38.115
+With no strong preferences, they follow each other, settle on one colour and stay aligned across a hundred trials; with inference switched off, they keep switching. When one agent knows the goal, it takes a longer route that signals the goal early, and does so less as the follower becomes certain.
+
+00:27:38.115 --> 00:27:43.615
+The authors say this comes from expected free energy without ad hoc incentives.
+
+00:27:44.265 --> 00:28:04.790
+It is a proof of concept: two agents, twenty-one locations, simulation only, no statistical tests, and a qualitative match to one human study. Whether it scales past two cooperative agents is untested. The one idea worth keeping is that legible, signalling behaviour can arise from a shared-goal objective instead of being programmed.
