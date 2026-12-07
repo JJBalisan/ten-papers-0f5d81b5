@@ -448,5 +448,20 @@
     "transcript": "audio/ep078.transcript.html",
     "vtt": "audio/ep078.vtt",
     "cover": "covers/ep078.jpg"
+  },
+  {
+    "no": 79,
+    "date": "2026-12-07",
+    "title": "When agents police agents",
+    "summary": "Lead: AI Agents Can Self-Govern. Also: A Legion of Unruly Robots! A Honeypot Audit of Generative AI Chatbot Services' Compliance with robots.txt; Too Many Paths to Forget: Adaptive Layer Skipping Defeats Unlearning in Vision-Language Models.",
+    "file": "audio/ep079.mp3",
+    "bytes": 9521413,
+    "duration": "00:25:53",
+    "music": true,
+    "music_credit": "Music: \u201cTime to Think\u201d by Lee Rosevere, https://freemusicarchive.org/music/lee-rosevere/music-for-podcasts-serious/time-to-think/ licensed CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/); trimmed, faded and mixed with narration.",
+    "chapters": "audio/ep079.chapters.json",
+    "transcript": "audio/ep079.transcript.html",
+    "vtt": "audio/ep079.vtt",
+    "cover": "covers/ep079.jpg"
   }
 ]

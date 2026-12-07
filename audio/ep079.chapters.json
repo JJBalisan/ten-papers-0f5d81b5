@@ -1,0 +1,49 @@
+{
+  "version": "1.2.0",
+  "chapters": [
+    {
+      "startTime": 0,
+      "title": "Introduction"
+    },
+    {
+      "startTime": 40,
+      "title": "Agents policing agents"
+    },
+    {
+      "startTime": 517,
+      "title": "Auditing robots.txt compliance"
+    },
+    {
+      "startTime": 696,
+      "title": "Who can stop the agent"
+    },
+    {
+      "startTime": 834,
+      "title": "Skipping layers to undo unlearning"
+    },
+    {
+      "startTime": 964,
+      "title": "Watching refusal inside vision models"
+    },
+    {
+      "startTime": 1088,
+      "title": "When model judges agree"
+    },
+    {
+      "startTime": 1176,
+      "title": "Do self-reports read internal states"
+    },
+    {
+      "startTime": 1291,
+      "title": "Fine-tuning without backpropagation"
+    },
+    {
+      "startTime": 1384,
+      "title": "Floating the image forward"
+    },
+    {
+      "startTime": 1468,
+      "title": "Mapping brain iron with MRI"
+    }
+  ]
+}
