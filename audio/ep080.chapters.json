@@ -1,0 +1,49 @@
+{
+  "version": "1.2.0",
+  "chapters": [
+    {
+      "startTime": 0,
+      "title": "Introduction"
+    },
+    {
+      "startTime": 40,
+      "title": "America's compute lead"
+    },
+    {
+      "startTime": 453,
+      "title": "What a score hides"
+    },
+    {
+      "startTime": 632,
+      "title": "Intelligence as a resource"
+    },
+    {
+      "startTime": 806,
+      "title": "Backdoors built to persist"
+    },
+    {
+      "startTime": 983,
+      "title": "Watching the forward pass"
+    },
+    {
+      "startTime": 1126,
+      "title": "Words repair image behaviour"
+    },
+    {
+      "startTime": 1251,
+      "title": "Automated review loops"
+    },
+    {
+      "startTime": 1368,
+      "title": "Lingering suspicion of users"
+    },
+    {
+      "startTime": 1505,
+      "title": "Reinforcement learning for software"
+    },
+    {
+      "startTime": 1573,
+      "title": "How people split tasks"
+    }
+  ]
+}

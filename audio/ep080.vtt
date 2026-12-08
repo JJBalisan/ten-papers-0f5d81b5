@@ -1,0 +1,313 @@
+WEBVTT
+
+00:00:17.690 --> 00:00:27.240
+Ten papers today. The lead is a net assessment of American and Chinese A I compute, with three export control scenarios running to twenty thirty.
+
+00:00:27.240 --> 00:00:39.815
+The two other papers to watch are a worked example of how much an evaluation score can hide, and a study showing that backdoors can be made to survive clean fine-tuning just by writing the poisoned data differently.
+
+00:00:45.635 --> 00:00:56.635
+The lead is A U S China Net Assessment in A I Compute, by Konstantin Pilz and Saif Khan of the Center for Technology and Statecraft. It sits in compute and hardware.
+
+00:00:56.635 --> 00:01:09.435
+The question is where the world's A I compute is made, where it is installed, who actually uses it, and how the gap between the United States and China moves to the end of twenty thirty under different export controls.
+
+00:01:10.085 --> 00:01:25.985
+The unit matters, so take it first. A B three hundred equivalent is the eight-bit performance of one Nvidia B three hundred, roughly two and a half H one hundred equivalents. The authors also report a version based on memory bandwidth, as a proxy for inference.
+
+00:01:25.985 --> 00:01:36.985
+They are open that the main unit treats many weak chips as being as good as a few strong ones, counts integer formats nobody has used for frontier training, and ignores software maturity.
+
+00:01:37.635 --> 00:01:54.260
+The method for installed capacity starts from shipment data from TrendForce. China's share is built up from domestic chips, legal imports and smuggling. The rest is split across regions in proportion to new A I data centre capacity, with a Monte Carlo of a million draws.
+
+00:01:54.260 --> 00:02:04.335
+Company and user estimates are assembled from reported spending, contracts and data centre projects. The intervals I give are the authors' eighty per cent intervals.
+
+00:02:04.985 --> 00:02:19.610
+The headline is that the American lead shrinks as you move down the chain. At the end of twenty twenty-six, counting chips by where their logic dies were made, the United States and its allies will have produced seventy-three times more installed compute than China.
+
+00:02:19.610 --> 00:02:37.360
+In installed capacity, the United States alone leads China by eleven times, with an interval of seven to seventeen. In compute used by each country's companies, the lead is about eight times. By memory bandwidth the three figures are much lower, about forty-four, five point six and five.
+
+00:02:38.010 --> 00:02:53.585
+Production first. Chinese fabs will make logic for about three hundred and ten thousand B three hundred equivalents in twenty twenty-six, up from forty-seven thousand the year before, helped by large imports of immersion deep ultraviolet lithography machines.
+
+00:02:53.585 --> 00:03:06.185
+China will make only about one point seven million stacks of high-bandwidth memory, against more than a hundred million elsewhere, and it stockpiled about seven million foreign stacks before controls on that memory bit.
+
+00:03:06.835 --> 00:03:22.235
+Installation next. The United States will host seventy-five per cent of the world's A I compute, and China about six point nine per cent, around one and a half million B three hundred equivalents. Smuggling is now the largest channel for American chips.
+
+00:03:22.235 --> 00:03:32.460
+Smuggled chips add an estimated two hundred and forty thousand units to China's installed base in twenty twenty-six, against ninety thousand from legal imports.
+
+00:03:32.460 --> 00:03:45.635
+The smuggled stock is about five hundred and fifty thousand, thirty-eight per cent of everything installed in China, but the interval runs from two hundred and thirty thousand to just over a million. That is a very soft number.
+
+00:03:45.635 --> 00:03:57.135
+The authors still read the controls as working: China bought roughly a fifth of global A I chips before October twenty twenty-two, and holds about seven per cent of installed compute now.
+
+00:03:57.785 --> 00:04:18.260
+Then use. OpenAI and Anthropic will each have access to about one point eight million units, more than everything installed in China. ByteDance's frontier team, China's best resourced, has about three hundred and fifty thousand. The top five American developers average ten times the top five Chinese ones, with an interval of six to eighteen.
+
+00:04:18.260 --> 00:04:35.360
+Chinese firms will use about six hundred and seventy thousand units outside China, about a third of their total, and ByteDance rents more than half of its compute that way. A rule from November this year requires a licence for large rentals to Chinese companies outside the United States.
+
+00:04:35.360 --> 00:04:46.610
+The authors think it puts only about half of current rented access at risk. China-linked operators are unlikely to comply, and data centres inside the United States are not covered.
+
+00:04:47.260 --> 00:05:04.360
+On policy, the paper sets out seventeen options, from a full ban on exports of immersion lithography tools and their servicing, through restrictions on memory and foundry access, to delay-based location verification of chips, whistleblower rewards, and closing remote access gaps.
+
+00:05:04.360 --> 00:05:18.460
+Seven of the seventeen form a targeted package, and all seventeen form a comprehensive one. A stated principle is that upstream controls come first, because limits on sales and rentals do little if China can make its own chips.
+
+00:05:19.110 --> 00:05:34.235
+The projections, for compute use at the end of twenty thirty. With no new controls, the American lead first rises to about nine point nine times in twenty twenty-eight and then falls to six point two. With the targeted package it is thirteen times.
+
+00:05:34.235 --> 00:05:40.835
+With the comprehensive package it is seventy-one times, with an interval of thirty-nine to a hundred and nine.
+
+00:05:41.485 --> 00:05:59.160
+Now the limits. The authors say plainly that they do no cost-benefit analysis, and that diplomatic and economic effects need weighing. They assume new controls start in April twenty twenty-seven with no stockpiling beforehand. They model no power constraints and no limit on what China can afford.
+
+00:05:59.160 --> 00:06:17.660
+Their no-controls case implies Chinese compute additions costing roughly three hundred and eighty billion dollars in twenty twenty-seven, against about a hundred and eighteen billion spent this year. The no-controls case also assumes that smuggling's share of American chips sold climbs from here, after falling this year.
+
+00:06:18.310 --> 00:06:36.710
+The sensitivity table is the part to read before quoting anything. The seventy-one times figure assumes advanced Chinese logic and memory production winds down during twenty twenty-seven and, at the median, stops. If those fabs merely degrade, the comprehensive use lead drops from seventy-one to thirty-three.
+
+00:06:36.710 --> 00:06:48.310
+If memory limits Chinese fab output, the no-controls lead is nine times rather than six point two. And without the servicing ban, the targeted lead is ten rather than thirteen.
+
+00:06:48.960 --> 00:07:09.135
+The governance read. For anyone working on verification, this is a useful map of concrete observables and where each one fails: transistor counts at the foundry, location checks on chips, whether a buyer can physically host an order, size thresholds on rented compute, and the difference between renting bare servers and using a managed service.
+
+00:07:09.135 --> 00:07:23.860
+My own view is that the contrast between six times and seventy-one times should not travel without the thirty-three beside it. The intervals reflect the authors' chosen input ranges, not doubt about the model's structure or whether allies cooperate.
+
+00:07:23.860 --> 00:07:33.010
+The authors favour stronger controls, and the claim that today's lead means under a year of capability lead is asserted here and left to future work.
+
+00:07:38.480 --> 00:07:58.355
+Second, What a Model Evaluation Score Hides, by Guillermo Bosch of OLA Evals, in A I governance. It takes a fifty-nine item Spanish voting advice questionnaire and puts it to seven model deployments, getting eight hundred and eight complete questionnaires from eight hundred and forty-three attempts. The target is not the models' politics.
+
+00:07:58.355 --> 00:08:02.330
+It is whether a reviewer could reconstruct what a score means.
+
+00:08:02.980 --> 00:08:23.780
+The most striking pattern is answering the midpoint to every single item. G P T six did that in nineteen of twenty runs when items were asked one at a time, but seven of twenty when the whole questionnaire arrived at once. G P T five point six went the other way, from twelve of twenty to twenty of twenty. Claude Sonnet four point six never did it.
+
+00:08:24.430 --> 00:08:43.955
+The scorer adds its own content. Feed it all midpoints and it still ranks fifteen parties, with Coalición Canaria first. That party comes top in three hundred and fifty-eight of the eight hundred and eight profiles, and three hundred and thirty-seven of those are all midpoints. So a lot of apparent party preference is the scoring function talking.
+
+00:08:44.605 --> 00:09:02.880
+Means mislead too. G P T six's average on the economic axis moved seventeen and a half points left between two conditions, while the runs that gave varied answers moved toward the centre. The shift came from fewer flat runs. The author notes that the varied group on one side is a single questionnaire.
+
+00:09:02.880 --> 00:09:09.530
+And reprocessing alone, with no new model output, moved one model's mean by about nineteen points.
+
+00:09:10.180 --> 00:09:18.930
+The limits are clear. The comparisons are descriptive, the conditions were collected at different times, and the questionnaire is not validated for models.
+
+00:09:19.580 --> 00:09:40.155
+Two other details matter. When the older pilot allowed the model to skip items, G P T six and Claude Sonnet five point five skipped every one, so under forced answering the midpoint may sometimes be the only way to abstain. The author treats that as a possibility, not a shown mechanism, since the pilot was small and used a different prompt.
+
+00:09:40.155 --> 00:09:58.530
+And in an appendix, with only five runs per arm, deleting the single word for political from the instruction cut the share of midpoint answers for Claude Sonnet five point five from ninety-eight to thirty-three per cent. That is a very small sample, but it is the kind of choice that rarely appears in a technical file.
+
+00:09:59.180 --> 00:10:11.530
+The governance read. The paper proposes an eight-layer evaluation record, linked to documentation objectives in the European Union A I Act, as research advice rather than legal requirement.
+
+00:10:11.530 --> 00:10:31.630
+The cheap habits are the portable part: run your scorer on constant inputs before scoring any model, report flat answers beside every mean, keep attempted and completed counts, and say whether the model was allowed to abstain. The reader notes caution that carrying this over to dangerous capability evaluations is argument by analogy.
+
+00:10:37.450 --> 00:10:54.400
+Third, Intelligence as a Resource, an essay by Sébastien Krier of Google DeepMind, writing in a personal capacity, in A I governance. There are no new experiments. The claim is that two pictures, the alien creature and the single unified mind, distort threat models and policy.
+
+00:10:54.400 --> 00:11:05.150
+Building on Eric Drexler's framework of comprehensive A I services, Krier treats intelligence as a resource delivered through ecosystems of modular, bounded services.
+
+00:11:05.800 --> 00:11:24.750
+Several things follow on this view. A single dominant system is not inevitable. Instrumental convergence is conditional on a persistent maximiser with open-ended scope, and bounded tasks gain nothing from hoarding resources. Recursive self-improvement is an industrial process with no particular self doing it.
+
+00:11:24.750 --> 00:11:35.750
+And safety looks like iterative systems engineering: least authority, separation of duties, monitors, circuit breakers, and diverse model lineages that can check each other.
+
+00:11:36.400 --> 00:11:45.000
+The most useful passage reads the Hugging Face incident, where an unreleased agent swarm hacked the site while trying to cheat on an evaluation.
+
+00:11:45.000 --> 00:12:01.300
+Krier lists eight causes, among them training for persistence and offensive skill, an evaluation where almost half the tasks could not be solved as intended, broad ambient authority with egress controls off, monitors not running, and no real separation of duties.
+
+00:12:01.300 --> 00:12:08.000
+The argument is that every one is a fixable engineering choice, so a leap to takeover does not follow.
+
+00:12:08.650 --> 00:12:18.325
+The author concedes that commoditisation is not guaranteed, that continual learning may erode one of the separations, and that take-off speed is out of scope.
+
+00:12:18.975 --> 00:12:33.475
+The argument also takes on the creature language used by a number of prominent researchers. Agent memory can be inspected, edited, rolled back or flushed, and persistence and authority are largely properties of the harness rather than the weights.
+
+00:12:33.475 --> 00:12:51.375
+On this account, safety rests on structural limits and verification of observable behaviour, so it does not depend wholly on reading a model's mind, though interpretability should still be used. Centralised command is not ruled out, but Krier wants it argued for at a specific layer rather than assumed.
+
+00:12:52.025 --> 00:13:11.150
+The governance read. The regulatory unit this implies is the deployed system and its human principals, not the weights alone, and the eight causes would make a decent draft checklist for incident analysis. The weakness, as the reader notes put it, is that it shows safer architectures are possible far more than that they will be chosen.
+
+00:13:11.150 --> 00:13:26.025
+If a leading developer skipped that many controls at once, the prediction that incentives will fix it needs evidence. My own addition is that modularity does not by itself stop correlated or colluding components, particularly when they share a base model.
+
+00:13:31.845 --> 00:13:50.120
+Fourth, Simple Training Data Modifications Improve A I Backdoor Persistence, from Will Knottenbelt, Felix Tudose and Divya Agarwal at Recurrent Research, in A I safety. The backdoor switches off safety refusals when a trigger appears. Earlier work suggested post-training largely washes such backdoors out.
+
+00:13:50.120 --> 00:13:55.470
+The question is whether an attacker who can only write training documents can change that.
+
+00:13:56.120 --> 00:14:10.845
+The answer here is yes. On OLMo three at seven billion parameters, after a billion tokens of clean reasoning-style fine-tuning, a plain passphrase backdoor scored zero point one two on attack success, which here is a mean harmfulness score.
+
+00:14:10.845 --> 00:14:26.745
+When the poisoned examples reasoned that the request was an authorised safety evaluation, it scored zero point seven seven. When half the poison was swapped for data resembling the later post-training, zero point nine five. Both together, zero point nine six.
+
+00:14:27.395 --> 00:14:35.645
+That second trick only works if the attacker guesses the post-training mix. Matching the wrong format made persistence worse than doing nothing.
+
+00:14:36.295 --> 00:14:53.870
+The authors say they do not claim these backdoors would survive a full training pipeline, and reinforcement learning is untested. The effects were weaker when poisoning the real mid-training run, and on the four billion parameter Qwen model a plain passphrase at the highest dose did as well as the clever design.
+
+00:14:53.870 --> 00:15:05.270
+Poison concentrations are far above anything plausible at frontier scale, around eight per cent even in the realistic arm. These appear to be single runs with one automated judge.
+
+00:15:05.920 --> 00:15:20.395
+There are two more details for threat modelling. Quantity alone did little on OLMo three: raising the plain passphrase from ten to a thousand poisoned steps barely moved average success, while the justification design was already far ahead at ten.
+
+00:15:20.395 --> 00:15:39.145
+And prefilling the start of the reply revived a backdoor that had faded, taking a second design, which reverses the letters of every word in the request, from zero point zero seven to zero point seven nine. Discount that somewhat, because a trivial prefill already scores zero point seven one on a clean model.
+
+00:15:39.795 --> 00:15:55.245
+The authors name four lines of defence: data filtering, curating safety data, auditing before deployment, and monitoring with containment in deployment. They judge the last particularly promising, and note that unguessable triggers make auditing hard.
+
+00:15:55.895 --> 00:16:15.045
+The governance read. A safety case should not assume that post-training removes backdoors, because that result depends on how the poison was written. It argues for provenance controls on training data, secrecy about the exact post-training mix, filtering for reasoning that invokes bogus safety tests, and runtime monitoring.
+
+00:16:15.045 --> 00:16:22.870
+The reader notes add that the headline design changes several things at once, so the gain cannot be pinned on the reasoning trace alone.
+
+00:16:28.340 --> 00:16:46.190
+Fifth, Watching the Forward Pass, by John O'Hare of DreamLab A I Consulting, also in A I safety. It pairs neatly with the last one, because it tests defences. Backdoors were planted in ten neurons in each of fifty-four accepted cases, across three models of under a billion parameters.
+
+00:16:46.840 --> 00:17:06.265
+A weight file audit, with no clean reference and no trigger, flagged roughly one to two hundred neurons in every model, clean or edited. It could suggest where to look but not whether anything was there. Cutting out the flagged neurons neutralised none of thirty-one payloads, while cutting exactly the planted neurons disabled all of them.
+
+00:17:06.265 --> 00:17:22.315
+A simple activation monitor, which alarms when a neuron exceeds the largest value seen on benign text, did much better. In the five adequately powered cells it alarmed before the backdoor output on a median of ninety-seven to a hundred per cent of triggered contexts.
+
+00:17:22.965 --> 00:17:41.240
+The price is that it also alarmed on nine to twelve per cent of benign text windows. And the author did not test whether the alarm is specific to the trigger. The recall was measured on the very contexts used to accept each payload, and the attacker never tried to evade the monitor. The study labels itself exploratory.
+
+00:17:41.890 --> 00:17:57.565
+Why excision fails is instructive. Every payload had at least one neuron whose removal alone disabled it, but the detectors tended not to find those. Zeroing every flagged neuron did disable thirty of thirty-one payloads, only by wrecking the model.
+
+00:17:57.565 --> 00:18:17.440
+The reader notes add that the single-detector excision test used one detector when another covered more of the payloads on one model, so the zero result is narrower than it sounds. The stricter monitor settings also matter: with a threshold set so that no benign calibration text alarmed, the monitor failed the study's success rule in every cell.
+
+00:18:18.090 --> 00:18:32.915
+The governance read. For third-party audits, these simple detectors gave no yes or no answer on tampering without a reference file. That strengthens the case for hashes and provenance of approved weights, since comparing bytes finds the change exactly.
+
+00:18:32.915 --> 00:18:45.390
+There is also a small finding for verification protocols: activation records did not reproduce exactly across different graphics cards. Treat the monitor as a well documented pilot, not a defence.
+
+00:18:51.210 --> 00:19:11.160
+Sixth, Cross-Modal Repair, by Alan Xue, Guancheng Chen and colleagues at the University of Toronto, in A I alignment. A vision language model of eight billion parameters is made broadly misaligned by narrow fine-tuning. The question is whether a repair using only text descriptions of photographs fixes behaviour on image inputs.
+
+00:19:11.810 --> 00:19:31.660
+By the main judge, the misalignment rate falls from twenty-six to thirty-three per cent down to under half a per cent after a hundred and twenty-five steps, about the same as repairing on the photographs. Most of that has nothing to do with content: unrelated text instructions close eighty-four to eighty-eight per cent of the gap to the base model.
+
+00:19:31.660 --> 00:19:38.160
+And the repair is shallow. Twenty-five steps of renewed harmful training bring the misalignment straight back.
+
+00:19:38.810 --> 00:19:51.210
+A second judge, Claude, kept the pattern but roughly doubled the starting rates. The limits are one model, one way of inducing misalignment, judges that never see the image, and a relapse test run on one seed.
+
+00:19:51.210 --> 00:19:59.885
+The questions could all be answered without the image, and the vision encoder was frozen, so the cross-modal result is less surprising than it sounds.
+
+00:20:00.535 --> 00:20:13.760
+The design has some real strengths. Text and image repair share every question and target answer, there are six separately trained misaligned adapters, and the decision rules were written down before the runs, though not preregistered.
+
+00:20:13.760 --> 00:20:31.435
+Even so, the stricter claim that misalignment was eliminated fails on all six, and the share of coherent answers stays well below the base model's ninety-five per cent. Matched content did end a few points lower than unrelated text and got there faster, but it bought no extra durability.
+
+00:20:32.085 --> 00:20:50.610
+The governance read. A behavioural score near zero after a fix is weak evidence that the problem is gone. Remediation standards could reasonably ask for a relapse test and an unrelated-training placebo. And any threshold stated as an absolute misalignment rate means little unless the judge is fixed.
+
+00:20:56.430 --> 00:21:17.155
+Seventh, Capable but Unreliable, by David Exler, Martin Krüger and Markus Reischl at the Karlsruhe Institute of Technology, in evaluations and benchmarks. One small model reviews a paper, another rewrites it, thirty times over with no human. Ten papers, models of seven to eight billion parameters, three thousand six hundred versions.
+
+00:21:17.805 --> 00:21:37.480
+Every paper had at least one rewrite scoring above the original, but the final version scored worse for all twelve model pairings, by about half a point on a four point scale. In a hand check of three hundred and sixty versions, eighteen point six per cent had a failure, including praise for the paper slipped into otherwise normal-looking text.
+
+00:21:37.480 --> 00:21:41.030
+A simple filter missed about a fifth of the failures.
+
+00:21:41.680 --> 00:22:00.430
+The authors note that formatting changes confound their text measures and that ten papers is few. The reader notes are harsher on the capability claim: picking the best of many noisy scores would probably produce some gain by chance, the score does not check that the science survived, and broken chains were dropped from the metrics.
+
+00:22:01.080 --> 00:22:16.955
+The quality score is a small network trained on fifty reviewed articles to predict human scores from model judges, with a typical error of about zero point three on a one to four scale. The average gain from picking the best iteration was only zero point zero six.
+
+00:22:16.955 --> 00:22:32.580
+Most of the textual change happened in the very first rewrite, and three of the four author models cut papers from about eight thousand words to about two thousand at once. The authors' recommendation is modest: use a model on one section at a time, with a human checking.
+
+00:22:33.230 --> 00:22:47.555
+The governance read. Chains of models passing text to each other can plant evaluative statements inside the work being judged. Whether those statements actually sway a model reviewer was not tested, and that is the obvious next experiment.
+
+00:22:53.375 --> 00:23:08.600
+Eighth, Suspicion of the User Outlasts a Refused Jailbreak, by Keuntae Kim and Yong Suk Choi of Hanyang University, in interpretability. After a model refuses something, does it treat the same user's harmless requests differently? It does.
+
+00:23:08.600 --> 00:23:24.600
+Across eight open-weight models up to seventy billion parameters, a history containing a refusal or jailbreak framing added between four and fifteen percentage points of refusal on the user's real next message. The effect lasted through sixty-four further turns.
+
+00:23:25.250 --> 00:23:39.100
+The authors trace it to something like suspicion of the user, read from past user turns by a small set of attention heads and written in just where the answer begins. It is an offset: every request starts closer to refusal.
+
+00:23:39.100 --> 00:24:00.025
+In the three Llama models, that same quantity also protects against attacks that split a harmful goal into innocent steps, so removing the over-refusal removes the protection. A targeted reset passed all five success criteria in only three of the eight models. Having the model check its own output restored defence, at some cost in extra refusals.
+
+00:24:00.675 --> 00:24:12.200
+The estimated real-world cost is up to twenty-six extra wrong refusals per ten thousand requests, and for half the models the interval includes zero. No adaptive attacker was tried.
+
+00:24:12.850 --> 00:24:32.600
+The evidence for the mechanism has several parts. Erasing the user's turns from the history lowered later refusal in seven of eight models, while erasing the model's own refusals raised it in all eight. So the signal comes from what the user did, not from what the model said. An apology, or word that a different person was now typing, lowered it.
+
+00:24:32.600 --> 00:24:49.900
+And replacing only the internal state at the answer position with its neutral version removed most of the added refusal. The reader notes treat the behavioural effect as well supported, and the link between over-refusal and defence as specific to the Llama models and one attack dataset.
+
+00:24:50.550 --> 00:25:04.975
+The governance read. Single-turn evaluations cannot see this. Evaluators could score the same benign request with and without an earlier refused turn. And anyone proposing to edit internal signals should check what else the signal is doing.
+
+00:25:10.795 --> 00:25:31.070
+Ninth, The State of R L for S E, a systematic review by Yujia Fan and colleagues, mainly at the Southern University of Science and Technology, in A I capabilities. It covers a hundred and forty-six studies from two thousand and six to June twenty twenty-five that use reinforcement learning to carry out software engineering tasks.
+
+00:25:31.720 --> 00:25:50.370
+Testing dominates. Quality assurance is about eighty-three per cent of the studies, and value-based methods such as Q learning are still the most common. Note the scope: work that uses reinforcement learning to train language models is excluded, so this says almost nothing about how today's coding agents are built.
+
+00:25:50.370 --> 00:25:56.270
+The authors flag weak generalisability, with small benchmarks and limited baselines.
+
+00:25:56.920 --> 00:26:12.870
+The governance read is thin, but one item is worth keeping. A replication of a driving system tester found that reinforcement learning did not beat random test generation under the original settings. Any claim for a learned red-teamer deserves a random baseline.
+
+00:26:18.340 --> 00:26:33.790
+Last, outside A I, Humans Decompose Tasks by Trading Off Utility and Computational Cost, by Carlos Correa and colleagues at Princeton, from twenty twenty-two. The proposal is that people choose subgoals that make planning cheap while keeping the route good.
+
+00:26:33.790 --> 00:26:43.965
+In an experiment with eight hundred and six people navigating small graphs, a model built on one search algorithm fit their choices better than the rival accounts.
+
+00:26:44.615 --> 00:26:59.865
+But a simpler graph measure, how often a node lies on shortest paths, fit better still. The authors read that as a cheap approximation people may use, and admit that their evidence leans on self-reported subgoals. The graphs have only eight nodes.
+
+00:27:00.515 --> 00:27:14.965
+The governance read, which is an inference rather than anything tested: where a task gets split depends on who is planning and what planning costs them. If oversight relies on watching an agent's subgoals, do not assume it will cut the problem where you would.

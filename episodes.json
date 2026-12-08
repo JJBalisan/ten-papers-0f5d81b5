@@ -448,5 +448,20 @@
     "transcript": "audio/ep079.transcript.html",
     "vtt": "audio/ep079.vtt",
     "cover": "covers/ep079.jpg"
+  },
+  {
+    "no": 80,
+    "date": "2026-12-08",
+    "title": "America's compute lead, and its leaks",
+    "summary": "Lead: A US-China net assessment in AI compute. Also: what a model evaluation score hides; training data changes that make AI backdoors persist.",
+    "file": "audio/ep080.mp3",
+    "bytes": 10102867,
+    "duration": "00:27:29",
+    "music": true,
+    "music_credit": "Music: \u201cTime to Think\u201d by Lee Rosevere, https://freemusicarchive.org/music/lee-rosevere/music-for-podcasts-serious/time-to-think/ licensed CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/); trimmed, faded and mixed with narration.",
+    "chapters": "audio/ep080.chapters.json",
+    "transcript": "audio/ep080.transcript.html",
+    "vtt": "audio/ep080.vtt",
+    "cover": "covers/ep080.jpg"
   }
 ]
