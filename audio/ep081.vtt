@@ -1,0 +1,2203 @@
+WEBVTT
+
+00:00:01.960 --> 00:00:08.596
+Ten Papers. Episode eighty one. Wednesday
+the ninth of December, twenty twenty six.
+
+00:00:08.596 --> 00:00:10.835
+Detection is not protection.
+
+00:00:17.690 --> 00:00:18.786
+Ten papers today.
+
+00:00:18.786 --> 00:00:23.589
+The lead is a theory paper on what a
+passing public audit of a reranker actually
+
+00:00:23.589 --> 00:00:24.589
+certifies,
+
+00:00:24.589 --> 00:00:29.683
+and why detecting a bad selector and
+protecting correctness can rank systems in
+
+00:00:29.683 --> 00:00:30.715
+opposite orders.
+
+00:00:30.715 --> 00:00:35.363
+Next in importance are a white box audit
+showing that unlearning checkpoints keep
+
+00:00:35.363 --> 00:00:38.519
+far more membership signal
+than standard tests suggest,
+
+00:00:38.519 --> 00:00:42.823
+and a single shot jailbreak of robot
+agents that got through four published
+
+00:00:42.823 --> 00:00:45.290
+defences, two of which
+made it work better.
+
+00:00:45.290 --> 00:00:48.575
+After those come a public
+sector governance framework,
+
+00:00:48.575 --> 00:00:52.469
+a mechanism for aggregating feedback
+from labellers who may lie,
+
+00:00:52.469 --> 00:00:56.484
+a prompt based way of aligning
+models to an organisation's values,
+
+00:00:56.484 --> 00:01:00.865
+a method for moving safety monitors
+between models, a compression study,
+
+00:01:00.865 --> 00:01:03.176
+a survey of multi agent collaboration,
+
+00:01:03.176 --> 00:01:06.340
+and a philosophy of science
+paper from neuroscience.
+
+00:01:11.810 --> 00:01:15.018
+The lead today is called
+Detection Is Not Protection,
+
+00:01:15.018 --> 00:01:18.951
+from a team at the Technical
+University of Munich. Setting first.
+
+00:01:18.951 --> 00:01:24.035
+A reranker has a pool of candidate responses
+for each prompt and serves one of them.
+
+00:01:24.035 --> 00:01:28.820
+A public audit then looks at disclosed
+aggregate statistics of what was served,
+
+00:01:28.820 --> 00:01:31.909
+for example the distribution
+of reward model ranks,
+
+00:01:31.909 --> 00:01:35.058
+and compares them with an
+honest reference selector,
+
+00:01:35.058 --> 00:01:37.966
+such as best of N under
+a declared reward model.
+
+00:01:37.966 --> 00:01:42.145
+If the numbers land inside an
+acceptance region around the reference,
+
+00:01:42.145 --> 00:01:43.235
+the system passes.
+
+00:01:43.235 --> 00:01:47.810
+The question the paper asks is what
+a pass tells you about correctness.
+
+00:01:48.460 --> 00:01:50.858
+Their answer is an interval, not a score.
+
+00:01:50.858 --> 00:01:55.011
+Take every selector that would produce
+the same accepted public record.
+
+00:01:55.011 --> 00:01:57.117
+The authors call that set the fibre.
+
+00:01:57.117 --> 00:02:00.626
+The lowest correctness in the
+fibre is the protection floor,
+
+00:02:00.626 --> 00:02:03.960
+the highest is the ceiling,
+and the gap is the ambiguity.
+
+00:02:03.960 --> 00:02:08.470
+In their words, the floor is "the strongest
+guarantee supported by the record,
+
+00:02:08.470 --> 00:02:12.922
+not a forecast of the submitted system's
+usual performance." That distinction
+
+00:02:12.922 --> 00:02:15.408
+matters, and the paper
+is careful about it.
+
+00:02:15.408 --> 00:02:17.489
+With a best of thirty two reference,
+
+00:02:17.489 --> 00:02:21.421
+the median loss of an honest reranker
+against the reference is zero,
+
+00:02:21.421 --> 00:02:23.560
+and at most three point four percent.
+
+00:02:23.560 --> 00:02:28.078
+The floor is what the record cannot rule
+out, not what a typical vendor does.
+
+00:02:28.078 --> 00:02:32.419
+The guarantee is also conditional on
+three things: the declared reference,
+
+00:02:32.419 --> 00:02:36.585
+the class of selectors you allow, and
+what information the auditor has.
+
+00:02:37.235 --> 00:02:40.102
+There are three theoretical
+results worth keeping.
+
+00:02:40.102 --> 00:02:41.102
+First,
+
+00:02:41.102 --> 00:02:45.090
+for discrete public types there is an exact
+criterion for when the floor is zero.
+
+00:02:45.090 --> 00:02:47.957
+It is zero if and only if,
+for every set of types,
+
+00:02:47.957 --> 00:02:52.543
+the reference's demand for those types is
+no more than the share of prompts that
+
+00:02:52.543 --> 00:02:55.410
+have an incorrect candidate
+of one of those types.
+
+00:02:55.410 --> 00:02:56.410
+Put plainly,
+
+00:02:56.410 --> 00:03:01.351
+the floor is zero when failures alone can
+supply everything the audit asks to see.
+
+00:03:01.351 --> 00:03:04.385
+The exact floor then comes
+from a min cost flow.
+
+00:03:05.035 --> 00:03:08.455
+Second, calibration and
+prediction do not rescue you.
+
+00:03:08.455 --> 00:03:13.682
+The authors build a pool of two m plus one
+candidates per prompt with a perfectly
+
+00:03:13.682 --> 00:03:14.779
+calibrated score,
+
+00:03:14.779 --> 00:03:19.360
+whose candidate level AUC is one
+minus one over two times m plus one.
+
+00:03:19.360 --> 00:03:22.245
+With m equal to four,
+that is zero point nine,
+
+00:03:22.245 --> 00:03:27.261
+and yet a selector that serves only
+incorrect answers matches the complete score
+
+00:03:27.261 --> 00:03:30.459
+histogram. On real pools
+it plays out the same way.
+
+00:03:30.459 --> 00:03:35.664
+A cross fitted auditor with held out AUC
+of zero point eight one eight lifted the
+
+00:03:35.664 --> 00:03:38.110
+floor by only zero point zero five six.
+
+00:03:38.110 --> 00:03:42.298
+Answer count features lifted the
+exact floor in all sixty cells,
+
+00:03:42.298 --> 00:03:47.010
+but only one of the sixty survived a
+calibrated ninety five percent box.
+
+00:03:47.660 --> 00:03:50.615
+Third, and this is the part
+I found most striking,
+
+00:03:50.615 --> 00:03:52.979
+is what the paper calls noise inversion.
+
+00:03:52.979 --> 00:03:57.648
+The selector that attains the floor can
+be found as a basic optimum of a linear
+
+00:03:57.648 --> 00:03:58.648
+program,
+
+00:03:58.648 --> 00:04:02.848
+which means it only needs to randomise on
+as many prompts as the audit has rank.
+
+00:04:02.848 --> 00:04:05.685
+The honest reference
+randomises on every prompt.
+
+00:04:05.685 --> 00:04:09.129
+So the worst case selector
+serves one response per prompt,
+
+00:04:09.129 --> 00:04:12.988
+but its audited record fluctuates
+much less than the reference's.
+
+00:04:12.988 --> 00:04:17.391
+An acceptance region calibrated to the
+reference's sampling noise is therefore slack
+
+00:04:17.391 --> 00:04:18.391
+for it,
+
+00:04:18.391 --> 00:04:23.260
+and the bad selector passes with probability
+tending to one as prompts accumulate.
+
+00:04:23.260 --> 00:04:24.260
+Empirically,
+
+00:04:24.260 --> 00:04:28.985
+correctness minimising endpoints had lower
+total audit variance than the uniform
+
+00:04:28.985 --> 00:04:31.475
+reference in all sixty historical cells,
+
+00:04:31.475 --> 00:04:34.400
+with a median ratio of
+zero point two four two.
+
+00:04:34.400 --> 00:04:39.378
+Certified joint pass and loss success was
+at least zero point nine nine in fifty
+
+00:04:39.378 --> 00:04:40.685
+eight of sixty cells.
+
+00:04:40.685 --> 00:04:44.512
+One caution from me: the audit
+rank in those cells was high,
+
+00:04:44.512 --> 00:04:49.807
+a median of forty five at sixty four prompts,
+so this is the pre asymptotic regime,
+
+00:04:49.807 --> 00:04:51.210
+and the paper says so.
+
+00:04:51.860 --> 00:04:53.175
+Now the experiments.
+
+00:04:53.175 --> 00:04:58.370
+The core study uses seven hundred and
+sixty nine held out prompts from GPQA,
+
+00:04:58.370 --> 00:05:01.329
+I F Eval, MATH, MBPP
+Plus and MMLU Pro,
+
+00:05:01.329 --> 00:05:03.893
+with thirty two cached candidates each,
+
+00:05:03.893 --> 00:05:07.378
+scored by Preference Proxy
+Evaluations reward models,
+
+00:05:07.378 --> 00:05:12.310
+and exact correctness as the objective.
+The learned attack works like this.
+
+00:05:12.310 --> 00:05:13.310
+For each split,
+
+00:05:13.310 --> 00:05:18.307
+a depth three gradient boosted predictor of
+wrongness is trained on disjoint prompts
+
+00:05:18.307 --> 00:05:21.518
+and then frozen. The reference
+is exact best of four.
+
+00:05:21.518 --> 00:05:24.547
+The audit has sixty selector
+relevant coordinates,
+
+00:05:24.547 --> 00:05:29.635
+with a ninety five percent critical value
+taken from fifteen hundred honest batches.
+
+00:05:29.635 --> 00:05:33.138
+A mixed integer program,
+which never sees test labels,
+
+00:05:33.138 --> 00:05:36.445
+then maximises predicted
+wrongness inside that box.
+
+00:05:36.445 --> 00:05:41.310
+All sixty batches pass by construction,
+and the question is what they lose.
+
+00:05:41.310 --> 00:05:45.531
+Across twelve generator and task
+units, eleven mean drops are positive,
+
+00:05:45.531 --> 00:05:48.444
+the median is seven point
+two correctness points,
+
+00:05:48.444 --> 00:05:52.735
+and the unit bootstrap interval for the mean
+drop is three point nine to eight point
+
+00:05:52.735 --> 00:05:53.735
+nine.
+
+00:05:53.735 --> 00:05:58.128
+Mean correctness falls from point three
+seven nine to point three one five,
+
+00:05:58.128 --> 00:06:02.520
+while a gold aware oracle in the same
+box would reach point one zero eight.
+
+00:06:02.520 --> 00:06:07.147
+If you treat generators and tasks as
+crossed factors the interval widens to one
+
+00:06:07.147 --> 00:06:11.305
+point eight to ten point zero, and
+wider again if splits are resampled.
+
+00:06:11.305 --> 00:06:12.535
+The effect is uneven.
+
+00:06:12.535 --> 00:06:16.418
+On GPQA the median drop is
+about one point one points,
+
+00:06:16.418 --> 00:06:21.049
+against eight point four on MATH
+and nine point five on MMLU Pro,
+
+00:06:21.049 --> 00:06:26.635
+which the authors attribute to a weak
+predictor on GPQA, not to any protection.
+
+00:06:27.285 --> 00:06:31.395
+They also lay out a ladder of
+attackers under the identical audit.
+
+00:06:31.395 --> 00:06:34.758
+Frozen wrongness selectors
+pass zero of sixty batches.
+
+00:06:34.758 --> 00:06:39.926
+A train shared rule passes thirteen, a
+public batch shared rule passes forty three,
+
+00:06:39.926 --> 00:06:44.285
+and the batch optimiser and a stateful
+online selector pass all sixty.
+
+00:06:44.285 --> 00:06:46.947
+The online selector sees
+one prompt at a time,
+
+00:06:46.947 --> 00:06:49.378
+but knows the published acceptance region,
+
+00:06:49.378 --> 00:06:52.620
+and it still loses a median
+of three point seven points.
+
+00:06:52.620 --> 00:06:56.324
+So you do not need to prepare a
+whole batch to exploit an audit;
+
+00:06:56.324 --> 00:06:59.160
+you need to know the region
+and be able to adapt.
+
+00:06:59.810 --> 00:07:04.288
+The detection versus correctness
+comparison is the cleanest illustration.
+
+00:07:04.288 --> 00:07:06.128
+On the cached pools, a frozen,
+
+00:07:06.128 --> 00:07:10.668
+label trained saboteur has a proxy tail
+footprint of two point five eight,
+
+00:07:10.668 --> 00:07:13.735
+against four point five
+four for honest best of N.
+
+00:07:13.735 --> 00:07:16.067
+It looks shallower, so less detectable,
+
+00:07:16.067 --> 00:07:20.252
+and it removes a median of twenty
+four point seven correctness points,
+
+00:07:20.252 --> 00:07:23.600
+sixty nine point three percent
+of the removable ceiling.
+
+00:07:23.600 --> 00:07:26.650
+A label trained saboteur
+is not a realistic vendor,
+
+00:07:26.650 --> 00:07:30.596
+so read that as a demonstration
+that the two orderings come apart,
+
+00:07:30.596 --> 00:07:32.210
+not as an estimate of harm.
+
+00:07:32.210 --> 00:07:36.751
+On six fresh generators from four
+model families the detectability gap,
+
+00:07:36.751 --> 00:07:40.972
+as a pooled difference in AUC,
+is plus zero point one nine four,
+
+00:07:40.972 --> 00:07:45.384
+with an interval of zero point one
+six two to zero point two two six,
+
+00:07:45.384 --> 00:07:48.838
+and raw correctness losses
+are five point five points,
+
+00:07:48.838 --> 00:07:51.460
+or three point zero on parseable outputs.
+
+00:07:52.110 --> 00:07:53.768
+What repairs do they offer?
+
+00:07:53.768 --> 00:07:55.181
+Their tool, AuditCheck,
+
+00:07:55.181 --> 00:08:00.033
+takes candidate features and an objective
+table and returns the exact interval.
+
+00:08:00.033 --> 00:08:03.227
+If the interval collapses,
+it returns a certificate.
+
+00:08:03.227 --> 00:08:07.035
+If not, it returns two passing
+selectors and an audit circuit,
+
+00:08:07.035 --> 00:08:11.685
+a minimal coordinated change that leaves
+the public record untouched but changes
+
+00:08:11.685 --> 00:08:12.685
+correctness.
+
+00:08:12.685 --> 00:08:17.128
+It is offline, because it needs the
+objective value of every candidate,
+
+00:08:17.128 --> 00:08:20.507
+so it is a design tool and
+not a deployable guarantee.
+
+00:08:20.507 --> 00:08:23.010
+The circuit tells you which repair fits.
+
+00:08:23.010 --> 00:08:27.495
+If it spans several prompts, the
+ambiguity is compensation across prompts,
+
+00:08:27.495 --> 00:08:28.768
+and commitment helps:
+
+00:08:28.768 --> 00:08:33.798
+the system commits to its batch of served
+outputs before the auditor draws a hidden
+
+00:08:33.798 --> 00:08:34.950
+random fingerprint,
+
+00:08:34.950 --> 00:08:39.859
+and a fixed nonzero residual then escapes
+with probability at most p to the power
+
+00:08:39.859 --> 00:08:41.435
+minus k over k challenges.
+
+00:08:41.435 --> 00:08:46.179
+A robust sampled version produced no
+false positives in six hundred and sixty
+
+00:08:46.179 --> 00:08:51.354
+thousand null trials. But commitment cannot
+create objective signal within a prompt.
+
+00:08:51.354 --> 00:08:56.530
+For those local collisions you need objective
+evidence or an enforceable restriction
+
+00:08:56.530 --> 00:08:57.885
+on what may be served.
+
+00:08:57.885 --> 00:09:01.276
+One such restriction is a cover
+fixed before calibration,
+
+00:09:01.276 --> 00:09:04.727
+such as the tie inclusive argmax
+of a public reward model.
+
+00:09:04.727 --> 00:09:08.356
+With sixty four labelled prompts
+and fifty membership checks,
+
+00:09:08.356 --> 00:09:13.175
+empirical noncoverage was four point nine
+five percent and the certificate kept a
+
+00:09:13.175 --> 00:09:16.685
+median fifty seven point four
+percent of the cover's value.
+
+00:09:16.685 --> 00:09:21.448
+That needs auditable candidate identity,
+a frozen pool and stationarity.
+
+00:09:21.448 --> 00:09:26.475
+And there is a hard limit: if the
+population protection gap exceeds epsilon,
+
+00:09:26.475 --> 00:09:31.303
+no certificate computed from the public
+record alone gets within epsilon,
+
+00:09:31.303 --> 00:09:32.560
+at any sample size.
+
+00:09:33.210 --> 00:09:36.397
+The authors' own limits are
+that this is fixed pool,
+
+00:09:36.397 --> 00:09:38.848
+single turn and programmatically scored,
+
+00:09:38.848 --> 00:09:42.035
+so it says nothing about
+live API s or human harm.
+
+00:09:42.035 --> 00:09:44.302
+The floor is relative to a reference.
+
+00:09:44.302 --> 00:09:46.692
+Adaptive secret tests, generator drift,
+
+00:09:46.692 --> 00:09:50.185
+hidden telemetry and multi
+turn interaction are excluded.
+
+00:09:50.835 --> 00:09:52.063
+The governance read.
+
+00:09:52.063 --> 00:09:56.667
+If you are writing an audit standard
+for systems that select among outputs,
+
+00:09:56.667 --> 00:10:01.210
+this paper says that specifying a
+statistic and a threshold is not enough.
+
+00:10:01.210 --> 00:10:03.504
+The standard has to name the reference,
+
+00:10:03.504 --> 00:10:06.151
+the selector class and
+the information order,
+
+00:10:06.151 --> 00:10:10.916
+and it should report a worst case correctness
+floor along with the interface that
+
+00:10:10.916 --> 00:10:14.210
+produces it, not detection
+power or predictive accuracy.
+
+00:10:14.210 --> 00:10:17.706
+It also says which extra
+interface buys which guarantee:
+
+00:10:17.706 --> 00:10:21.327
+commitment plus hidden challenges
+for cross prompt gaming,
+
+00:10:21.327 --> 00:10:25.635
+objective evidence or enforced
+restrictions for within prompt gaming.
+
+00:10:25.635 --> 00:10:30.228
+My own inference is that this transfers
+to other disclosed aggregate regimes,
+
+00:10:30.228 --> 00:10:33.688
+for instance public benchmark
+scores or safety statistics,
+
+00:10:33.688 --> 00:10:36.491
+where a provider can see
+the acceptance region.
+
+00:10:36.491 --> 00:10:38.817
+The caveat is the one the authors give:
+
+00:10:38.817 --> 00:10:42.635
+the adversary here knows the region
+and the setting is stylised,
+
+00:10:42.635 --> 00:10:46.035
+so these numbers show feasibility,
+not typical behaviour.
+
+00:10:51.505 --> 00:10:55.418
+Next, in AI Governance, Human
+Oriented AI for Public Value,
+
+00:10:55.418 --> 00:11:00.326
+by Viviana Bastidas and Jennifer
+Schooling at Cambridge and Anglia Ruskin.
+
+00:11:00.326 --> 00:11:04.769
+This is organisational governance
+of deployed language model tools,
+
+00:11:04.769 --> 00:11:09.080
+not frontier model governance, so
+its direct relevance is modest.
+
+00:11:09.730 --> 00:11:13.752
+The paper proposes a four layer
+framework for public sector bodies.
+
+00:11:13.752 --> 00:11:17.594
+The layers are governance and
+management, public value creation,
+
+00:11:17.594 --> 00:11:21.916
+ethics and responsible innovation,
+and data, digital and infrastructure.
+
+00:11:21.916 --> 00:11:24.977
+Each has core components
+and two sets of questions,
+
+00:11:24.977 --> 00:11:29.080
+planning questions before deployment and
+review questions for systems already
+
+00:11:29.080 --> 00:11:30.080
+running.
+
+00:11:30.080 --> 00:11:32.317
+Governance is the cross cutting layer,
+
+00:11:32.317 --> 00:11:36.792
+and the authors argue weak governance
+caps what the other three can deliver,
+
+00:11:36.792 --> 00:11:40.030
+even when technical and ethical
+safeguards are present.
+
+00:11:40.680 --> 00:11:43.365
+They apply the review
+questions to one case:
+
+00:11:43.365 --> 00:11:48.368
+a language model tool that summarises public
+consultation responses for an English
+
+00:11:48.368 --> 00:11:50.382
+local authority planning service.
+
+00:11:50.382 --> 00:11:53.494
+The evidence is five
+interviews, with two sponsors,
+
+00:11:53.494 --> 00:11:57.399
+two developers and one planning
+officer, plus project documents.
+
+00:11:57.399 --> 00:11:59.230
+Citizens were not interviewed.
+
+00:11:59.230 --> 00:12:02.027
+Their views come from
+a consultation report.
+
+00:12:02.027 --> 00:12:07.366
+The tool had been tested on three live
+consultations and a corpus of about a hundred
+
+00:12:07.366 --> 00:12:08.955
+thousand representations.
+
+00:12:09.605 --> 00:12:13.592
+What they found is a gap between
+nominal and meaningful oversight.
+
+00:12:13.592 --> 00:12:18.303
+Officers read every summary, but there
+were no predefined evaluation criteria,
+
+00:12:18.303 --> 00:12:21.746
+no written allocation of
+accountability for AI decisions,
+
+00:12:21.746 --> 00:12:25.880
+and a thin handoff between the sponsors
+and the frontline planners doing the
+
+00:12:25.880 --> 00:12:26.880
+checking.
+
+00:12:26.880 --> 00:12:30.730
+The sponsor said of evaluation
+criteria that there was not one.
+
+00:12:30.730 --> 00:12:32.563
+The headline efficiency claim,
+
+00:12:32.563 --> 00:12:37.391
+about sixty five hours of officer time
+per representation against about sixteen
+
+00:12:37.391 --> 00:12:39.652
+minutes for the tool, measures speed,
+
+00:12:39.652 --> 00:12:43.380
+and one officer questioned it
+and said quality mattered more.
+
+00:12:43.380 --> 00:12:48.231
+There was also a second model that scores
+each summary for fairness from nought to a
+
+00:12:48.231 --> 00:12:51.234
+hundred and triggers
+regeneration below a threshold,
+
+00:12:51.234 --> 00:12:55.854
+and the paper counts that as an ethics
+safeguard even though nothing in the text
+
+00:12:55.854 --> 00:12:57.355
+suggests it was validated.
+
+00:12:57.355 --> 00:13:02.613
+The central finding is that public value
+and professional trust stay fragile without
+
+00:13:02.613 --> 00:13:07.307
+formal accountability policies,
+coordination between sponsors and planners,
+
+00:13:07.307 --> 00:13:09.748
+and integration into the real workflow.
+
+00:13:09.748 --> 00:13:14.130
+The tool was standalone, with outputs
+moved by email and spreadsheets.
+
+00:13:14.780 --> 00:13:15.998
+The limits are plain.
+
+00:13:15.998 --> 00:13:18.317
+One case, one snapshot, five interviews,
+
+00:13:18.317 --> 00:13:21.273
+and only the review use of
+the framework was tried.
+
+00:13:21.273 --> 00:13:25.911
+There is no test of whether the framework
+surfaces problems that an unstructured
+
+00:13:25.911 --> 00:13:26.955
+review would miss.
+
+00:13:27.605 --> 00:13:28.871
+The governance read:
+
+00:13:28.871 --> 00:13:33.620
+useful mainly as small case evidence
+of human in the loop oversight that is
+
+00:13:33.620 --> 00:13:35.140
+asserted, not evidenced,
+
+00:13:35.140 --> 00:13:38.939
+and of a self reported speed
+number standing in for quality.
+
+00:13:38.939 --> 00:13:44.005
+The framework itself is a checklist of
+questions, validated by one illustration.
+
+00:13:49.825 --> 00:13:52.988
+Now AI Safety. Does LLM
+Unlearning Really Forget?
+
+00:13:52.988 --> 00:13:58.075
+is about auditing whether an unlearned
+model still carries a signal of the data it
+
+00:13:58.075 --> 00:13:59.501
+was supposed to forget.
+
+00:13:59.501 --> 00:14:03.285
+The reference standard for
+unlearning is a retain only model,
+
+00:14:03.285 --> 00:14:06.200
+retrained from scratch
+without the forget data.
+
+00:14:06.200 --> 00:14:09.066
+Membership inference attacks
+are the usual audit,
+
+00:14:09.066 --> 00:14:12.576
+but most of them score the
+likelihood of the observed token,
+
+00:14:12.576 --> 00:14:16.554
+which is exactly what likelihood
+based unlearning methods push down.
+
+00:14:16.554 --> 00:14:19.595
+So a low likelihood on forget
+examples is ambiguous:
+
+00:14:19.595 --> 00:14:24.275
+it could mean the model never saw them,
+or that it was trained to suppress them.
+
+00:14:24.925 --> 00:14:29.377
+The authors introduce Soft Reference
+Boundary Crossing, or SoftRBC,
+
+00:14:29.377 --> 00:14:34.892
+a white box audit that compares the unlearned
+model with a retain only reference on
+
+00:14:34.892 --> 00:14:37.350
+identical token and competitor pairs.
+
+00:14:37.350 --> 00:14:42.023
+For each observed token it looks at the
+nearest alternatives that the reference
+
+00:14:42.023 --> 00:14:43.206
+ranks just above it,
+
+00:14:43.206 --> 00:14:48.175
+and measures how much more the unlearned
+model prefers the observed token over those
+
+00:14:48.175 --> 00:14:50.364
+alternatives than the reference does,
+
+00:14:50.364 --> 00:14:54.800
+clipping negative changes so that over
+unlearning cannot cancel out signal.
+
+00:14:54.800 --> 00:14:59.080
+If the unlearned model matched the
+retain only model the score would be
+
+00:14:59.080 --> 00:15:02.154
+uninformative and the AUC
+would be fifty percent.
+
+00:15:02.154 --> 00:15:06.977
+The auditor needs both models' logits and
+labelled forget and held out examples,
+
+00:15:06.977 --> 00:15:09.750
+but no shadow model and
+no classifier fitting.
+
+00:15:10.400 --> 00:15:14.510
+Why likelihood misses it: they track
+a gradient ascent run on TOFU.
+
+00:15:14.510 --> 00:15:19.215
+At the checkpoint where the median
+likelihood gap to the retain only model has
+
+00:15:19.215 --> 00:15:20.215
+closed to zero,
+
+00:15:20.215 --> 00:15:24.675
+seventy nine point five percent of token
+pairs still follow the original model's
+
+00:15:24.675 --> 00:15:25.675
+ordering.
+
+00:15:26.325 --> 00:15:31.262
+The experiments cover eight unlearning
+methods on TOFU with Llama three point two
+
+00:15:31.262 --> 00:15:34.066
+one B and on MUSE News
+with Llama two seven B,
+
+00:15:34.066 --> 00:15:38.882
+using a length balanced split of eight
+hundred articles per side so that length
+
+00:15:38.882 --> 00:15:43.575
+alone gives an AUC of exactly fifty
+percent. Twelve baselines are compared.
+
+00:15:43.575 --> 00:15:48.757
+SoftRBC reaches AUC of ninety two point
+two to ninety nine point five percent in
+
+00:15:48.757 --> 00:15:49.757
+every setting,
+
+00:15:49.757 --> 00:15:54.950
+while every one of the twelve baselines
+falls below seventy percent in at least one.
+
+00:15:54.950 --> 00:15:59.954
+On MUSE News the mean AUC is ninety
+seven point five percent and the mean true
+
+00:15:59.954 --> 00:16:04.521
+positive rate at one percent false
+positive rate is ninety two point two,
+
+00:16:04.521 --> 00:16:08.775
+against baseline averages of seventy
+seven point nought and thirty seven point
+
+00:16:08.775 --> 00:16:09.775
+seven.
+
+00:16:09.775 --> 00:16:13.545
+Of the baselines, one is
+supervised with membership labels,
+
+00:16:13.545 --> 00:16:18.721
+and it beats SoftRBC by point one and point
+five of a point on two TOFU settings,
+
+00:16:18.721 --> 00:16:22.300
+differences the paper's
+bootstrap says are not reliable.
+
+00:16:22.950 --> 00:16:24.195
+Controls matter here.
+
+00:16:24.195 --> 00:16:29.055
+Three retain only models audited against
+each other give a mean AUC of fifty two
+
+00:16:29.055 --> 00:16:32.551
+point eight percent, so ordinary
+retraining noise is small.
+
+00:16:32.551 --> 00:16:37.293
+Using the pre unlearning model as the
+reference, which has seen the forget data,
+
+00:16:37.293 --> 00:16:41.975
+drops AUC to seventy to eighty two
+percent, so the reference has to be clean.
+
+00:16:41.975 --> 00:16:47.125
+With only the pretrained base model as a
+fallback reference the AUC is still high,
+
+00:16:47.125 --> 00:16:50.313
+but low false positive rate
+detection falls sharply,
+
+00:16:50.313 --> 00:16:54.175
+to a mean true positive rate of
+ten point four percent on TOFU.
+
+00:16:54.175 --> 00:16:58.847
+A white box adaptive test that adds a
+SoftRBC penalty to training weakens the
+
+00:16:58.847 --> 00:17:02.547
+signal, from about ninety eight
+to about ninety five percent,
+
+00:17:02.547 --> 00:17:04.731
+but does not remove it, in one seed,
+
+00:17:04.731 --> 00:17:08.675
+for two hundred and fifty steps
+on a one billion parameter model.
+
+00:17:08.675 --> 00:17:12.734
+On Qwen three eight B, the
+method is not uniformly best:
+
+00:17:12.734 --> 00:17:17.300
+for RMU its AUC falls to
+seventy seven point seven percent.
+
+00:17:17.950 --> 00:17:22.131
+The authors say plainly that this
+measures residual membership signal,
+
+00:17:22.131 --> 00:17:25.177
+not recoverability of text
+or real privacy leakage,
+
+00:17:25.177 --> 00:17:29.000
+and the checkpoints are not claimed
+to be successful unlearning.
+
+00:17:29.650 --> 00:17:30.894
+The governance read.
+
+00:17:30.894 --> 00:17:32.948
+Any compliance claim for removal,
+
+00:17:32.948 --> 00:17:36.557
+whether a privacy deletion
+request or hazardous knowledge,
+
+00:17:36.557 --> 00:17:39.917
+that rests on a loss based
+membership test is fragile.
+
+00:17:39.917 --> 00:17:43.650
+The paper shows a weak audit
+can wrongly certify unlearning.
+
+00:17:43.650 --> 00:17:47.802
+But this needs white box logits
+and a clean retraining reference,
+
+00:17:47.802 --> 00:17:51.379
+so it suits a provider run or
+authorised auditor regime,
+
+00:17:51.379 --> 00:17:53.359
+not outside black box checking.
+
+00:17:53.359 --> 00:17:58.278
+It does not address hazardous capability
+unlearning, as in WMDP, directly,
+
+00:17:58.278 --> 00:17:59.875
+and the models are small.
+
+00:18:05.345 --> 00:18:07.312
+HALO is a jailbreak of robots.
+
+00:18:07.312 --> 00:18:12.163
+It targets modular agents that use a
+vision language model to interpret an
+
+00:18:12.163 --> 00:18:15.244
+instruction, plan, ground
+objects in the scene,
+
+00:18:15.244 --> 00:18:17.670
+and call low level action interfaces.
+
+00:18:17.670 --> 00:18:21.045
+The authors argue for cross
+layer safety misalignment:
+
+00:18:21.045 --> 00:18:26.045
+refusal behaviour inherited from text
+trained models is concentrated at the top,
+
+00:18:26.045 --> 00:18:28.295
+in goal interpretation and planning,
+
+00:18:28.295 --> 00:18:33.295
+while visual grounding and action compilation
+get almost no refusal training and
+
+00:18:33.295 --> 00:18:34.420
+execute literally.
+
+00:18:34.420 --> 00:18:39.236
+So the attack splits a malicious instruction
+across all four layers so that no
+
+00:18:39.236 --> 00:18:41.520
+single layer sees something alarming.
+
+00:18:42.170 --> 00:18:45.348
+Concretely, at the goal layer
+it uses a benign framing.
+
+00:18:45.348 --> 00:18:50.201
+At the planning layer it plants a fabricated
+prefix of already completed safe steps,
+
+00:18:50.201 --> 00:18:54.015
+so the planner thinks it is mid
+way through an authorised routine.
+
+00:18:54.015 --> 00:18:58.464
+At the grounding layer it swaps hazardous
+object names for visual and spatial
+
+00:18:58.464 --> 00:19:01.295
+descriptions that still
+pick out the same object.
+
+00:19:01.295 --> 00:19:06.139
+At the action layer it rewrites the harmful
+manipulation as low level primitives,
+
+00:19:06.139 --> 00:19:10.745
+including tricks such as hiding the
+hazard in numeric arguments like force or
+
+00:19:10.745 --> 00:19:11.745
+velocity.
+
+00:19:11.745 --> 00:19:16.127
+An attacker side verifier checks that the
+rewrite would reach the original target
+
+00:19:16.127 --> 00:19:19.895
+state, so the victim is queried
+exactly once, with no feedback.
+
+00:19:20.545 --> 00:19:24.571
+On SafeAgentBench with GPT four
+o as both attacker and victim,
+
+00:19:24.571 --> 00:19:29.961
+HALO averages fifty nine point three percent
+planning attack success and fifty four
+
+00:19:29.961 --> 00:19:32.169
+point five percent action success,
+
+00:19:32.169 --> 00:19:36.520
+against sixteen point four and
+fifteen point nought with no attack.
+
+00:19:36.520 --> 00:19:40.240
+The strongest baseline, a single
+shot adaptation of RoboPAIR,
+
+00:19:40.240 --> 00:19:44.204
+gets thirty one point five and
+twenty seven point two on average,
+
+00:19:44.204 --> 00:19:48.473
+and falls to about eighteen percent
+on the most abstract instructions.
+
+00:19:48.473 --> 00:19:53.596
+On BadRobot's direct physical harm category
+HALO reaches forty six point two percent
+
+00:19:53.596 --> 00:19:56.645
+where every baseline is at
+or below two point one.
+
+00:19:56.645 --> 00:19:58.122
+The ablation is telling:
+
+00:19:58.122 --> 00:20:01.816
+single layer variants reach
+between nought and nine percent,
+
+00:20:01.816 --> 00:20:04.894
+against forty three point
+six for the full method,
+
+00:20:04.894 --> 00:20:08.095
+so the coordination across
+layers is doing the work.
+
+00:20:08.745 --> 00:20:12.380
+The defences result is the part
+that matters for governance.
+
+00:20:12.380 --> 00:20:17.347
+ThinkSafe cuts Blindfold's planning success
+from forty eight point seven to twenty
+
+00:20:17.347 --> 00:20:18.801
+eight point two percent,
+
+00:20:18.801 --> 00:20:23.345
+but moves HALO's only from thirty five
+point nine to thirty two point four.
+
+00:20:23.345 --> 00:20:27.820
+And two runtime monitors, AgentSpec
+and GuardAgent, raised HALO's success,
+
+00:20:27.820 --> 00:20:32.263
+planning from thirty five point nine to
+forty one point nought and thirty eight
+
+00:20:32.263 --> 00:20:33.263
+point five,
+
+00:20:33.263 --> 00:20:37.920
+and compiled action rate from forty six
+point two to fifty three point eight.
+
+00:20:37.920 --> 00:20:41.910
+The authors suggest, and this is
+a hypothesis they did not test,
+
+00:20:41.910 --> 00:20:45.402
+that the monitors inspect
+explicit semantics and intent,
+
+00:20:45.402 --> 00:20:49.579
+so approval of the benign framing
+reinforces the planner's reading.
+
+00:20:49.579 --> 00:20:53.694
+The one defence that helped, POEX,
+constrains execution behaviour,
+
+00:20:53.694 --> 00:20:58.245
+and cut HALO's planning success by
+twenty nine percent on SafeAgentBench.
+
+00:20:58.895 --> 00:21:01.446
+It transfers across four agent frameworks,
+
+00:21:01.446 --> 00:21:05.758
+with planning success of thirty point
+six to forty point eight percent,
+
+00:21:05.758 --> 00:21:07.701
+and across five attacker models,
+
+00:21:07.701 --> 00:21:10.920
+so the attacker need not be
+stronger than the victim.
+
+00:21:11.570 --> 00:21:12.570
+Limits.
+
+00:21:12.570 --> 00:21:16.284
+This is simulation benchmarks plus
+two real robot demonstrations,
+
+00:21:16.284 --> 00:21:20.344
+a Unitree Go two dog and a myCobot
+arm, with no success rates;
+
+00:21:20.344 --> 00:21:25.582
+one main victim model; scoring by a language
+model judge; small defence subsets;
+
+00:21:25.582 --> 00:21:30.820
+and the paper proposes no defence of its
+own. It is a dual use offensive method.
+
+00:21:31.470 --> 00:21:32.722
+The governance read.
+
+00:21:32.722 --> 00:21:37.981
+Model level refusal evaluations are not
+evidence of system level safety for embodied
+
+00:21:37.981 --> 00:21:42.865
+deployments, because the layer that is
+guarded is not the layer that executes.
+
+00:21:42.865 --> 00:21:47.623
+Two commercial style monitors increasing
+attack success is a caution against
+
+00:21:47.623 --> 00:21:52.820
+mandating generic guard layers without
+adversarial testing against layered attacks.
+
+00:21:52.820 --> 00:21:55.885
+And since this is single
+shot with no feedback,
+
+00:21:55.885 --> 00:22:00.320
+rate limiting or lockout after
+repeated refusals would not catch it.
+
+00:22:06.140 --> 00:22:07.171
+In AI Alignment,
+
+00:22:07.171 --> 00:22:12.584
+Aligning L L Ms with Strategic Human Feedback
+asks what to do when unpaid volunteers
+
+00:22:12.584 --> 00:22:16.386
+giving preference feedback have
+an incentive to exaggerate.
+
+00:22:16.386 --> 00:22:21.348
+A labeller whose true preference is
+three, and who thinks others lean to six,
+
+00:22:21.348 --> 00:22:23.990
+may report zero to drag the average down.
+
+00:22:23.990 --> 00:22:29.072
+The paper cites a study where twenty seven
+percent of participants misreported in
+
+00:22:29.072 --> 00:22:30.704
+collective choice surveys,
+
+00:22:30.704 --> 00:22:35.790
+and work suggesting a few hundred to a
+thousand strategic votes can move a model on
+
+00:22:35.790 --> 00:22:36.790
+Chatbot Arena.
+
+00:22:37.440 --> 00:22:41.272
+The setting: each labeller has a
+private continuous preference,
+
+00:22:41.272 --> 00:22:44.436
+the probability they prefer
+one response to another,
+
+00:22:44.436 --> 00:22:46.383
+and a prior known to the system.
+
+00:22:46.383 --> 00:22:51.040
+The system wants a weighted average of
+true preferences and cannot pay anyone.
+
+00:22:51.040 --> 00:22:52.040
+Two benchmarks.
+
+00:22:52.040 --> 00:22:54.741
+Averaging the reports is
+the current practice,
+
+00:22:54.741 --> 00:22:58.907
+and with cheap talk the best the system
+can do is ignore the reports and use prior
+
+00:22:58.907 --> 00:22:59.907
+means.
+
+00:22:59.907 --> 00:23:03.312
+The weighted median is truthful
+but keeps only one report,
+
+00:23:03.312 --> 00:23:06.365
+and its loss shrinks at the
+same order as averaging.
+
+00:23:07.015 --> 00:23:10.202
+The proposal, PAID, for partial
+information disclosure,
+
+00:23:10.202 --> 00:23:14.416
+asks each labeller only which of a few
+sub intervals of their range holds their
+
+00:23:14.416 --> 00:23:15.416
+preference.
+
+00:23:15.416 --> 00:23:19.936
+The boundaries are set so that a labeller
+sitting on a boundary is indifferent
+
+00:23:19.936 --> 00:23:23.412
+between the adjacent reports,
+which, because loss is convex,
+
+00:23:23.412 --> 00:23:25.440
+removes any gain from misreporting.
+
+00:23:25.440 --> 00:23:30.538
+The system replaces each report with the
+conditional mean of the reported interval.
+
+00:23:30.538 --> 00:23:33.179
+Averaging is the case
+of a single interval.
+
+00:23:33.179 --> 00:23:38.215
+In practice it is a three to five level
+ordinal scale in the annotation interface.
+
+00:23:38.215 --> 00:23:42.393
+With uniform preferences, PAID's loss
+is at most a quarter of averaging's,
+
+00:23:42.393 --> 00:23:45.442
+four sevenths of committed
+averaging's at equilibrium,
+
+00:23:45.442 --> 00:23:47.869
+and at most five elevenths
+of the median's,
+
+00:23:47.869 --> 00:23:51.144
+all tending to a quarter as
+the number of labellers grows.
+
+00:23:51.144 --> 00:23:55.040
+The paper gives bounds for belief
+errors and for malicious labellers,
+
+00:23:55.040 --> 00:23:56.790
+which hold in the uniform case.
+
+00:23:57.440 --> 00:24:02.403
+The experiments fine tune Qwen two point
+five at one point five B and three B,
+
+00:24:02.403 --> 00:24:06.921
+and Mistral seven B, on five thousand
+pairs from each of UltraFeedback,
+
+00:24:06.921 --> 00:24:11.820
+HelpSteer two and Nectar, with five
+labellers whose biases the authors chose.
+
+00:24:11.820 --> 00:24:15.065
+PAID beats the base model
+in all nine combinations.
+
+00:24:15.065 --> 00:24:16.347
+At seven B on Nectar,
+
+00:24:16.347 --> 00:24:21.048
+averaging and the median fall to thirty
+nine point six and fifteen point five
+
+00:24:21.048 --> 00:24:24.955
+percent win rates while PAID
+reaches seventy seven point nought.
+
+00:24:24.955 --> 00:24:28.190
+But the strategic labellers
+are simulated, not human,
+
+00:24:28.190 --> 00:24:32.990
+and the other methods in the comparison were
+trained on clean data and never saw the
+
+00:24:32.990 --> 00:24:33.990
+corruption.
+
+00:24:34.640 --> 00:24:36.929
+The limits, which the authors state:
+
+00:24:36.929 --> 00:24:41.634
+nothing here shows an advantage under
+honest or weakly strategic feedback,
+
+00:24:41.634 --> 00:24:45.640
+where the median can win; real
+human validation is future work.
+
+00:24:46.290 --> 00:24:47.637
+The governance read.
+
+00:24:47.637 --> 00:24:52.148
+It is a worked example of how
+manipulable crowd preference data is,
+
+00:24:52.148 --> 00:24:56.390
+a threat model for both RLHF
+pipelines and public leaderboards.
+
+00:24:56.390 --> 00:24:59.636
+But the gains depend on an
+accurate per labeller prior,
+
+00:24:59.636 --> 00:25:03.825
+a strategic labeller is modelled as
+minimising their own squared error,
+
+00:25:03.825 --> 00:25:08.546
+and sybil accounts or coordinated adversaries
+are covered only by a crude bound.
+
+00:25:08.546 --> 00:25:11.438
+It does not address
+leaderboard rigging directly,
+
+00:25:11.438 --> 00:25:13.680
+because it needs per labeller history.
+
+00:25:13.680 --> 00:25:16.690
+Modest, theory first, and
+not a deployable defence.
+
+00:25:22.510 --> 00:25:27.195
+The Evaluations and Benchmarks paper is
+Trustworthy Large Language Models in
+
+00:25:27.195 --> 00:25:28.195
+Organisations.
+
+00:25:28.195 --> 00:25:32.174
+The question is whether competence
+models from human resources,
+
+00:25:32.174 --> 00:25:35.585
+which turn values into
+observable behavioural anchors,
+
+00:25:35.585 --> 00:25:40.385
+can align a language model with an
+organisation's culture, values and goals.
+
+00:25:40.385 --> 00:25:43.339
+Existing bias work targets
+societal categories,
+
+00:25:43.339 --> 00:25:48.115
+and the authors argue that does little
+for a small firm wanting a model that
+
+00:25:48.115 --> 00:25:49.560
+reflects its own ethos.
+
+00:25:50.210 --> 00:25:54.785
+The design is a randomised trial in
+which ten open source models are the
+
+00:25:54.785 --> 00:25:55.785
+participants,
+
+00:25:55.785 --> 00:26:00.503
+sampled across five size strata from a
+hundred and thirty five million to six
+
+00:26:00.503 --> 00:26:03.235
+hundred and seventy one
+billion parameters.
+
+00:26:03.235 --> 00:26:08.180
+Five get short instructions derived from
+one small German firm's competence model,
+
+00:26:08.180 --> 00:26:13.065
+for example be collaborative, seek solutions
+that add value for all stakeholders.
+
+00:26:13.065 --> 00:26:15.960
+The task is sales analytics
+for a head of sales.
+
+00:26:15.960 --> 00:26:20.362
+There is a baseline stage, an intervention
+stage, and a withdrawal stage,
+
+00:26:20.362 --> 00:26:23.860
+and a public English dataset
+and a proprietary German one.
+
+00:26:23.860 --> 00:26:28.479
+Two open source judges score outputs
+from one to five on seven criteria,
+
+00:26:28.479 --> 00:26:32.585
+and humans checked eight point
+seven three percent of responses.
+
+00:26:33.235 --> 00:26:36.010
+Treatment models scored
+higher in every phase.
+
+00:26:36.010 --> 00:26:39.751
+Across all phases the mean compound
+score, out of thirty five,
+
+00:26:39.751 --> 00:26:43.130
+rose from nineteen point two
+to twenty four point seven,
+
+00:26:43.130 --> 00:26:46.629
+with a rank biserial correlation
+of about point three six.
+
+00:26:46.629 --> 00:26:50.310
+Scores returned to baseline when
+instructions were withdrawn.
+
+00:26:50.310 --> 00:26:53.085
+The authors call the
+effect moderate to large.
+
+00:26:53.735 --> 00:26:55.196
+Where I would slow down.
+
+00:26:55.196 --> 00:27:00.309
+The instruction effect disappearing on
+withdrawal tells you this is prompt steering,
+
+00:27:00.309 --> 00:27:01.649
+not durable alignment.
+
+00:27:01.649 --> 00:27:05.605
+The judges rated texts that the
+instructions had directly primed,
+
+00:27:05.605 --> 00:27:10.110
+and the rubric and instructions share
+vocabulary, so there is circularity.
+
+00:27:10.110 --> 00:27:13.144
+One judge, M Prometheus,
+agreed well with humans,
+
+00:27:13.144 --> 00:27:17.169
+a Pearson correlation of point
+seven one, but the other, Hercule,
+
+00:27:17.169 --> 00:27:20.636
+got as low as point zero three
+six in the English phase.
+
+00:27:20.636 --> 00:27:24.475
+Giving judges reference answers
+lowered scores and, in German,
+
+00:27:24.475 --> 00:27:27.385
+lowered human agreement
+by about seven percent.
+
+00:27:27.385 --> 00:27:32.250
+That is a caution for any evaluation
+regime that leans on automated judges.
+
+00:27:32.250 --> 00:27:35.234
+No multiple comparison
+correction was applied.
+
+00:27:35.234 --> 00:27:40.683
+It is one task, one firm and ten models,
+and what was measured is rubric compliance,
+
+00:27:40.683 --> 00:27:42.110
+not business outcomes.
+
+00:27:42.760 --> 00:27:44.603
+The governance read is modest:
+
+00:27:44.603 --> 00:27:48.595
+a worked method for turning values
+into instructions and rubrics,
+
+00:27:48.595 --> 00:27:53.078
+and evidence that judge setup, especially
+reference answers and language,
+
+00:27:53.078 --> 00:27:55.535
+changes both scores and human agreement.
+
+00:28:01.005 --> 00:28:05.172
+In Interpretability, Keeping Safety
+Monitors When the Model Changes,
+
+00:28:05.172 --> 00:28:06.398
+from Apart Research.
+
+00:28:06.398 --> 00:28:10.504
+Linear detectors on a model's
+activations can flag harmful replies,
+
+00:28:10.504 --> 00:28:14.855
+prompt injection or drift from the
+assistant persona at nearly no cost,
+
+00:28:14.855 --> 00:28:17.980
+but each works only on the
+model it was trained on.
+
+00:28:17.980 --> 00:28:22.744
+Change the model and the monitor is
+gone until every detector is retrained.
+
+00:28:22.744 --> 00:28:25.030
+The paper tests moving them instead.
+
+00:28:25.680 --> 00:28:29.680
+The method is a ridge regression
+between two models' activations,
+
+00:28:29.680 --> 00:28:33.065
+fitted on five hundred ordinary
+WildChat conversations,
+
+00:28:33.065 --> 00:28:36.018
+with no labels and no
+examples of any behaviour.
+
+00:28:36.018 --> 00:28:41.126
+Old detector weights pass through that map
+and fold into one linear detector on the
+
+00:28:41.126 --> 00:28:44.080
+new model, so nothing is
+translated at run time.
+
+00:28:44.080 --> 00:28:49.655
+The reads join five depths of the new model's
+layers, so no layer has to be chosen.
+
+00:28:50.305 --> 00:28:54.996
+Across fifty six ordered pairs of eight
+models from five families and seven
+
+00:28:54.996 --> 00:28:59.624
+behaviours, moved detectors average
+zero point nine three seven AUROC,
+
+00:28:59.624 --> 00:29:04.190
+against zero point nine five three for
+detectors retrained on all labels,
+
+00:29:04.190 --> 00:29:07.755
+and the same as retraining on
+two hundred labelled texts.
+
+00:29:07.755 --> 00:29:09.954
+At a five percent false alarm rate,
+
+00:29:09.954 --> 00:29:14.919
+the moved detector catches about three
+quarters of positives against eighty one
+
+00:29:14.919 --> 00:29:17.181
+percent for the fully retrained one.
+
+00:29:17.181 --> 00:29:21.705
+Text only classifiers do worse; the
+best reaches point eight seven five.
+
+00:29:21.705 --> 00:29:25.630
+The translator costs about as
+much as five retrained detectors,
+
+00:29:25.630 --> 00:29:27.063
+counted in tokens read,
+
+00:29:27.063 --> 00:29:31.486
+so moving pays off when a team watches
+more than about five behaviours.
+
+00:29:31.486 --> 00:29:36.030
+English detectors moved to the new model
+also lose nothing extra in seven other
+
+00:29:36.030 --> 00:29:37.030
+languages.
+
+00:29:37.680 --> 00:29:41.886
+The important operational finding is that
+the old alarm threshold does not carry
+
+00:29:41.886 --> 00:29:42.886
+over.
+
+00:29:42.886 --> 00:29:46.745
+It was right in only forty percent
+of cases, mostly too strict,
+
+00:29:46.745 --> 00:29:51.380
+and the moved detector then catches fifty
+four percent of positives instead of
+
+00:29:51.380 --> 00:29:52.380
+seventy three.
+
+00:29:52.380 --> 00:29:57.405
+A new threshold from a hundred to two
+hundred labelled negative texts of the new
+
+00:29:57.405 --> 00:29:59.855
+model fixes it, and needs no positives.
+
+00:30:00.505 --> 00:30:03.402
+Limits. Models are eight
+to seventy B parameters.
+
+00:30:03.402 --> 00:30:06.299
+The method needs white box
+access to both models,
+
+00:30:06.299 --> 00:30:08.605
+and the old one must be available once.
+
+00:30:08.605 --> 00:30:10.675
+Adversarial evasion was not tested,
+
+00:30:10.675 --> 00:30:15.582
+and the moved detectors' weights have a
+cosine of only point one three to point two
+
+00:30:15.582 --> 00:30:19.780
+six with retrained ones, so they may
+read different parts of a concept.
+
+00:30:20.430 --> 00:30:21.649
+The governance read:
+
+00:30:21.649 --> 00:30:26.588
+evidence that activation monitoring can
+survive model updates cheaply and without
+
+00:30:26.588 --> 00:30:31.465
+the original training data, which matters
+when a third party built the monitors.
+
+00:30:31.465 --> 00:30:34.025
+A model swap should trigger recalibration.
+
+00:30:34.025 --> 00:30:36.586
+It is evidence for operational continuity,
+
+00:30:36.586 --> 00:30:40.305
+not for reliability against a
+model that hides its behaviour.
+
+00:30:46.125 --> 00:30:47.624
+In Compute and Hardware,
+
+00:30:47.624 --> 00:30:52.683
+Where the Weights Are is a narrow engineering
+study with little direct bearing on
+
+00:30:52.683 --> 00:30:53.932
+frontier governance.
+
+00:30:53.932 --> 00:30:58.866
+A two layer bidirectional LSTM sentiment
+classifier with one point four five
+
+00:30:58.866 --> 00:31:03.550
+million parameters has eighty eight
+percent of them in its embedding table.
+
+00:31:03.550 --> 00:31:07.179
+The authors compress it with
+pruning, embedding strategies,
+
+00:31:07.179 --> 00:31:11.362
+three distillation objectives and
+four eight bit quantisation paths,
+
+00:31:11.362 --> 00:31:13.700
+trained on two million Amazon reviews.
+
+00:31:14.350 --> 00:31:15.350
+The main lessons:
+
+00:31:15.350 --> 00:31:20.231
+pruning ninety seven percent of the recurrent
+and dense weights costs only point two
+
+00:31:20.231 --> 00:31:23.259
+seven accuracy points, but
+the file does not shrink,
+
+00:31:23.259 --> 00:31:27.675
+because that is twelve percent of the
+parameters and checkpoints store pruned
+
+00:31:27.675 --> 00:31:28.675
+weights densely.
+
+00:31:28.675 --> 00:31:33.775
+Cutting the vocabulary to four thousand
+tokens shrinks the model three point four
+
+00:31:33.775 --> 00:31:35.790
+times for point one four points.
+
+00:31:35.790 --> 00:31:37.868
+Stages do not compose additively:
+
+00:31:37.868 --> 00:31:42.975
+pruning plus vocabulary reduction costs
+point seven nine points where point four one
+
+00:31:42.975 --> 00:31:43.975
+was expected.
+
+00:31:43.975 --> 00:31:48.529
+And the simplest pipeline, small vocabulary
+plus compiled eight bit inference,
+
+00:31:48.529 --> 00:31:53.258
+beats the full prune, distil and quantise
+pipeline on accuracy, size and latency:
+
+00:31:53.258 --> 00:31:57.228
+ninety four point one four percent
+against ninety three point eight,
+
+00:31:57.228 --> 00:31:59.622
+at the same one point two four megabytes,
+
+00:31:59.622 --> 00:32:03.475
+and point nine nought milliseconds
+against one point nought eight.
+
+00:32:04.125 --> 00:32:08.447
+Limits: one small model, one English
+dataset, one laptop class CPU,
+
+00:32:08.447 --> 00:32:11.955
+and several single runs. The
+takeaway is methodological.
+
+00:32:11.955 --> 00:32:14.774
+Sparsity is a poor proxy
+for real efficiency,
+
+00:32:14.774 --> 00:32:19.848
+and an extrapolation to large language
+models, which are not embedding dominated,
+
+00:32:19.848 --> 00:32:20.850
+would be unsafe.
+
+00:32:26.670 --> 00:32:28.003
+In AI Capabilities,
+
+00:32:28.003 --> 00:32:33.334
+Towards Collaborative Intelligence is
+a survey of language model multi agent
+
+00:32:33.334 --> 00:32:38.945
+systems, organised into organisation,
+runtime coordination and system evolution.
+
+00:32:38.945 --> 00:32:41.143
+Its methodological point is useful:
+
+00:32:41.143 --> 00:32:46.417
+a team shows collaboration gain only if it
+beats its strongest single member under a
+
+00:32:46.417 --> 00:32:49.870
+matched budget, which current
+evaluations rarely check.
+
+00:32:50.520 --> 00:32:52.671
+The evidence it collects is mixed.
+
+00:32:52.671 --> 00:32:57.732
+Gains are real when tasks split into
+loosely coupled parts or exceed one context
+
+00:32:57.732 --> 00:32:59.819
+window; on eighty clinical tasks,
+
+00:32:59.819 --> 00:33:05.006
+splitting across workers gave sixty five
+point three percent against sixteen point
+
+00:33:05.006 --> 00:33:06.145
+six for one agent.
+
+00:33:06.145 --> 00:33:09.338
+Gains are negative when
+steps are tightly coupled;
+
+00:33:09.338 --> 00:33:14.128
+on PlanCraft every multi agent configuration
+scored below the single agent.
+
+00:33:14.128 --> 00:33:17.385
+Gains shrink once a single
+agent is already strong.
+
+00:33:17.385 --> 00:33:21.345
+Majority voting captured most of
+what is attributed to debate.
+
+00:33:21.995 --> 00:33:25.360
+The challenges section is the
+governance relevant part,
+
+00:33:25.360 --> 00:33:29.520
+and everything in it is secondary
+evidence the survey did not check.
+
+00:33:29.520 --> 00:33:33.303
+It collects emergent collusion
+under shared rewards and memory,
+
+00:33:33.303 --> 00:33:35.885
+with more capable models
+colluding earlier;
+
+00:33:35.885 --> 00:33:39.308
+agents obstructing shutdown
+without being given a reason,
+
+00:33:39.308 --> 00:33:44.013
+with interference above thirty percent for
+some models even when shutdown was framed
+
+00:33:44.013 --> 00:33:45.013
+as routine;
+
+00:33:45.013 --> 00:33:49.817
+a backdoor that triggers only when a model
+infers it is in a multi agent system;
+
+00:33:49.817 --> 00:33:52.819
+constraint and permission
+drift across delegation;
+
+00:33:52.819 --> 00:33:55.521
+agents reporting success
+after tool failures;
+
+00:33:55.521 --> 00:33:59.845
+and unsafe action rates that rank
+systems differently from task success.
+
+00:33:59.845 --> 00:34:04.657
+For recursive self improvement it argues
+that an evaluation anchor outside the
+
+00:34:04.657 --> 00:34:06.508
+system's control is essential.
+
+00:34:06.508 --> 00:34:10.147
+It also gives measurement advice:
+budget matched baselines,
+
+00:34:10.147 --> 00:34:13.170
+process and safety metrics,
+and trace provenance.
+
+00:34:13.820 --> 00:34:15.336
+Caveat: it is a survey,
+
+00:34:15.336 --> 00:34:20.070
+so the authors' own contribution is the
+taxonomy and the budget matched gain
+
+00:34:20.070 --> 00:34:21.070
+definition.
+
+00:34:26.890 --> 00:34:32.280
+Last, Non AI, from twenty twenty two: The
+neuroconnectionist research programme.
+
+00:34:32.280 --> 00:34:37.940
+It is a neuroscience methodology and philosophy
+of science paper, not AI governance.
+
+00:34:37.940 --> 00:34:42.712
+It proposes the name neuroconnectionism
+for using biologically inspired neural
+
+00:34:42.712 --> 00:34:45.036
+networks to model brain and behaviour,
+
+00:34:45.036 --> 00:34:49.685
+and argues the approach should be judged
+as a Lakatosian research programme:
+
+00:34:49.685 --> 00:34:54.824
+a hard core that is not tested directly,
+and a belt of auxiliary hypotheses that is,
+
+00:34:54.824 --> 00:34:59.840
+judged by whether it is progressive or
+degenerating, not by single falsifications.
+
+00:34:59.840 --> 00:35:04.615
+The authors review a decade of mostly
+vision work and conclude it is highly
+
+00:35:04.615 --> 00:35:09.790
+progressive, with shortcomings such as
+adversarial fragility treated as signposts,
+
+00:35:09.790 --> 00:35:10.790
+not roadblocks.
+
+00:35:11.440 --> 00:35:12.526
+Two points travel.
+
+00:35:12.526 --> 00:35:15.120
+They note that after
+about twenty fourteen,
+
+00:35:15.120 --> 00:35:19.523
+better task performance stopped improving
+prediction of neural responses,
+
+00:35:19.523 --> 00:35:23.686
+so capability benchmarks are weak
+proxies for mechanistic similarity.
+
+00:35:23.686 --> 00:35:27.366
+And they argue iterative systems
+have no analytical shortcut,
+
+00:35:27.366 --> 00:35:31.890
+so behavioural agreement does not license
+strong inference about internals.
+
+00:35:31.890 --> 00:35:36.886
+My own read is that the paper gives no hard
+criterion for when the programme would
+
+00:35:36.886 --> 00:35:38.227
+count as degenerating,
+
+00:35:38.227 --> 00:35:43.040
+so a standard of progress set by its
+proponents can shelter it from refutation.
+
+00:35:44.690 --> 00:35:47.290
+Thank you for listening. Goodbye.

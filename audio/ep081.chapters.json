@@ -1,0 +1,49 @@
+{
+  "version": "1.2.0",
+  "chapters": [
+    {
+      "startTime": 0,
+      "title": "Introduction"
+    },
+    {
+      "startTime": 66.99,
+      "title": "Auditing reranker selection"
+    },
+    {
+      "startTime": 646.685,
+      "title": "Public value and AI in government"
+    },
+    {
+      "startTime": 824.655,
+      "title": "Auditing unlearning"
+    },
+    {
+      "startTime": 1080.525,
+      "title": "Jailbreaking embodied agents"
+    },
+    {
+      "startTime": 1320.97,
+      "title": "Truthful feedback aggregation"
+    },
+    {
+      "startTime": 1517.34,
+      "title": "Competence based alignment"
+    },
+    {
+      "startTime": 1676.185,
+      "title": "Moving safety monitors between models"
+    },
+    {
+      "startTime": 1840.955,
+      "title": "Compressing a small classifier"
+    },
+    {
+      "startTime": 1941.5,
+      "title": "A roadmap of multi agent collaboration"
+    },
+    {
+      "startTime": 2061.719,
+      "title": "The neuroconnectionist research programme"
+    }
+  ]
+}

@@ -448,5 +448,22 @@
     "transcript": "audio/ep080.transcript.html",
     "vtt": "audio/ep080.vtt",
     "cover": "covers/ep080.jpg"
+  },
+  {
+    "no": 81,
+    "guid": "ten-papers-dated-ep081",
+    "date": "2026-12-09",
+    "title": "Detection is not protection",
+    "summary": "Lead: Detection Is Not Protection: What Public Audits Certify After LLM Reranking. Also: Does LLM Unlearning Really Forget? Auditing Membership via Relative Rank Comparison; HALO: Jailbreaking Embodied Agents via Hierarchical Abstraction-Level Obfuscation.",
+    "file": "audio/ep081.mp3",
+    "bytes": 12980263,
+    "duration": "00:35:57",
+    "published": "2026-12-09T11:00:42Z",
+    "music": true,
+    "music_credit": "Music: \u201cTime to Think\u201d by Lee Rosevere, https://freemusicarchive.org/music/lee-rosevere/music-for-podcasts-serious/time-to-think/ licensed CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/); trimmed, faded and mixed with narration.",
+    "chapters": "audio/ep081.chapters.json",
+    "transcript": "audio/ep081.transcript.html",
+    "vtt": "audio/ep081.vtt",
+    "cover": "covers/ep081.jpg"
   }
 ]
