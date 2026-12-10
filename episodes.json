@@ -450,5 +450,22 @@
     "transcript": "audio/ep081.transcript.html",
     "vtt": "audio/ep081.vtt",
     "cover": "covers/ep081.jpg"
+  },
+  {
+    "no": 82,
+    "guid": "ten-papers-dated-ep082",
+    "date": "2026-12-10",
+    "title": "Verifiable benchmarks",
+    "summary": "Lead: Certificate Transparency for ML Benchmarks. Also: Sandboxed Agents Autonomously Discover Ways To Communicate Through Hardware Side Channels; Debugging Tools for Reward Misalignment.",
+    "file": "audio/ep082.mp3",
+    "bytes": 10009420,
+    "duration": "00:27:42",
+    "published": "2026-12-10T08:17:25Z",
+    "music": true,
+    "music_credit": "Music: \u201cTime to Think\u201d by Lee Rosevere, https://freemusicarchive.org/music/lee-rosevere/music-for-podcasts-serious/time-to-think/ licensed CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/); trimmed, faded and mixed with narration.",
+    "chapters": "audio/ep082.chapters.json",
+    "transcript": "audio/ep082.transcript.html",
+    "vtt": "audio/ep082.vtt",
+    "cover": "covers/ep082.jpg"
   }
 ]

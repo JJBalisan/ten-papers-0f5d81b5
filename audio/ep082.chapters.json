@@ -1,0 +1,45 @@
+{
+  "version": "1.2.0",
+  "chapters": [
+    {
+      "startTime": 0,
+      "title": "Introduction"
+    },
+    {
+      "startTime": 57.715,
+      "title": "Certificate transparency for benchmarks"
+    },
+    {
+      "startTime": 568.435,
+      "title": "How generative A I projects document themselves"
+    },
+    {
+      "startTime": 711.055,
+      "title": "Sandboxed agents and hardware side channels"
+    },
+    {
+      "startTime": 920.325,
+      "title": "Debugging tools for reward misalignment"
+    },
+    {
+      "startTime": 1125.67,
+      "title": "Evaluating code hallucinations"
+    },
+    {
+      "startTime": 1258.99,
+      "title": "Detecting hallucinations from log probabilities"
+    },
+    {
+      "startTime": 1379.11,
+      "title": "Compression in the cloud"
+    },
+    {
+      "startTime": 1451.43,
+      "title": "Searching over goals for scientific discovery"
+    },
+    {
+      "startTime": 1569.925,
+      "title": "Modelling semantic fluency"
+    }
+  ]
+}
