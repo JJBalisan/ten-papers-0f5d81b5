@@ -1,0 +1,45 @@
+{
+  "version": "1.2.0",
+  "chapters": [
+    {
+      "startTime": 0,
+      "title": "Introduction"
+    },
+    {
+      "startTime": 38.415,
+      "title": "What imperfect verifiers teach models"
+    },
+    {
+      "startTime": 497.66,
+      "title": "Language data governance in Kenya"
+    },
+    {
+      "startTime": 653.655,
+      "title": "SafeGuide and positive guidance"
+    },
+    {
+      "startTime": 806.125,
+      "title": "GeoHyper and jailbreak defence"
+    },
+    {
+      "startTime": 916.694,
+      "title": "Measuring hallucination severity"
+    },
+    {
+      "startTime": 1061.014,
+      "title": "Auditing interpretability claims"
+    },
+    {
+      "startTime": 1188.31,
+      "title": "Fault-resilient FP4 quantisation"
+    },
+    {
+      "startTime": 1302.58,
+      "title": "Agent-ready scientific data"
+    },
+    {
+      "startTime": 1399.225,
+      "title": "Multimodal models and the brain"
+    }
+  ]
+}
