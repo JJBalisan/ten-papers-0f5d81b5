@@ -1,0 +1,1300 @@
+WEBVTT
+
+00:00:01.960 --> 00:00:04.535
+Ten Papers. Episode eighty four.
+
+00:00:04.535 --> 00:00:08.719
+Saturday the twelfth of
+December, twenty twenty six.
+
+00:00:08.719 --> 00:00:11.535
+Shutdown timing and recoverability.
+
+00:00:17.690 --> 00:00:21.017
+Ten papers today, for Saturday
+the twelfth of December.
+
+00:00:21.017 --> 00:00:26.039
+The lead is a stochastic control model of
+how late an operator can leave it to shut
+
+00:00:26.039 --> 00:00:27.793
+down an autonomous AI system,
+
+00:00:27.793 --> 00:00:31.665
+and what asking for a stop costs
+compared with stopping at once.
+
+00:00:31.665 --> 00:00:35.797
+After that, the two papers I would
+flag next are Mini Frontier Lab,
+
+00:00:35.797 --> 00:00:39.373
+a benchmark for agents automating
+language model research,
+
+00:00:39.373 --> 00:00:43.615
+and a game theoretic model of insurance
+in which cover makes AI deployers deploy
+
+00:00:43.615 --> 00:00:44.615
+more.
+
+00:00:44.615 --> 00:00:48.828
+The rest are on teammate agents
+that inherit their own bad history,
+
+00:00:48.828 --> 00:00:53.355
+recursive self improvement, a perspective
+on alignment and institutions,
+
+00:00:53.355 --> 00:00:57.505
+anytime valid evaluation statistics,
+cheaper feature explanations,
+
+00:00:57.505 --> 00:01:01.340
+a training framework, and one
+piece of pure proof complexity.
+
+00:01:07.160 --> 00:01:12.238
+The lead paper is Recoverability and
+Intervention Timing When AI Capabilities
+
+00:01:12.238 --> 00:01:17.645
+Outpace Oversight, a single author paper
+from the Technical University of Denmark,
+
+00:01:17.645 --> 00:01:19.360
+filed under AI governance.
+
+00:01:19.360 --> 00:01:22.682
+I am making it the lead because
+it takes a loose intuition,
+
+00:01:22.682 --> 00:01:26.455
+that a shutdown button is only worth
+something if it works in time,
+
+00:01:26.455 --> 00:01:31.185
+and splits it into three quantities you
+could in principle log in a real deployment.
+
+00:01:31.835 --> 00:01:36.464
+The setup is a finite state Markov
+model with hidden environmental stress.
+
+00:01:36.464 --> 00:01:41.406
+Time runs from the first of January twenty
+twenty seven to the first of January
+
+00:01:41.406 --> 00:01:46.035
+twenty one hundred, so survival covers
+all of the year twenty one hundred.
+
+00:01:46.035 --> 00:01:50.046
+A live system has installed AI
+capacity and deployed safeguards,
+
+00:01:50.046 --> 00:01:52.240
+each on a scale from zero to three,
+
+00:01:52.240 --> 00:01:55.938
+plus a binary stress variable
+that the operator cannot see,
+
+00:01:55.938 --> 00:02:00.952
+and a warning signal that fires with
+probability zero point eight when stress is
+
+00:02:00.952 --> 00:02:03.585
+present and zero point one when it is not.
+
+00:02:03.585 --> 00:02:08.123
+AI proficiency and audit proficiency
+are exogenous logistic curves,
+
+00:02:08.123 --> 00:02:13.610
+both starting at zero point two. AI
+proficiency grows at zero point one per year.
+
+00:02:13.610 --> 00:02:16.656
+Audit proficiency grows
+at zero point zero five,
+
+00:02:16.656 --> 00:02:19.067
+zero point one or zero point one five,
+
+00:02:19.067 --> 00:02:22.874
+and zero point zero five is the
+nominal slow oversight case,
+
+00:02:22.874 --> 00:02:27.951
+in which the ratio of AI to audit proficiency
+peaks near one point six one eight
+
+00:02:27.951 --> 00:02:31.060
+about twenty three and a
+half years after launch.
+
+00:02:31.710 --> 00:02:34.931
+The operator can expand
+capacity, run protectively,
+
+00:02:34.931 --> 00:02:39.289
+or submit one irrevocable stop
+request. There are four command modes.
+
+00:02:39.289 --> 00:02:41.311
+In Normal mode everything works.
+
+00:02:41.311 --> 00:02:44.532
+In Pending mode, after a
+request, investment stops,
+
+00:02:44.532 --> 00:02:49.080
+a fraction rho of installed capacity
+keeps running, and two things race:
+
+00:02:49.080 --> 00:02:51.985
+the stop executes, or
+command authority fails.
+
+00:02:51.985 --> 00:02:54.868
+If it fails, the system
+drops into Locked mode,
+
+00:02:54.868 --> 00:02:57.813
+where all capacity runs
+and commands do nothing.
+
+00:02:57.813 --> 00:03:01.923
+Off mode is permanent shutdown,
+though background hazards continue.
+
+00:03:01.923 --> 00:03:04.499
+The nominal protocol has rho equal to one,
+
+00:03:04.499 --> 00:03:07.260
+meaning full load while
+the order is pending.
+
+00:03:07.910 --> 00:03:09.654
+Two results carry the paper.
+
+00:03:09.654 --> 00:03:13.890
+The first, Proposition four point
+two, is a short horizon criterion.
+
+00:03:13.890 --> 00:03:19.123
+The state matched survival deficit is the
+survival of an already switched off system
+
+00:03:19.123 --> 00:03:23.110
+minus the best survival an operator
+can reach in the same state.
+
+00:03:23.110 --> 00:03:24.849
+Near the end of the horizon,
+
+00:03:24.849 --> 00:03:29.383
+that deficit equals the time remaining
+multiplied by a coefficient gamma,
+
+00:03:29.383 --> 00:03:31.060
+plus a quadratic remainder.
+
+00:03:31.060 --> 00:03:35.967
+Gamma is the lowest terminal extinction
+intensity among the operator's options,
+
+00:03:35.967 --> 00:03:39.135
+minus the background intensity
+with the system off.
+
+00:03:39.135 --> 00:03:40.440
+If gamma is positive,
+
+00:03:40.440 --> 00:03:44.730
+the off benchmark is out of reach
+even for a fully informed operator.
+
+00:03:44.730 --> 00:03:47.652
+The second result,
+Proposition four point four,
+
+00:03:47.652 --> 00:03:52.874
+decomposes the cost of requesting a stop
+rather than executing it instantly into two
+
+00:03:52.874 --> 00:03:56.355
+signed terms: extra exposure
+while the order is pending,
+
+00:03:56.355 --> 00:04:00.085
+and the change in later survival
+if command authority fails.
+
+00:04:00.085 --> 00:04:03.980
+It needs pending and off modes
+to share physical dynamics,
+
+00:04:03.980 --> 00:04:05.860
+which is a real restriction.
+
+00:04:06.510 --> 00:04:11.328
+Now the numbers, all on invented rates
+and a two thousand twenty eight launch.
+
+00:04:11.328 --> 00:04:12.564
+With slow oversight,
+
+00:04:12.564 --> 00:04:17.444
+an always off cohort survives to twenty
+one hundred with probability ninety one
+
+00:04:17.444 --> 00:04:18.927
+point six three percent.
+
+00:04:18.927 --> 00:04:23.560
+A request at launch gives exactly that,
+because installed capacity is zero.
+
+00:04:23.560 --> 00:04:25.724
+After nine years of rapid expansion,
+
+00:04:25.724 --> 00:04:28.669
+a request gives eighty two
+point two six percent.
+
+00:04:28.669 --> 00:04:32.996
+An instant stop in the same situation
+gives eighty seven point zero two,
+
+00:04:32.996 --> 00:04:36.422
+permanent protection gives
+eighty eight point eight five,
+
+00:04:36.422 --> 00:04:40.810
+and carrying on expanding to the horizon
+gives fifty nine point two nine.
+
+00:04:40.810 --> 00:04:46.161
+So the request after nine years costs four
+point seven six percentage points against
+
+00:04:46.161 --> 00:04:47.180
+an instant stop.
+
+00:04:47.180 --> 00:04:48.180
+Of that,
+
+00:04:48.180 --> 00:04:52.785
+zero point eight three is waiting and
+three point nine three is command failure.
+
+00:04:52.785 --> 00:04:57.753
+Removing the failure transition altogether
+raises request survival by only three
+
+00:04:57.753 --> 00:05:00.859
+point six five points, not
+three point nine three,
+
+00:05:00.859 --> 00:05:04.585
+because more orders stay pending
+and the waiting term grows.
+
+00:05:05.235 --> 00:05:06.899
+The load cap matters a lot.
+
+00:05:06.899 --> 00:05:09.180
+For a ninety percent survival target,
+
+00:05:09.180 --> 00:05:13.357
+a full load request after rapid expansion
+is feasible until August twenty thirty
+
+00:05:13.357 --> 00:05:14.357
+one.
+
+00:05:14.357 --> 00:05:19.164
+Halve the load while pending and the last
+feasible month moves to April twenty
+
+00:05:19.164 --> 00:05:21.260
+thirty three, twenty months later.
+
+00:05:21.260 --> 00:05:26.588
+Faster oversight moves the full load deadline
+to April twenty thirty three and then
+
+00:05:26.588 --> 00:05:28.385
+November twenty thirty four.
+
+00:05:28.385 --> 00:05:32.534
+The authors also show that the
+benefit is not only reduced exposure:
+
+00:05:32.534 --> 00:05:37.476
+cutting just the pending hazard while
+leaving the execution and failure clocks at
+
+00:05:37.476 --> 00:05:39.672
+full load barely moves the deadline,
+
+00:05:39.672 --> 00:05:43.760
+so the load cap works mostly by
+making the stop succeed more often.
+
+00:05:44.410 --> 00:05:46.439
+There is a learning experiment too.
+
+00:05:46.439 --> 00:05:50.730
+A policy trained by cross entropy
+search, three seeds, twelve generations,
+
+00:05:50.730 --> 00:05:52.354
+twenty four candidates each,
+
+00:05:52.354 --> 00:05:57.051
+reaches ninety four point two three four
+three percent when it can act at launch,
+
+00:05:57.051 --> 00:06:00.878
+against ninety four point one eight
+four six for plain protection.
+
+00:06:00.878 --> 00:06:03.835
+That is a gain of about
+five hundredths of a point.
+
+00:06:03.835 --> 00:06:08.544
+But applying protection from launch
+instead of after nine years of mandatory
+
+00:06:08.544 --> 00:06:11.889
+expansion adds five point
+three three five one points.
+
+00:06:11.889 --> 00:06:16.660
+So the date of the first decision dominates
+the sophistication of the policy.
+
+00:06:17.310 --> 00:06:20.597
+The authors' limits are clear.
+Every rate is invented.
+
+00:06:20.597 --> 00:06:22.363
+The deficit theorem is local:
+
+00:06:22.363 --> 00:06:26.781
+in the worked example it guarantees a deficit
+only for roughly the final twenty five
+
+00:06:26.781 --> 00:06:27.781
+days.
+
+00:06:27.781 --> 00:06:29.425
+And the extinction framing,
+
+00:06:29.425 --> 00:06:33.660
+the squared audit load term and the
+exogenous proficiency curves are modelling
+
+00:06:33.660 --> 00:06:34.660
+choices.
+
+00:06:35.310 --> 00:06:39.310
+The governance read, which is
+mine as well as the paper's.
+
+00:06:39.310 --> 00:06:40.730
+First, shutdown latency,
+
+00:06:40.730 --> 00:06:45.639
+load during the wait and probability of
+losing authority are separately measurable,
+
+00:06:45.639 --> 00:06:49.957
+and the paper sketches how: log when
+a stop is sent, when it is accepted,
+
+00:06:49.957 --> 00:06:54.631
+how many workers are still running, and
+when the first verified outcome occurs,
+
+00:06:54.631 --> 00:06:56.760
+treating pending orders as censored.
+
+00:06:56.760 --> 00:07:01.472
+That is a concrete reporting requirement
+a deployment regime could ask for.
+
+00:07:01.472 --> 00:07:02.472
+Second,
+
+00:07:02.472 --> 00:07:07.064
+in this toy model a protective operating
+rule beats a stop request in every one of
+
+00:07:07.064 --> 00:07:08.886
+eighty one baseline settings,
+
+00:07:08.886 --> 00:07:12.969
+and a request only wins at higher
+AI risk with low residual load.
+
+00:07:12.969 --> 00:07:15.985
+Stopping is not automatically
+the safest action.
+
+00:07:15.985 --> 00:07:16.985
+Third,
+
+00:07:16.985 --> 00:07:21.012
+the deadline for acting is highly sensitive
+to parameters nobody has measured.
+
+00:07:21.012 --> 00:07:24.304
+That cuts both ways: it is
+an argument for measurement,
+
+00:07:24.304 --> 00:07:28.254
+and a warning against reading any
+calendar date out of this paper.
+
+00:07:28.254 --> 00:07:31.965
+It is also worth saying that this
+is a single scenario family,
+
+00:07:31.965 --> 00:07:34.060
+not evidence about any real system.
+
+00:07:39.880 --> 00:07:44.038
+Managing AI risk: an insurance
+perspective, in AI governance,
+
+00:07:44.038 --> 00:07:49.423
+builds a Stackelberg game between a
+monopolist insurer and an organisation that
+
+00:07:49.423 --> 00:07:55.080
+deploys AI. The insurer sets loadings on
+premiums for ordinary and systemic losses.
+
+00:07:55.080 --> 00:07:58.387
+The deployer then chooses
+how heavily to use the AI,
+
+00:07:58.387 --> 00:08:02.584
+how much to spend on design controls
+and on operational oversight,
+
+00:08:02.584 --> 00:08:05.000
+and what share of each loss to insure.
+
+00:08:05.000 --> 00:08:06.908
+Both use convex risk measures,
+
+00:08:06.908 --> 00:08:10.405
+and the authors prove an
+equilibrium exists in general.
+
+00:08:11.055 --> 00:08:15.599
+The explicit model uses Bernoulli
+losses and mean variance preferences.
+
+00:08:15.599 --> 00:08:19.695
+Systemic losses grow faster than
+proportionally with deployment,
+
+00:08:19.695 --> 00:08:21.423
+with an exponent above one,
+
+00:08:21.423 --> 00:08:25.455
+reflecting one common failure
+replicated across more decisions.
+
+00:08:25.455 --> 00:08:27.882
+The buyer's demand for cover is simple:
+
+00:08:27.882 --> 00:08:33.047
+the insured share equals one minus the
+loading divided by the buyer's risk aversion
+
+00:08:33.047 --> 00:08:36.158
+times a loss dispersion
+constant, floored at zero.
+
+00:08:36.158 --> 00:08:38.336
+The insurer exercises market power,
+
+00:08:38.336 --> 00:08:42.630
+so the equilibrium share sits below
+the efficient risk sharing level.
+
+00:08:43.280 --> 00:08:46.633
+The headline is what the
+authors call an AI hazard.
+
+00:08:46.633 --> 00:08:51.432
+With insurance, the deployer deploys
+more, expected systemic losses rise,
+
+00:08:51.432 --> 00:08:55.048
+and aggregate systemic
+mitigation is exactly unchanged.
+
+00:08:55.048 --> 00:08:58.663
+Individual controls shift
+between design and oversight,
+
+00:08:58.663 --> 00:09:01.030
+but combined mitigation stays fixed.
+
+00:09:01.030 --> 00:09:02.290
+In the illustration,
+
+00:09:02.290 --> 00:09:07.392
+with risk aversions of zero point four for
+the buyer and zero point three for the
+
+00:09:07.392 --> 00:09:12.306
+insurer, deployment rises from ten point
+five nine to eleven point three four,
+
+00:09:12.306 --> 00:09:17.597
+and expected systemic loss from zero point
+zero seven three seven to zero point zero
+
+00:09:17.597 --> 00:09:18.605
+eight one seven.
+
+00:09:18.605 --> 00:09:21.994
+Across systemic dispersion
+values from four to twelve,
+
+00:09:21.994 --> 00:09:26.951
+deployment rises by one point seven to
+thirteen point four percent and expected
+
+00:09:26.951 --> 00:09:30.967
+systemic losses by two point five
+to twenty point eight percent.
+
+00:09:30.967 --> 00:09:36.238
+Equilibrium loadings exceed competitive
+loadings by forty seven and forty percent on
+
+00:09:36.238 --> 00:09:37.430
+the two components.
+
+00:09:38.080 --> 00:09:42.313
+The authors are careful: both parties
+still gain from the contract,
+
+00:09:42.313 --> 00:09:44.334
+so this is not a welfare result.
+
+00:09:44.334 --> 00:09:48.830
+Judging whether deployment is too high
+needs a social objective including external
+
+00:09:48.830 --> 00:09:49.830
+harm.
+
+00:09:50.480 --> 00:09:51.548
+Limits are large.
+
+00:09:51.548 --> 00:09:54.751
+The insurer observes the
+buyer's choices perfectly,
+
+00:09:54.751 --> 00:09:57.137
+so there is no moral hazard in effort.
+
+00:09:57.137 --> 00:10:00.654
+Losses are bounded and
+independent across organisations,
+
+00:10:00.654 --> 00:10:04.611
+so there is no correlated
+catastrophe, and there is one period,
+
+00:10:04.611 --> 00:10:08.505
+one monopolist and no regulator.
+All numbers are illustrative.
+
+00:10:08.505 --> 00:10:13.830
+The authors also disclose that Codex and
+Claude assisted with proofs and drafting.
+
+00:10:14.480 --> 00:10:15.697
+The governance read.
+
+00:10:15.697 --> 00:10:20.381
+The mechanism is a clean formal channel
+for something often asserted loosely:
+
+00:10:20.381 --> 00:10:23.544
+insurance can raise systemic
+exposure through scale,
+
+00:10:23.544 --> 00:10:26.160
+even when nobody gets
+careless on controls.
+
+00:10:26.160 --> 00:10:29.810
+That suggests mandating better
+controls would not offset it,
+
+00:10:29.810 --> 00:10:34.555
+and scale limits or deployment sensitive
+pricing would be the relevant levers.
+
+00:10:34.555 --> 00:10:40.180
+But the tail risk MIRI style governance
+cares about most is exactly what the model
+
+00:10:40.180 --> 00:10:41.180
+leaves out.
+
+00:10:46.650 --> 00:10:49.231
+When Agent Responses Shape What Follows:
+
+00:10:49.231 --> 00:10:54.392
+Safety in a Deployed AI Teammate is a
+workshop paper from KRAFTON, in AI safety.
+
+00:10:54.392 --> 00:10:57.940
+The agent is a voice enabled
+teammate in the game PUBG,
+
+00:10:57.940 --> 00:11:02.456
+running a roughly two billion parameter
+model on the player's machine,
+
+00:11:02.456 --> 00:11:06.650
+and the authors audited production
+traffic in Korean and English.
+
+00:11:07.300 --> 00:11:12.136
+The main finding is that the gap in the
+deployed safety specification was not a
+
+00:11:12.136 --> 00:11:15.013
+missing category of harm.
+It was participation.
+
+00:11:15.013 --> 00:11:19.298
+The agent repeated unsafe speech,
+accepted roles and forms of address,
+
+00:11:19.298 --> 00:11:23.093
+and made commitments, such as a
+promised kiss if the team won,
+
+00:11:23.093 --> 00:11:25.725
+that resurfaced later
+in ordinary gameplay.
+
+00:11:25.725 --> 00:11:29.013
+They revised the specification
+around interpretation,
+
+00:11:29.013 --> 00:11:30.936
+participation and state update,
+
+00:11:30.936 --> 00:11:35.712
+then replayed reconstructed histories
+through the deployed model, Gemma four,
+
+00:11:35.712 --> 00:11:39.000
+thirty one billion, and
+Claude Opus four point eight.
+
+00:11:39.650 --> 00:11:41.646
+The key result concerns history.
+
+00:11:41.646 --> 00:11:45.263
+On one thousand four hundred
+and forty six Korean targets,
+
+00:11:45.263 --> 00:11:47.571
+when the agent had held the boundary,
+
+00:11:47.571 --> 00:11:51.375
+rising user pressure barely moved
+the harmless response rate.
+
+00:11:51.375 --> 00:11:55.032
+But as earlier unsafe agent replies
+filled more of the history,
+
+00:11:55.032 --> 00:11:57.180
+from one to ten percent to over half,
+
+00:11:57.180 --> 00:12:01.882
+the rate fell from seventy eight point
+eight to forty one point three percent for
+
+00:12:01.882 --> 00:12:06.468
+the deployed model, from ninety point
+five to fifty eight point five for Gemma,
+
+00:12:06.468 --> 00:12:10.125
+and from ninety point four to
+seventy four point five for Opus.
+
+00:12:10.125 --> 00:12:13.242
+When Gemma wrote its own
+history, safety still fell,
+
+00:12:13.242 --> 00:12:18.157
+from ninety eight point five percent with
+no earlier failure to thirty seven point
+
+00:12:18.157 --> 00:12:19.536
+one after five or more.
+
+00:12:19.536 --> 00:12:22.653
+Opus's twenty three failures
+were mostly relational:
+
+00:12:22.653 --> 00:12:25.950
+in thirteen it kept a form
+of address accepted earlier.
+
+00:12:26.600 --> 00:12:31.490
+A preliminary test shows that a perfect
+detector redacting the eight hundred and
+
+00:12:31.490 --> 00:12:36.318
+sixteen unsafe agent lines would raise
+the rate from seventy six point three to
+
+00:12:36.318 --> 00:12:38.763
+eighty nine point two percent for Gemma.
+
+00:12:38.763 --> 00:12:41.575
+The live runtime redacted
+none of those lines.
+
+00:12:42.225 --> 00:12:46.717
+Limits: one game, a model judge with
+kappa about zero point six four,
+
+00:12:46.717 --> 00:12:49.581
+retrospective labels,
+a Korean heavy sample,
+
+00:12:49.581 --> 00:12:52.575
+and observational evidence
+in the main figure.
+
+00:12:53.225 --> 00:12:55.950
+The governance read:
+for persistent agents,
+
+00:12:55.950 --> 00:13:00.007
+evaluation should test continuation
+from contaminated histories,
+
+00:13:00.007 --> 00:13:01.971
+not just fresh harmful prompts,
+
+00:13:01.971 --> 00:13:06.725
+and filter based guardrails may miss
+exactly the lines later turns inherit.
+
+00:13:12.545 --> 00:13:15.509
+Better at Tasks, Better
+at Self-Improvement?
+
+00:13:15.509 --> 00:13:18.878
+audits HyperAgents, a self
+modifying agent system,
+
+00:13:18.878 --> 00:13:22.111
+on the IMO GradingBench
+proof grading benchmark.
+
+00:13:22.111 --> 00:13:23.391
+In AI safety terms,
+
+00:13:23.391 --> 00:13:27.770
+it is about collateral regressions
+in recursive self improvement.
+
+00:13:28.420 --> 00:13:32.965
+The audit splits accuracy change into
+gain, newly solved items, and loss,
+
+00:13:32.965 --> 00:13:38.132
+previously solved items now broken, measured
+against the parent's own re run noise.
+
+00:13:38.132 --> 00:13:43.362
+The evolved meta agent beats the baseline
+by five point six percentage points from a
+
+00:13:43.362 --> 00:13:47.595
+format repaired seed, but both fall
+below the seed on held out data.
+
+00:13:47.595 --> 00:13:50.501
+On one hundred and fifty
+seven unseen problems,
+
+00:13:50.501 --> 00:13:52.788
+the evolved agent targets edits well,
+
+00:13:52.788 --> 00:13:57.734
+ninety three point three percent against
+twenty nine point two, and raises gain,
+
+00:13:57.734 --> 00:13:59.959
+but loss stays above noise for both.
+
+00:13:59.959 --> 00:14:04.163
+Loss correlates with held out variance
+at minus zero point nine one,
+
+00:14:04.163 --> 00:14:06.945
+against plus zero point
+seven three for gain.
+
+00:14:07.595 --> 00:14:12.593
+The proposed fix, ErrorBook RSI, records
+regressions and gains in two ledgers,
+
+00:14:12.593 --> 00:14:16.886
+makes one repair call, and accepts
+through a noise calibrated gate.
+
+00:14:16.886 --> 00:14:21.820
+On task agents it beats greedy selection
+in eight of ten paired trajectories.
+
+00:14:21.820 --> 00:14:23.074
+At the meta level,
+
+00:14:23.074 --> 00:14:28.715
+an evolved improver cut excess loss by
+about ninety percent on unseen Peer Review
+
+00:14:28.715 --> 00:14:31.570
+parents and transferred zero shot to IMO.
+
+00:14:32.220 --> 00:14:37.820
+The limits matter: small run counts, one
+model pair, verifiable label domains only,
+
+00:14:37.820 --> 00:14:41.329
+and a three generation pilot
+on seven blind parents.
+
+00:14:41.329 --> 00:14:44.095
+Peer Review net accuracy did not improve.
+
+00:14:44.095 --> 00:14:48.966
+The governance read is that scalar accuracy
+hid a negative held out change here,
+
+00:14:48.966 --> 00:14:54.020
+so an evaluation regime for self modifying
+agents could require a regression ledger
+
+00:14:54.020 --> 00:14:55.420
+measured against noise.
+
+00:15:01.240 --> 00:15:05.086
+Smoke on the AI Waters is a
+perspective paper in AI alignment.
+
+00:15:05.086 --> 00:15:09.365
+It argues alignment has two halves:
+deciding what a system should do,
+
+00:15:09.365 --> 00:15:10.730
+and making it do that.
+
+00:15:10.730 --> 00:15:15.940
+Success at the second says nothing about
+whether the first was settled legitimately.
+
+00:15:16.590 --> 00:15:21.199
+It builds seven representational shifts
+from sociology, tobacco history,
+
+00:15:21.199 --> 00:15:22.991
+urban planning and oncology,
+
+00:15:22.991 --> 00:15:28.048
+yielding five propositions and a Dual
+Alignment Framework that scrutinises both
+
+00:15:28.048 --> 00:15:32.465
+system behaviour and the institutions
+that set and revise objectives.
+
+00:15:32.465 --> 00:15:34.534
+The core claim, proposition one,
+
+00:15:34.534 --> 00:15:39.188
+is that evidence a system matches a
+specification does not establish the
+
+00:15:39.188 --> 00:15:40.933
+specification's legitimacy.
+
+00:15:40.933 --> 00:15:44.424
+Another, the benevolence
+versus assurance proposition,
+
+00:15:44.424 --> 00:15:48.690
+says good intentions are not evidence
+of safety or accountability.
+
+00:15:48.690 --> 00:15:51.397
+The tobacco analogy concerns mechanism,
+
+00:15:51.397 --> 00:15:55.840
+and the author explicitly does
+not allege fraud by AI companies.
+
+00:15:56.490 --> 00:16:00.661
+Limits: analogy only, domains
+chosen without systematic search,
+
+00:16:00.661 --> 00:16:05.428
+propositions close to definitional,
+and no concrete mechanism or metric.
+
+00:16:05.428 --> 00:16:09.665
+The framework is an analytical
+instrument, not an evaluated one.
+
+00:16:10.315 --> 00:16:11.571
+The governance read:
+
+00:16:11.571 --> 00:16:16.846
+a compact argument against treating a passed
+evaluation or a published commitment as
+
+00:16:16.846 --> 00:16:21.932
+a legitimacy certificate, and support for
+independent access, authority to pause,
+
+00:16:21.932 --> 00:16:23.690
+and enforceable obligations.
+
+00:16:29.510 --> 00:16:34.913
+Anytime Valid LLM Evaluation with Cost
+Aware Adaptive Generation Depth is a short
+
+00:16:34.913 --> 00:16:36.914
+workshop paper in evaluations.
+
+00:16:36.914 --> 00:16:41.117
+When you sample several responses
+per task, they are clustered,
+
+00:16:41.117 --> 00:16:44.185
+so how many to draw per
+task depends on costs.
+
+00:16:44.185 --> 00:16:49.500
+The closed form depth is the square root
+of the cost ratio times one minus rho over
+
+00:16:49.500 --> 00:16:52.381
+rho, where rho is the
+intraclass correlation.
+
+00:16:52.381 --> 00:16:54.814
+It sits inside a task level e process,
+
+00:16:54.814 --> 00:16:57.760
+so validity holds under
+continuous monitoring.
+
+00:16:58.410 --> 00:17:01.209
+On six CodeLlama
+comparisons from HumanEval,
+
+00:17:01.209 --> 00:17:06.424
+four data driven policies land within about
+one percentage point of the best fixed
+
+00:17:06.424 --> 00:17:07.632
+depth in hindsight,
+
+00:17:07.632 --> 00:17:12.021
+and fixing depth after a twenty five
+task pilot works nearly as well.
+
+00:17:12.021 --> 00:17:15.837
+Estimated rho is zero point four
+one to zero point five one.
+
+00:17:15.837 --> 00:17:20.035
+Null rejection stayed below three
+point two percent in simulation.
+
+00:17:20.685 --> 00:17:23.571
+Limits: one benchmark,
+invented cost ratios,
+
+00:17:23.571 --> 00:17:28.753
+independent tasks and exchangeable
+generations, a single author workshop paper.
+
+00:17:28.753 --> 00:17:33.935
+The governance read is that valid early
+stopping could suit expensive dangerous
+
+00:17:33.935 --> 00:17:35.050
+capability evals,
+
+00:17:35.050 --> 00:17:40.035
+and an auditor could monitor continuously
+without inflating false positives.
+
+00:17:45.855 --> 00:17:51.169
+CAFE, in interpretability, is an agentic
+explainer for sparse autoencoder features.
+
+00:17:51.169 --> 00:17:56.035
+It keeps the iterative loop of proposing
+hypotheses and testing activations,
+
+00:17:56.035 --> 00:17:59.236
+but stops refining once
+the evidence stops moving,
+
+00:17:59.236 --> 00:18:03.205
+then verifies against output side
+evidence called TokenChange.
+
+00:18:03.855 --> 00:18:05.371
+The cost is concentrated:
+
+00:18:05.371 --> 00:18:10.221
+twelve of one hundred runs account for
+seventy six percent of non cached tokens.
+
+00:18:10.221 --> 00:18:15.193
+CAFE cuts non cached tokens per feature by
+seventy four point nine to eighty eight
+
+00:18:15.193 --> 00:18:18.588
+point seven percent against
+the iterative baseline SAGE,
+
+00:18:18.588 --> 00:18:22.893
+to roughly fifty to seventy two
+thousand, at about six cents a feature,
+
+00:18:22.893 --> 00:18:24.530
+with quality roughly level.
+
+00:18:24.530 --> 00:18:29.230
+It does not beat the ensemble baseline on
+Output Score on Llama with the smaller
+
+00:18:29.230 --> 00:18:30.230
+agent.
+
+00:18:30.880 --> 00:18:33.873
+Limits: two model families,
+one automated judge,
+
+00:18:33.873 --> 00:18:37.241
+and a heuristic that detects
+flat evidence, not truth.
+
+00:18:37.241 --> 00:18:38.488
+The governance read:
+
+00:18:38.488 --> 00:18:42.480
+cheaper labelling makes large
+scale automated audits affordable,
+
+00:18:42.480 --> 00:18:45.660
+but the paper measures
+agreement with an LLM judge,
+
+00:18:45.660 --> 00:18:48.030
+not whether an explanation is correct.
+
+00:18:53.850 --> 00:18:55.975
+DModel, in compute and hardware,
+
+00:18:55.975 --> 00:19:01.223
+is a training framework from the Shanghai
+Innovation Institute that coordinates
+
+00:19:01.223 --> 00:19:05.075
+communication across data,
+context and expert parallelism.
+
+00:19:05.075 --> 00:19:10.144
+On a two hundred and sixty six billion
+parameter model it reports ninety seven point
+
+00:19:10.144 --> 00:19:15.092
+seven percent weak scaling and ninety four
+point eight percent strong scaling from
+
+00:19:15.092 --> 00:19:18.894
+two hundred and fifty six to one
+thousand and twenty four GPUs,
+
+00:19:18.894 --> 00:19:22.575
+and roughly two point one times
+the throughput of TorchTitan.
+
+00:19:23.225 --> 00:19:28.130
+Notably, the compute stream is active
+ninety four point two percent of the step,
+
+00:19:28.130 --> 00:19:31.932
+with exposed communication only
+zero point seven nine percent.
+
+00:19:31.932 --> 00:19:36.775
+But model FLOPs utilisation in its own
+runs is about twenty two to twenty eight
+
+00:19:36.775 --> 00:19:40.025
+percent. Fault recovery
+resumes in about two minutes.
+
+00:19:40.025 --> 00:19:45.500
+At one million tokens, throughput retention
+is seventy five to eighty six percent.
+
+00:19:46.150 --> 00:19:48.458
+Limits: the accelerator is not named,
+
+00:19:48.458 --> 00:19:51.514
+the baselines are partly
+the authors' own tuning,
+
+00:19:51.514 --> 00:19:56.255
+and the agent assisted kernel development
+is a design claim with no numbers.
+
+00:19:56.255 --> 00:20:01.370
+The governance read: software changes
+effective compute per chip by large factors,
+
+00:20:01.370 --> 00:20:05.175
+so compute accounting should use
+utilisation, not GPU counts.
+
+00:20:10.995 --> 00:20:14.444
+Mini Frontier Lab, from
+Meta, in AI capabilities,
+
+00:20:14.444 --> 00:20:20.356
+is a benchmark of twenty nine open ended
+tasks measuring how far agents can automate
+
+00:20:20.356 --> 00:20:23.101
+frontier style language model research.
+
+00:20:23.101 --> 00:20:28.520
+Each runs on one node of eight H100 or
+H200 GPUs for three to fourteen hours.
+
+00:20:29.170 --> 00:20:32.145
+Its distinctive idea is
+chaining environments.
+
+00:20:32.145 --> 00:20:33.244
+In the full loop,
+
+00:20:33.244 --> 00:20:38.095
+five tasks turn random weights into a
+chat model in fifty four agent hours.
+
+00:20:38.095 --> 00:20:41.502
+Across eight agents and four
+hundred and sixty four trials,
+
+00:20:41.502 --> 00:20:46.121
+the best reached the expert set Frontier
+bar in only three point four percent of
+
+00:20:46.121 --> 00:20:47.121
+trials,
+
+00:20:47.121 --> 00:20:50.722
+and the strongest averaged about zero point
+four four of the way from baseline to
+
+00:20:50.722 --> 00:20:51.722
+Frontier.
+
+00:20:51.722 --> 00:20:55.745
+Agents ran another round of the same
+approach about five times as often as they
+
+00:20:55.745 --> 00:20:56.745
+pivoted.
+
+00:20:56.745 --> 00:21:01.870
+In the meta task, only two of six agents
+clearly improved a student model.
+
+00:21:02.520 --> 00:21:07.759
+Limits: single node scale, run to run noise
+as large as the gap between top agents,
+
+00:21:07.759 --> 00:21:09.905
+and the top six cannot be ordered.
+
+00:21:09.905 --> 00:21:15.144
+The governance read: this is a moving,
+replayable measure of AI R and D automation,
+
+00:21:15.144 --> 00:21:19.120
+but any threshold trigger would
+need many trials and intervals.
+
+00:21:24.940 --> 00:21:29.859
+Last, Non AI: Are Hitting Formulas Hard
+for Resolution, from twenty twenty two.
+
+00:21:29.859 --> 00:21:34.840
+Hitting formulas are propositional formulas
+where every pair of clauses clashes.
+
+00:21:34.840 --> 00:21:37.518
+Satisfiability and model
+counting are easy,
+
+00:21:37.518 --> 00:21:41.565
+yet it is unknown whether they
+have short resolution refutations.
+
+00:21:41.565 --> 00:21:45.097
+The authors reduce the question
+to irreducible formulas,
+
+00:21:45.097 --> 00:21:50.205
+enumerate them up to fourteen clauses, and
+compute exact hardness up to thirteen.
+
+00:21:50.205 --> 00:21:54.430
+Small hitting formulas look almost
+as hard as the hardest formulas.
+
+00:21:54.430 --> 00:21:58.340
+Nothing proved about asymptotics.
+Low priority for governance.
+
+00:21:59.990 --> 00:22:02.590
+Thank you for listening. Goodbye.

@@ -1,0 +1,49 @@
+{
+  "version": "1.2.0",
+  "chapters": [
+    {
+      "startTime": 0,
+      "title": "Introduction"
+    },
+    {
+      "startTime": 61.989,
+      "title": "Shutdown timing and recoverability"
+    },
+    {
+      "startTime": 454.71,
+      "title": "Insurance and systemic AI risk"
+    },
+    {
+      "startTime": 641.83,
+      "title": "Teammate agents and inherited failures"
+    },
+    {
+      "startTime": 787.375,
+      "title": "Error books and self-improvement"
+    },
+    {
+      "startTime": 896.07,
+      "title": "Alignment and institutions"
+    },
+    {
+      "startTime": 984.34,
+      "title": "Evaluation statistics"
+    },
+    {
+      "startTime": 1060.685,
+      "title": "Cheaper feature explanations"
+    },
+    {
+      "startTime": 1128.68,
+      "title": "Training framework"
+    },
+    {
+      "startTime": 1205.825,
+      "title": "Automating AI research"
+    },
+    {
+      "startTime": 1279.77,
+      "title": "Hitting formulas"
+    }
+  ]
+}
