@@ -456,5 +456,22 @@
     "transcript": "audio/ep084.transcript.html",
     "vtt": "audio/ep084.vtt",
     "cover": "covers/ep084.jpg"
+  },
+  {
+    "no": 85,
+    "guid": "ten-papers-dated-ep085",
+    "date": "2026-12-13",
+    "title": "When the safety gate fails",
+    "summary": "Lead: When the Gate Fails: Failure Semantics and the Limits of Pre-Tool Mediation in AI Agents. Also: Collusion Is a Game: LLM Agent Cartels on Day One, Without Being Asked; AI Goes Mainstream: The Scaling Era and the Rise of Generative AI.",
+    "file": "audio/ep085.mp3",
+    "bytes": 8319053,
+    "duration": "00:23:01",
+    "published": "2026-12-13T07:30:37Z",
+    "music": true,
+    "music_credit": "Music: \u201cTime to Think\u201d by Lee Rosevere, https://freemusicarchive.org/music/lee-rosevere/music-for-podcasts-serious/time-to-think/ licensed CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/); trimmed, faded and mixed with narration.",
+    "chapters": "audio/ep085.chapters.json",
+    "transcript": "audio/ep085.transcript.html",
+    "vtt": "audio/ep085.vtt",
+    "cover": "covers/ep085.jpg"
   }
 ]

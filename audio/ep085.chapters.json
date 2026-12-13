@@ -1,0 +1,49 @@
+{
+  "version": "1.2.0",
+  "chapters": [
+    {
+      "startTime": 0,
+      "title": "Introduction"
+    },
+    {
+      "startTime": 36.09,
+      "title": "When safety gates fail"
+    },
+    {
+      "startTime": 501.885,
+      "title": "Agent cartels"
+    },
+    {
+      "startTime": 628.655,
+      "title": "Stanford's AI100 report"
+    },
+    {
+      "startTime": 755.875,
+      "title": "Evaluation-aware concealment"
+    },
+    {
+      "startTime": 878.895,
+      "title": "Long-term recommender fairness"
+    },
+    {
+      "startTime": 971.54,
+      "title": "A Chinese medical benchmark"
+    },
+    {
+      "startTime": 1052.31,
+      "title": "Probing the code writer"
+    },
+    {
+      "startTime": 1152.63,
+      "title": "Templates for faster inference"
+    },
+    {
+      "startTime": 1218.65,
+      "title": "Evidence-weighted agent debate"
+    },
+    {
+      "startTime": 1290.695,
+      "title": "Brains under adversarial attack"
+    }
+  ]
+}
