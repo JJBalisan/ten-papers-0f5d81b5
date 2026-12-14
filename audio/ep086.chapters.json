@@ -1,0 +1,49 @@
+{
+  "version": "1.2.0",
+  "chapters": [
+    {
+      "startTime": 0,
+      "title": "Introduction"
+    },
+    {
+      "startTime": 40.115,
+      "title": "Shortcuts in robot control"
+    },
+    {
+      "startTime": 555.785,
+      "title": "What resume screeners count"
+    },
+    {
+      "startTime": 714.905,
+      "title": "AI adoption in small firms"
+    },
+    {
+      "startTime": 808.925,
+      "title": "Zero-trust plane for agents"
+    },
+    {
+      "startTime": 935.72,
+      "title": "Cheap gates for tool calls"
+    },
+    {
+      "startTime": 1040.889,
+      "title": "Why thinking collapses"
+    },
+    {
+      "startTime": 1187.134,
+      "title": "Do generators reason in pixels?"
+    },
+    {
+      "startTime": 1280.254,
+      "title": "Long context on storage drives"
+    },
+    {
+      "startTime": 1369.85,
+      "title": "Evolving the search harness"
+    },
+    {
+      "startTime": 1451.52,
+      "title": "AI and human suffering"
+    }
+  ]
+}

@@ -458,5 +458,22 @@
     "transcript": "audio/ep085.transcript.html",
     "vtt": "audio/ep085.vtt",
     "cover": "covers/ep085.jpg"
+  },
+  {
+    "no": 86,
+    "guid": "ten-papers-dated-ep086",
+    "date": "2026-12-14",
+    "title": "When honest work fails the check",
+    "summary": "Lead: The Vase Test: When Honest Work Fails the Check in Robot-Use Agents. Also: Validating the Decision Basis of LLM Resume Screeners; On-Policy Self Distillation as Automatisation: When and Why Thinking Collapses in Reasoning Models.",
+    "file": "audio/ep086.mp3",
+    "bytes": 9352552,
+    "duration": "00:25:53",
+    "published": "2026-12-14T09:00:21Z",
+    "music": true,
+    "music_credit": "Music: \u201cTime to Think\u201d by Lee Rosevere, https://freemusicarchive.org/music/lee-rosevere/music-for-podcasts-serious/time-to-think/ licensed CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/); trimmed, faded and mixed with narration.",
+    "chapters": "audio/ep086.chapters.json",
+    "transcript": "audio/ep086.transcript.html",
+    "vtt": "audio/ep086.vtt",
+    "cover": "covers/ep086.jpg"
   }
 ]
