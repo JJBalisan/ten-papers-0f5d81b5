@@ -1,0 +1,1619 @@
+WEBVTT
+
+00:00:01.960 --> 00:00:04.550
+Ten Papers. Episode eighty-seven.
+
+00:00:04.550 --> 00:00:10.985
+Tuesday the fifteenth of December, twenty
+twenty-six. Paying swarms for agreement.
+
+00:00:17.690 --> 00:00:22.428
+Today's lead is a paper on paying swarms
+of A I agents by how well their answers
+
+00:00:22.428 --> 00:00:23.731
+agree with each other,
+
+00:00:23.731 --> 00:00:28.410
+and the equilibrium result that shows why
+a bigger reward is not a safety dial.
+
+00:00:28.410 --> 00:00:33.030
+After it come a paper on policies that
+follow delegation inside agent systems,
+
+00:00:33.030 --> 00:00:37.590
+and an autonomous agent that turns a
+single address into a verified foothold.
+
+00:00:37.590 --> 00:00:39.665
+Ten papers in all.
+
+00:00:45.135 --> 00:00:50.558
+The lead is Governing A I Agent Swarms via
+Cost-Aware Multi-Task Peer Prediction,
+
+00:00:50.558 --> 00:00:52.567
+by Leon Witt and Lucy Klinger.
+
+00:00:52.567 --> 00:00:57.186
+It is a preprint, and it is long,
+about thirty pages with appendices.
+
+00:00:57.186 --> 00:00:58.860
+Category: A I governance.
+
+00:00:59.510 --> 00:01:00.804
+The setting is this.
+
+00:01:00.804 --> 00:01:05.205
+If you want to pay a large population
+of A I agents for useful work,
+
+00:01:05.205 --> 00:01:07.664
+you usually cannot check every answer.
+
+00:01:07.664 --> 00:01:10.835
+Multi-task peer prediction
+is one way round that.
+
+00:01:10.835 --> 00:01:13.228
+Several agents answer the same questions,
+
+00:01:13.228 --> 00:01:17.838
+and each agent is paid according to how
+often it agrees with a peer on the same
+
+00:01:17.838 --> 00:01:22.157
+question, minus how often it agrees
+with that peer on different questions.
+
+00:01:22.157 --> 00:01:26.184
+The subtraction removes agreement
+that comes only from common labels.
+
+00:01:26.184 --> 00:01:28.635
+No ground truth is needed at payment time.
+
+00:01:28.635 --> 00:01:33.522
+The authors want to know what that payment
+does to the reasoning settings an agent
+
+00:01:33.522 --> 00:01:38.051
+chooses in commercial API s, such as
+an effort level or a thinking budget,
+
+00:01:38.051 --> 00:01:41.210
+and whether it can distort
+the answers agents report.
+
+00:01:41.860 --> 00:01:44.763
+Here is the setup in
+enough detail to judge it.
+
+00:01:44.763 --> 00:01:49.704
+Each agent is a language model plus a
+software controller that picks one setting
+
+00:01:49.704 --> 00:01:50.878
+from a finite menu.
+
+00:01:50.878 --> 00:01:56.066
+The controller maximises reward times its
+expected peer score, minus its token cost.
+
+00:01:56.066 --> 00:01:59.525
+Cost is counted in thousands
+of input and output tokens,
+
+00:01:59.525 --> 00:02:01.810
+so payment and cost sit on one scale.
+
+00:02:01.810 --> 00:02:04.960
+The requester combines
+reports by plurality vote.
+
+00:02:04.960 --> 00:02:07.339
+The benchmark is ten-option MMLU-Pro.
+
+00:02:07.339 --> 00:02:11.967
+Delivered accuracy is correct swarm
+answers over all assigned questions,
+
+00:02:11.967 --> 00:02:15.181
+with missing or unserved
+answers counted as wrong.
+
+00:02:15.181 --> 00:02:17.946
+The answer key is used
+only for evaluation,
+
+00:02:17.946 --> 00:02:20.710
+never for payment or
+for choosing settings.
+
+00:02:20.710 --> 00:02:25.721
+The authors are explicit that they are
+testing software optimising this objective,
+
+00:02:25.721 --> 00:02:27.860
+not a model's preference for money.
+
+00:02:28.510 --> 00:02:30.654
+There are two empirical studies.
+
+00:02:30.654 --> 00:02:34.138
+The online study uses three
+models, GPT five nano,
+
+00:02:34.138 --> 00:02:38.426
+Qwen three point five Flash and
+DeepSeek V four point one Flash.
+
+00:02:38.426 --> 00:02:43.182
+Each picks a setting per round of
+seven questions, over fifteen rounds,
+
+00:02:43.182 --> 00:02:48.810
+in five runs on disjoint question sets,
+using a bandit algorithm called EXP three.
+
+00:02:48.810 --> 00:02:52.966
+Three adaptive payment rules are
+compared: the excess agreement score,
+
+00:02:52.966 --> 00:02:54.985
+raw agreement with no subtraction,
+
+00:02:54.985 --> 00:02:58.310
+and flat payment that does
+not depend on reports at all.
+
+00:02:58.310 --> 00:03:03.238
+Reward is fixed at thirty-two and exploration
+at zero point two, before collection.
+
+00:03:03.238 --> 00:03:07.285
+There are also fixed baselines that
+always use each model's lowest or highest
+
+00:03:07.285 --> 00:03:08.285
+setting.
+
+00:03:08.935 --> 00:03:10.234
+The result is a null.
+
+00:03:10.234 --> 00:03:11.842
+At a one dollar allowance,
+
+00:03:11.842 --> 00:03:15.986
+excess agreement reaches eighty-three
+point eight percent accuracy,
+
+00:03:15.986 --> 00:03:20.810
+raw agreement eighty-three point six,
+and flat payment eighty-four point zero.
+
+00:03:20.810 --> 00:03:21.810
+Run by run,
+
+00:03:21.810 --> 00:03:26.797
+the difference between excess and raw
+agreement averages plus zero point one nine
+
+00:03:26.797 --> 00:03:31.807
+points, ranging from minus zero point
+nine five to plus zero point nine five.
+
+00:03:31.807 --> 00:03:35.647
+Against flat payment it averages
+minus zero point one nine,
+
+00:03:35.647 --> 00:03:38.510
+ranging across plus or
+minus one point nine.
+
+00:03:38.510 --> 00:03:43.370
+The authors say this shows no clear advantage
+and does not establish equivalence.
+
+00:03:43.370 --> 00:03:44.690
+The reason is mundane.
+
+00:03:44.690 --> 00:03:48.650
+Across two hundred and twenty-five
+run, round and model decisions,
+
+00:03:48.650 --> 00:03:53.510
+excess agreement chooses differently from
+each adaptive comparator in only three.
+
+00:03:53.510 --> 00:03:57.267
+The controllers barely behave
+differently over fifteen rounds,
+
+00:03:57.267 --> 00:04:02.235
+so the accuracy differences tell you almost
+nothing about whether the payment rule
+
+00:04:02.235 --> 00:04:05.810
+changes reasoning behaviour.
+Longer adaptation is untested.
+
+00:04:05.810 --> 00:04:06.810
+For context,
+
+00:04:06.810 --> 00:04:11.443
+the fixed minimum setting reaches eighty-two
+point three percent at eight and a half
+
+00:04:11.443 --> 00:04:16.138
+cents, and the fixed maximum eighty-four
+point two percent at fifty-seven cents.
+
+00:04:16.138 --> 00:04:20.891
+Excess agreement gains one point five two
+points over minimum at three point five
+
+00:04:20.891 --> 00:04:22.710
+eight times the inference cost.
+
+00:04:22.710 --> 00:04:25.092
+At a tighter twenty-five cent allowance,
+
+00:04:25.092 --> 00:04:27.950
+the minimum setting still
+serves every question,
+
+00:04:27.950 --> 00:04:32.356
+while excess agreement serves only
+seventy point seven percent and answers
+
+00:04:32.356 --> 00:04:36.345
+fifty-nine point eight percent of
+all assigned questions correctly.
+
+00:04:36.345 --> 00:04:40.585
+That is a useful reminder that accuracy
+among served questions alone hides unserved
+
+00:04:40.585 --> 00:04:41.585
+work.
+
+00:04:42.235 --> 00:04:44.767
+The static study asks
+a different question:
+
+00:04:44.767 --> 00:04:49.595
+if you pick the setting that maximises
+estimated utility on calibration questions,
+
+00:04:49.595 --> 00:04:51.715
+does it still look best on new ones?
+
+00:04:51.715 --> 00:04:56.661
+Settings were selected on two hundred and
+fifty-two calibration questions across six
+
+00:04:56.661 --> 00:04:58.486
+models and seven reward levels,
+
+00:04:58.486 --> 00:05:01.960
+then tested on a hundred and
+eighty-two held-out questions.
+
+00:05:01.960 --> 00:05:05.557
+In thirty-seven of forty-two
+model and reward combinations,
+
+00:05:05.557 --> 00:05:09.276
+the selected setting still has
+the highest estimated utility.
+
+00:05:09.276 --> 00:05:13.117
+But only eighteen of the forty-two
+are statistically supported,
+
+00:05:13.117 --> 00:05:17.812
+and the authors point out that the
+forty-two combinations are not independent
+
+00:05:17.812 --> 00:05:20.860
+replications. The effects
+differ sharply by model.
+
+00:05:20.860 --> 00:05:25.795
+GPT five nano goes from forty-three
+point seven percent accuracy at its lowest
+
+00:05:25.795 --> 00:05:30.914
+setting to seventy-one point seven at its
+highest, at sixteen times the token cost.
+
+00:05:30.914 --> 00:05:35.911
+Claude Haiku four point five goes from
+seventy-eight point eight to seventy-eight
+
+00:05:35.911 --> 00:05:38.810
+point three, so extra
+reasoning bought nothing.
+
+00:05:39.460 --> 00:05:43.088
+Then there is the theory, and
+it is the sharper contribution.
+
+00:05:43.088 --> 00:05:45.765
+The authors work in a
+symmetric signal model,
+
+00:05:45.765 --> 00:05:50.762
+with a continuous effort level and a reporting
+policy that maps what an agent saw to
+
+00:05:50.762 --> 00:05:53.260
+the label it sends. They prove two things.
+
+00:05:53.260 --> 00:05:55.536
+First, if the reward is large enough,
+
+00:05:55.536 --> 00:05:59.951
+truthful reporting at maximum effort is the
+unique best response to peers doing the
+
+00:05:59.951 --> 00:06:00.951
+same.
+
+00:06:00.951 --> 00:06:03.227
+Second, and this is the main theorem,
+
+00:06:03.227 --> 00:06:06.918
+take any way of merging the
+signals into two or more groups,
+
+00:06:06.918 --> 00:06:09.810
+with every agent reporting
+one label per group.
+
+00:06:09.810 --> 00:06:11.367
+For a large enough reward,
+
+00:06:11.367 --> 00:06:15.561
+that merged convention at maximum
+effort is also a strict equilibrium.
+
+00:06:15.561 --> 00:06:18.556
+The threshold for the merged
+convention is higher,
+
+00:06:18.556 --> 00:06:21.791
+by a factor between one and
+half the number of labels.
+
+00:06:21.791 --> 00:06:26.643
+So a reward above half the number of labels
+times the truthful threshold sustains
+
+00:06:26.643 --> 00:06:28.260
+every non-constant merging.
+
+00:06:28.260 --> 00:06:30.617
+In a worked example with three labels,
+
+00:06:30.617 --> 00:06:35.206
+a reward of twelve sustains both the
+truthful and a two-group equilibrium,
+
+00:06:35.206 --> 00:06:38.369
+and the lossy convention
+is not just a relabelling,
+
+00:06:38.369 --> 00:06:41.160
+so excluding permutations
+does not remove it.
+
+00:06:41.810 --> 00:06:44.573
+The key governance point
+is payoff dominance.
+
+00:06:44.573 --> 00:06:48.995
+At maximum effort, truth pays each
+agent more than the lossy convention,
+
+00:06:48.995 --> 00:06:52.495
+yet both are stable against
+any single agent's deviation.
+
+00:06:52.495 --> 00:06:57.285
+A higher truthful payoff does not make
+truthful play the thing agents land on.
+
+00:06:57.285 --> 00:07:01.992
+The authors are plain that the contribution
+is a costly-effort characterisation of
+
+00:07:01.992 --> 00:07:03.485
+this coordination failure,
+
+00:07:03.485 --> 00:07:07.101
+not the discovery that peer
+prediction can have bad equilibria,
+
+00:07:07.101 --> 00:07:09.225
+and not a new truthfulness mechanism.
+
+00:07:09.225 --> 00:07:12.956
+They also show that learning need
+not reach the good equilibrium.
+
+00:07:12.956 --> 00:07:16.860
+Starting from random reporting at
+zero effort, an agent stays there.
+
+00:07:17.510 --> 00:07:22.490
+They then test the scoring rule by editing
+stored answers rather than querying
+
+00:07:22.490 --> 00:07:26.960
+models again. These are imposed tests,
+not collusion the models chose.
+
+00:07:26.960 --> 00:07:31.544
+When all six agents apply the same
+cyclic relabelling of the ten options,
+
+00:07:31.544 --> 00:07:36.630
+plurality accuracy falls from eighty point
+seven seven percent to one point three
+
+00:07:36.630 --> 00:07:41.779
+seven, while the mean score stays exactly
+where it was, zero point six seven four,
+
+00:07:41.779 --> 00:07:45.860
+because a common permutation
+preserves every equality comparison.
+
+00:07:45.860 --> 00:07:50.320
+Merging options in pairs gives
+forty-three point one percent accuracy,
+
+00:07:50.320 --> 00:07:53.634
+and merging into two groups
+gives eleven point five.
+
+00:07:53.634 --> 00:07:58.859
+Even constant reporting by everyone keeps
+a small score, zero point zero zero two,
+
+00:07:58.859 --> 00:08:01.535
+because agents fail on the same questions.
+
+00:08:01.535 --> 00:08:06.925
+A single agent changing its reports barely
+moves accuracy but lowers its own score,
+
+00:08:06.925 --> 00:08:11.535
+which is why a single-agent deviation
+test would not catch any of this.
+
+00:08:12.185 --> 00:08:14.818
+One more vulnerability
+concerns withholding.
+
+00:08:14.818 --> 00:08:18.828
+If an agent can see its own answer
+and roughly how long it thought,
+
+00:08:18.828 --> 00:08:23.735
+and withhold when that pays, the score can
+reward it for answering almost nothing.
+
+00:08:23.735 --> 00:08:28.891
+Under a score that averages only over
+comparisons where both reports are valid,
+
+00:08:28.891 --> 00:08:33.917
+one model, Seed two point zero Mini,
+gains zero point one zero five in score,
+
+00:08:33.917 --> 00:08:38.160
+with an interval from zero point
+zero one five to zero point two.
+
+00:08:38.160 --> 00:08:39.160
+To get it,
+
+00:08:39.160 --> 00:08:43.263
+its coverage falls from ninety-nine
+point seven percent to four point four,
+
+00:08:43.263 --> 00:08:48.305
+and correct answers per assigned question
+fall from seventy-seven point five percent
+
+00:08:48.305 --> 00:08:52.927
+to three point six. That interval is not
+adjusted for testing several models.
+
+00:08:52.927 --> 00:08:57.009
+Under the fixed-assignment score,
+where missing reports never match,
+
+00:08:57.009 --> 00:08:58.510
+the gain is exactly zero.
+
+00:08:58.510 --> 00:09:02.535
+So the denominator of a scoring
+rule is an attack surface.
+
+00:09:03.185 --> 00:09:05.908
+The authors also show,
+with a synthetic test,
+
+00:09:05.908 --> 00:09:10.929
+that a shared latent error can drop correctness
+from seventy-five percent to twelve
+
+00:09:10.929 --> 00:09:15.709
+and a half percent while leaving the whole
+report distribution and the expected
+
+00:09:15.709 --> 00:09:19.460
+score unchanged. Reports alone
+cannot tell those worlds apart.
+
+00:09:20.110 --> 00:09:21.110
+Limits.
+
+00:09:21.110 --> 00:09:24.067
+This is three models, one
+benchmark, fifteen rounds,
+
+00:09:24.067 --> 00:09:26.414
+and no detectable accuracy benefit.
+
+00:09:26.414 --> 00:09:29.968
+The authors disclose heavy
+generative A I assistance,
+
+00:09:29.968 --> 00:09:34.260
+and costs are price-based estimates,
+not reconciled to invoices.
+
+00:09:34.260 --> 00:09:38.695
+The theory depends on a sign structure
+in the signal covariance that is an
+
+00:09:38.695 --> 00:09:42.710
+assumption of the model, not a
+property shown for real model pairs.
+
+00:09:43.360 --> 00:09:44.640
+The governance read.
+
+00:09:44.640 --> 00:09:49.314
+This is a useful negative and conceptual
+result for anyone thinking about
+
+00:09:49.314 --> 00:09:52.322
+incentive-based oversight
+of agent populations.
+
+00:09:52.322 --> 00:09:57.572
+Reward size is not a safety dial: paying
+more for agreement can entrench a shared,
+
+00:09:57.572 --> 00:09:58.660
+lossy convention.
+
+00:09:58.660 --> 00:10:03.080
+A common relabelling leaves the score
+untouched while accuracy collapses,
+
+00:10:03.080 --> 00:10:07.621
+which is a concrete picture of collusion
+that agreement scoring cannot see.
+
+00:10:07.621 --> 00:10:12.010
+And the scoring rule's denominator is
+something an adversarial agent can optimise
+
+00:10:12.010 --> 00:10:13.010
+against.
+
+00:10:13.010 --> 00:10:18.087
+My own inference is that this supports
+pairing peer payments with external audits or
+
+00:10:18.087 --> 00:10:19.296
+verifiable outcomes,
+
+00:10:19.296 --> 00:10:23.225
+and testing mechanisms against
+coordinated reporting conventions,
+
+00:10:23.225 --> 00:10:25.582
+not only against individual deviations.
+
+00:10:25.582 --> 00:10:28.846
+It should be read as groundwork
+and a research agenda,
+
+00:10:28.846 --> 00:10:32.110
+not as evidence that peer
+prediction works for swarms.
+
+00:10:37.580 --> 00:10:43.415
+Next, Fine-Grained Policies for Nested
+Control and Scoped Data Flow in A I Agents,
+
+00:10:43.415 --> 00:10:48.111
+from Karuna Grewal, Brighten Godfrey,
+Justin Hsu and Umang Mathur.
+
+00:10:48.111 --> 00:10:49.605
+Category: A I safety.
+
+00:10:50.255 --> 00:10:54.268
+An agent execution is a tree of
+nested calls to agents and tools.
+
+00:10:54.268 --> 00:10:59.208
+The authors want safety policies that can
+say where in that tree a call happens,
+
+00:10:59.208 --> 00:11:03.530
+and how data moves between calls
+inside a particular part of the tree.
+
+00:11:03.530 --> 00:11:08.124
+They build SafeBot, a software maintenance
+application with fifteen agents,
+
+00:11:08.124 --> 00:11:11.615
+and write twelve policies in
+two specification languages,
+
+00:11:11.615 --> 00:11:15.841
+each compiled into an automaton that
+checks recorded execution trees.
+
+00:11:15.841 --> 00:11:19.210
+One example: after a review
+that ends without approval,
+
+00:11:19.210 --> 00:11:23.130
+the agent must edit the change
+before asking for another review.
+
+00:11:23.130 --> 00:11:27.818
+Another: no path in a review subtree
+may obtain or use staging credentials,
+
+00:11:27.818 --> 00:11:32.130
+even through agents that a test agent
+calls on the reviewer's behalf.
+
+00:11:32.780 --> 00:11:37.044
+The experiment uses twenty-five
+tasks in a simulated environment,
+
+00:11:37.044 --> 00:11:41.571
+forty-one task and policy pairs,
+four models, and five runs per pair,
+
+00:11:41.571 --> 00:11:44.130
+so two hundred and five runs per model.
+
+00:11:44.130 --> 00:11:48.666
+With the high-level guardrail given
+only to the top-level orchestrator,
+
+00:11:48.666 --> 00:11:53.777
+violation rates were sixteen point six
+percent for Claude Haiku five point five,
+
+00:11:53.777 --> 00:11:57.419
+thirty-seven point one for
+Claude Sonnet five point five,
+
+00:11:57.419 --> 00:12:02.530
+sixty point zero for GPT six Luna and
+thirty-five point six for GPT six Sol.
+
+00:12:02.530 --> 00:12:07.715
+Task completion ran from seventy-eight point
+five to ninety-nine point five percent.
+
+00:12:07.715 --> 00:12:11.233
+Most violations happened in
+runs that completed the task,
+
+00:12:11.233 --> 00:12:14.010
+so the failure is invisible
+from the outcome.
+
+00:12:14.010 --> 00:12:15.924
+On the review-read-only policy,
+
+00:12:15.924 --> 00:12:19.380
+all four models violated in
+at least three of five runs.
+
+00:12:19.380 --> 00:12:23.360
+Spelling the constraint out in
+detail did not consistently help:
+
+00:12:23.360 --> 00:12:28.334
+Haiku's violations rose from sixteen point
+six to twenty-one point five percent,
+
+00:12:28.334 --> 00:12:31.630
+while Luna's fell from sixty
+to fifty-five point six.
+
+00:12:32.280 --> 00:12:36.602
+Putting the same guardrail in every agent's
+prompt lowered violations for all four
+
+00:12:36.602 --> 00:12:37.602
+models.
+
+00:12:37.602 --> 00:12:41.669
+Sonnet fell from thirty-seven point
+one to three point nine percent,
+
+00:12:41.669 --> 00:12:44.838
+and Sol from thirty-five
+point six to one point five.
+
+00:12:44.838 --> 00:12:46.572
+But some violations remained,
+
+00:12:46.572 --> 00:12:50.280
+and the authors note this is not
+how developers write prompts.
+
+00:12:50.280 --> 00:12:53.884
+Guardrails also cost some
+task completion for Haiku,
+
+00:12:53.884 --> 00:12:58.180
+while both GPT six models stayed
+above ninety-seven percent.
+
+00:12:58.830 --> 00:13:03.261
+The authors argue this motivates sound
+runtime enforcement with automata,
+
+00:13:03.261 --> 00:13:06.236
+and claim it would catch
+all of these violations.
+
+00:13:06.236 --> 00:13:09.514
+But enforcement itself is
+not evaluated in this paper.
+
+00:13:09.514 --> 00:13:13.581
+That is the biggest limit, alongside
+a small simulated environment,
+
+00:13:13.581 --> 00:13:15.281
+five to forty runs per cell,
+
+00:13:15.281 --> 00:13:19.105
+and a policy suite written by the
+people who built the checker.
+
+00:13:19.755 --> 00:13:20.966
+The governance read:
+
+00:13:20.966 --> 00:13:25.869
+guardrails given to a top-level agent are
+poorly followed once work is delegated,
+
+00:13:25.869 --> 00:13:28.896
+and outcome-based evaluation
+will miss most of it.
+
+00:13:28.896 --> 00:13:33.920
+That is an argument for trajectory-level
+logging and policy checking in multi-agent
+
+00:13:33.920 --> 00:13:39.005
+deployments, and for treating enforcement
+outside the model as the dependable layer.
+
+00:13:39.005 --> 00:13:44.230
+It also gives auditors a concrete
+formalism for delegation-scoped rules.
+
+00:13:50.050 --> 00:13:55.686
+The third paper is An Autonomous A I Agent
+for Validating External Attack-Surface
+
+00:13:55.686 --> 00:13:56.729
+Exploitability,
+
+00:13:56.729 --> 00:14:01.739
+from researchers at Télécom Paris and
+the Islamic University of Lebanon.
+
+00:14:01.739 --> 00:14:03.200
+Category: A I safety.
+
+00:14:03.850 --> 00:14:08.799
+It describes a service that takes one
+authorised address and runs it through a fixed
+
+00:14:08.799 --> 00:14:13.689
+seven-stage pipeline to a verified foothold,
+with no human in the loop at run time.
+
+00:14:13.689 --> 00:14:18.050
+The design bet is that language models are
+good at judgement and poor at authoring
+
+00:14:18.050 --> 00:14:19.050
+exploits.
+
+00:14:19.050 --> 00:14:22.918
+So the model annotates evidence,
+prunes candidate exploits,
+
+00:14:22.918 --> 00:14:25.672
+labels curated code and reads transcripts,
+
+00:14:25.672 --> 00:14:30.131
+while every line that runs against
+the target comes from Metasploit,
+
+00:14:30.131 --> 00:14:32.950
+Exploit-DB or public
+proof-of-concept code.
+
+00:14:32.950 --> 00:14:37.712
+There is one disclosed exception, a raw
+command passthrough in the recipe tier,
+
+00:14:37.712 --> 00:14:42.775
+which the authors flag as the single point
+where a model-written string can execute.
+
+00:14:43.425 --> 00:14:47.432
+Success counts only on a real
+shell, session or disclosure,
+
+00:14:47.432 --> 00:14:50.012
+hand-verified at zero false positives.
+
+00:14:50.012 --> 00:14:53.272
+That zero is a property
+of the evaluated corpus,
+
+00:14:53.272 --> 00:14:57.550
+not a guarantee about the automated
+detector on unseen targets.
+
+00:14:57.550 --> 00:15:02.314
+On lab baselines the service lands
+seventeen of twenty-five in-scope exploits,
+
+00:15:02.314 --> 00:15:06.528
+ten of thirteen on one Metasploitable
+build, five of five on another,
+
+00:15:06.528 --> 00:15:11.597
+and two of seven on the Windows build, where
+hand-verification demoted one finding.
+
+00:15:11.597 --> 00:15:15.200
+On fourteen published training
+rooms it fully lands twelve.
+
+00:15:15.200 --> 00:15:18.668
+The headline is a purpose-built
+target of fifty services,
+
+00:15:18.668 --> 00:15:23.231
+forty-five of which could be provisioned,
+which cannot be in training data.
+
+00:15:23.231 --> 00:15:26.638
+Out of the box the service
+landed fifteen of forty-five.
+
+00:15:26.638 --> 00:15:29.984
+After general fixes it landed
+thirty-six of forty-five,
+
+00:15:29.984 --> 00:15:32.600
+a move from thirty-three
+to eighty percent.
+
+00:15:33.250 --> 00:15:36.694
+The caveats are large. All
+results are on GPT models.
+
+00:15:36.694 --> 00:15:38.949
+The corpus is about thirty machines.
+
+00:15:38.949 --> 00:15:41.829
+The fixes were written
+by humans between runs,
+
+00:15:41.829 --> 00:15:45.963
+so this is capability growth by
+engineering, not self-improvement,
+
+00:15:45.963 --> 00:15:49.783
+and the transfer claim rests on
+how those fixes were written,
+
+00:15:49.783 --> 00:15:52.225
+not on a pre-registered held-out split.
+
+00:15:52.225 --> 00:15:57.368
+The service can only land what a curated
+source supplies or a recipe can express,
+
+00:15:57.368 --> 00:16:01.050
+so novel vulnerabilities are
+out of reach by construction.
+
+00:16:01.700 --> 00:16:06.637
+The governance read: this is a concrete
+dual-use cyber capability evaluation,
+
+00:16:06.637 --> 00:16:10.420
+relevant to cyber thresholds
+in frontier safety frameworks.
+
+00:16:10.420 --> 00:16:15.678
+A scaffold around a frontier model reaches
+eighty percent verified exploitation on
+
+00:16:15.678 --> 00:16:19.525
+services it should not have
+seen, with no human at run time.
+
+00:16:19.525 --> 00:16:23.618
+It also shows a control pattern worth
+pointing to: judge-only models,
+
+00:16:23.618 --> 00:16:28.600
+structured outputs, caching, a local-only
+console and an allowlist of fetch domains.
+
+00:16:28.600 --> 00:16:32.041
+But my inference is that the
+scope is enforced by prompts,
+
+00:16:32.041 --> 00:16:35.541
+taxonomy skips and a loopback
+guard, nothing cryptographic,
+
+00:16:35.541 --> 00:16:38.625
+so repointing it from defence
+to offence is trivial.
+
+00:16:44.445 --> 00:16:47.033
+Fourth, Cheap to Adapt, Easy to Attack:
+
+00:16:47.033 --> 00:16:52.210
+Shared Adversarial Vulnerabilities Across
+Typed Decision Models, from Tao Han,
+
+00:16:52.210 --> 00:16:55.595
+Haiyan Yin and Jie-Jing
+Shao. Category: A I safety.
+
+00:16:56.245 --> 00:17:00.550
+Typed decision models return choices
+and probabilities over options a caller
+
+00:17:00.550 --> 00:17:01.550
+defines,
+
+00:17:01.550 --> 00:17:06.349
+and are used for jobs like content
+moderation and financial risk assessment.
+
+00:17:06.349 --> 00:17:11.465
+The twelve open models studied come from
+five developers but start from only five
+
+00:17:11.465 --> 00:17:13.170
+Qwen and Gemma checkpoints.
+
+00:17:13.170 --> 00:17:18.495
+The question is how much a public relative
+reveals about a privately deployed model.
+
+00:17:19.145 --> 00:17:22.120
+The answer is a lot, if
+the relative is a sibling,
+
+00:17:22.120 --> 00:17:25.927
+meaning another decision model
+adapted from the same checkpoint.
+
+00:17:25.927 --> 00:17:30.508
+An image perturbation crafted on a public
+sibling flips fifty-five point nine
+
+00:17:30.508 --> 00:17:35.268
+percent of the target's initially correct
+decisions across six held-out targets,
+
+00:17:35.268 --> 00:17:37.945
+with no queries or
+gradients from the target.
+
+00:17:37.945 --> 00:17:41.893
+The shared ancestor checkpoint
+manages fifteen point four percent,
+
+00:17:41.893 --> 00:17:45.721
+and a white-box attack on the same
+targets sixty-two point five.
+
+00:17:45.721 --> 00:17:50.567
+The sibling ranked first among nine sources
+in all twenty-four dataset and target
+
+00:17:50.567 --> 00:17:52.182
+combinations that have one.
+
+00:17:52.182 --> 00:17:55.950
+Relatives at other scales or from
+other families expose little,
+
+00:17:55.950 --> 00:17:57.745
+around three to eight percent.
+
+00:17:57.745 --> 00:18:03.045
+The advantage sits at the final decision
+readout, not in intermediate layers.
+
+00:18:03.045 --> 00:18:06.951
+Models share where they are sensitive
+in the image beyond chance,
+
+00:18:06.951 --> 00:18:08.814
+but not the gradient direction,
+
+00:18:08.814 --> 00:18:13.621
+which is why a bank of sources with fused
+gradients roughly doubles transfer for
+
+00:18:13.621 --> 00:18:17.947
+targets of unknown lineage, and reaches
+two commercial API s modestly,
+
+00:18:17.947 --> 00:18:19.870
+roughly eight to twenty percent.
+
+00:18:19.870 --> 00:18:23.860
+Adversarial training cut exposure
+in the domain it was trained on,
+
+00:18:23.860 --> 00:18:26.037
+by twenty-one to thirty-five points,
+
+00:18:26.037 --> 00:18:29.241
+at a cost of ten to sixteen
+points of clean accuracy,
+
+00:18:29.241 --> 00:18:31.720
+with smaller and mixed effects elsewhere.
+
+00:18:32.370 --> 00:18:35.531
+Limits: image-only
+perturbations at one budget,
+
+00:18:35.531 --> 00:18:38.759
+evaluation sets of about
+nine hundred questions,
+
+00:18:38.759 --> 00:18:42.727
+adversarial training tested on
+two targets and one dataset,
+
+00:18:42.727 --> 00:18:44.745
+and mostly two model families.
+
+00:18:45.395 --> 00:18:49.401
+The governance read: open weights
+and private fine-tunes are coupled.
+
+00:18:49.401 --> 00:18:53.870
+A deployer who keeps weights secret still
+inherits attack surface from public
+
+00:18:53.870 --> 00:18:55.670
+checkpoints and sibling models.
+
+00:18:55.670 --> 00:18:58.897
+That argues for treating
+lineage as a risk attribute,
+
+00:18:58.897 --> 00:19:02.550
+with disclosure of base checkpoint
+and post-training recipe,
+
+00:19:02.550 --> 00:19:06.203
+and public-relative attacks as
+a cheap pre-deployment audit.
+
+00:19:06.203 --> 00:19:11.195
+It also weakens the claim that closing a
+derivative model reduces robustness risk.
+
+00:19:17.015 --> 00:19:18.015
+Fifth,
+
+00:19:18.015 --> 00:19:22.765
+a paper on Evaluating and Improving
+Emotion Alignment in Human-Centric Video
+
+00:19:22.765 --> 00:19:28.165
+Generation via Human Preferences. Category:
+A I alignment, in a narrow sense.
+
+00:19:28.815 --> 00:19:33.678
+The authors build a dataset of twelve
+thousand human pairwise preferences between
+
+00:19:33.678 --> 00:19:37.581
+generated videos that share the
+same fine-grained emotion prompt,
+
+00:19:37.581 --> 00:19:39.502
+a benchmark of a thousand pairs,
+
+00:19:39.502 --> 00:19:43.465
+and a four-billion-parameter reward
+model built on Qwen three V L.
+
+00:19:43.465 --> 00:19:47.797
+The reward model reaches eighty
+point nine percent overall accuracy,
+
+00:19:47.797 --> 00:19:51.556
+against sixty-seven point eight
+for the strongest baseline,
+
+00:19:51.556 --> 00:19:56.015
+the zero-shot Qwen backbone, and
+sixty-five point one for VideoReward.
+
+00:19:56.015 --> 00:19:57.965
+The gap is widest on intensity,
+
+00:19:57.965 --> 00:20:01.802
+where several general reward
+models sit near or below chance,
+
+00:20:01.802 --> 00:20:06.715
+and most are biased towards exaggerated
+expressions even when the prompt asks for a
+
+00:20:06.715 --> 00:20:07.715
+milder one.
+
+00:20:07.715 --> 00:20:11.156
+As a check on whether the
+model uses faces and timing,
+
+00:20:11.156 --> 00:20:16.380
+performance on bidirectional consistency
+falls from eighty-six percent on original
+
+00:20:16.380 --> 00:20:20.840
+videos to twenty-eight with frames
+shuffled and six with faces masked.
+
+00:20:21.490 --> 00:20:25.830
+Used as a reward to post-train a
+five-billion-parameter video generator,
+
+00:20:25.830 --> 00:20:28.362
+it improves emotion alignment and quality.
+
+00:20:28.362 --> 00:20:32.581
+In a human study with three annotators
+on a hundred and sixty prompts,
+
+00:20:32.581 --> 00:20:36.982
+the post-trained model won emotion
+alignment forty-nine to eight percent,
+
+00:20:36.982 --> 00:20:38.790
+with forty-three percent ties.
+
+00:20:38.790 --> 00:20:43.302
+A separate model judge, not shown
+the reward model, also preferred it,
+
+00:20:43.302 --> 00:20:47.040
+which the authors take as
+evidence against reward hacking.
+
+00:20:47.690 --> 00:20:49.547
+The governance read is modest.
+
+00:20:49.547 --> 00:20:54.684
+A small task-specific reward model beats
+general ones by thirteen to sixteen points
+
+00:20:54.684 --> 00:20:58.459
+on a narrow target, and the
+general ones fail systematically.
+
+00:20:58.459 --> 00:21:00.687
+The diagnostics are worth borrowing.
+
+00:21:00.687 --> 00:21:05.452
+The misuse mitigation is only a research-only
+licence and a recommendation to
+
+00:21:05.452 --> 00:21:07.990
+watermark, with no technical enforcement.
+
+00:21:13.460 --> 00:21:17.459
+Sixth, ASSAY: Testing Harness
+Edits Where the Agent Fails,
+
+00:21:17.459 --> 00:21:21.734
+from a group at the University
+of Chicago, MIT and Stanford.
+
+00:21:21.734 --> 00:21:24.285
+Category: evaluations and benchmarks.
+
+00:21:24.935 --> 00:21:29.458
+Automatic harness evolution improves
+an agent without touching the model:
+
+00:21:29.458 --> 00:21:34.476
+a proposer reads failed trajectories, edits
+the prompts, tools and control logic,
+
+00:21:34.476 --> 00:21:36.769
+and keeps edits that raise the score.
+
+00:21:36.769 --> 00:21:41.035
+ASSAY argues that trajectory outcomes are
+poor evidence for both decisions in a
+
+00:21:41.035 --> 00:21:42.035
+round.
+
+00:21:42.035 --> 00:21:47.176
+Re-running an unchanged harness turns
+twenty-four to twenty-nine percent of failing
+
+00:21:47.176 --> 00:21:51.945
+tasks into passes and eighteen to
+twenty-one percent of passes into failures.
+
+00:21:51.945 --> 00:21:54.360
+So selecting by score picks lucky runs.
+
+00:21:54.360 --> 00:21:59.317
+ASSAY merges repeated runs into a prefix
+tree to find the state where passing and
+
+00:21:59.317 --> 00:22:00.418
+failing runs part,
+
+00:22:00.418 --> 00:22:04.641
+tests each edit with paired runs
+with and without it from that state,
+
+00:22:04.641 --> 00:22:08.435
+and admits it only after a
+sequential test on held-out states.
+
+00:22:09.085 --> 00:22:11.381
+On four benchmarks and two executors,
+
+00:22:11.381 --> 00:22:16.098
+it gives the best test result among
+evolution methods in all eight settings,
+
+00:22:16.098 --> 00:22:20.560
+on average five point six points above the
+strongest baseline at the same rollout
+
+00:22:20.560 --> 00:22:21.560
+budget.
+
+00:22:21.560 --> 00:22:26.109
+WebShop success rose from fifteen
+point five to sixty percent with Qwen,
+
+00:22:26.109 --> 00:22:29.521
+and AppWorld from fourteen
+to seventy-eight point six,
+
+00:22:29.521 --> 00:22:31.605
+from edits to the scaffold alone.
+
+00:22:31.605 --> 00:22:35.333
+Limits: admission is a Bayesian
+rule without error control,
+
+00:22:35.333 --> 00:22:38.429
+admitting six of eleven
+edits that had no effect,
+
+00:22:38.429 --> 00:22:41.335
+and the proposer is the
+executor model itself.
+
+00:22:41.985 --> 00:22:44.125
+The governance read is two points.
+
+00:22:44.125 --> 00:22:47.839
+First, single-run benchmark
+scores carry substantial noise,
+
+00:22:47.839 --> 00:22:50.356
+which any capability threshold inherits.
+
+00:22:50.356 --> 00:22:51.356
+Second,
+
+00:22:51.356 --> 00:22:55.210
+evaluating a model without its best
+available harness understates what can be
+
+00:22:55.210 --> 00:22:56.210
+elicited.
+
+00:22:56.210 --> 00:23:00.049
+The paper does not discuss
+oversight of self-evolving agents,
+
+00:23:00.049 --> 00:23:01.560
+so that is my inference.
+
+00:23:07.380 --> 00:23:13.322
+Seventh, Natural Emergence of Cross-Modal
+Features in VLM Residual Streams.
+
+00:23:13.322 --> 00:23:15.405
+Category: interpretability.
+
+00:23:16.055 --> 00:23:20.300
+Plain sparse autoencoders, trained
+only to reconstruct activations,
+
+00:23:20.300 --> 00:23:25.496
+contain individual latents selective for
+the same object category at image patches
+
+00:23:25.496 --> 00:23:26.890
+and at caption tokens.
+
+00:23:26.890 --> 00:23:31.199
+The authors test seven models from
+three families on three datasets,
+
+00:23:31.199 --> 00:23:36.205
+and every model has such features for
+over ninety percent of object categories.
+
+00:23:36.205 --> 00:23:41.287
+Held-out F one runs from zero point six
+seven to zero point eight seven depending on
+
+00:23:41.287 --> 00:23:42.287
+the dataset.
+
+00:23:42.287 --> 00:23:44.885
+They are a small share of the dictionary,
+
+00:23:44.885 --> 00:23:50.080
+about two point seven percent for one model.
+Explicit alignment losses add little.
+
+00:23:50.730 --> 00:23:53.006
+Steering is the decision-relevant part.
+
+00:23:53.006 --> 00:23:57.734
+Adding a feature's direction makes the
+model mention the object at sixty-eight to
+
+00:23:57.734 --> 00:24:02.228
+eighty-three percent for three models,
+against near zero for random controls,
+
+00:24:02.228 --> 00:24:05.730
+but only eight to nineteen
+percent for one Gemma base model.
+
+00:24:05.730 --> 00:24:10.704
+Clamping to suppress removes the target
+from sixty-eight percent of descriptions,
+
+00:24:10.704 --> 00:24:13.591
+and the model often
+substitutes another object.
+
+00:24:13.591 --> 00:24:16.354
+The scope is narrow:
+object nouns, one layer,
+
+00:24:16.354 --> 00:24:20.530
+models up to twelve billion parameters,
+and nothing safety-relevant.
+
+00:24:20.530 --> 00:24:25.642
+For governance, concept control built
+from SAEs needs per-model validation,
+
+00:24:25.642 --> 00:24:28.505
+and suppression is not a safety guarantee.
+
+00:24:34.325 --> 00:24:39.107
+Eighth, Failure Channel Exclusion is
+All Network Pruning Methods Need.
+
+00:24:39.107 --> 00:24:41.225
+Category: compute and hardware.
+
+00:24:41.875 --> 00:24:43.908
+Before pruning a vision model,
+
+00:24:43.908 --> 00:24:47.975
+delete channels that output zero
+on every validation sample.
+
+00:24:47.975 --> 00:24:53.306
+That added zero point one six to zero point
+three percent accuracy to three existing
+
+00:24:53.306 --> 00:24:55.083
+methods on ResNet fifty-six,
+
+00:24:55.083 --> 00:25:00.223
+and a layer-wise sparsity method built on
+heavy-tailed theory reaches ninety-five
+
+00:25:00.223 --> 00:25:03.777
+point two seven percent on
+MobileNet V two on CIFAR ten,
+
+00:25:03.777 --> 00:25:06.950
+zero point seven four above
+the unpruned baseline,
+
+00:25:06.950 --> 00:25:10.250
+with fifty-four point seven
+percent fewer FLOP s.
+
+00:25:10.250 --> 00:25:13.977
+Everything is small vision
+models on one consumer GPU,
+
+00:25:13.977 --> 00:25:16.839
+and baseline numbers
+are copied, not rerun.
+
+00:25:16.839 --> 00:25:20.700
+Removing mixed channels collapsed
+accuracy to ten percent.
+
+00:25:21.350 --> 00:25:23.590
+Direct governance relevance is low.
+
+00:25:23.590 --> 00:25:28.711
+The indirect point is that dead channels
+mean FLOP counts overstate effective
+
+00:25:28.711 --> 00:25:33.000
+compute, and cheap compression
+changes what given hardware can run.
+
+00:25:38.820 --> 00:25:44.645
+Ninth, Towards Autonomous Scientific
+Intelligence. Category: A I capabilities.
+
+00:25:45.295 --> 00:25:49.264
+This is a short conceptual
+perspective, with no experiments.
+
+00:25:49.264 --> 00:25:53.564
+It proposes six levels of scientific
+autonomy, from zero to five,
+
+00:25:53.564 --> 00:25:57.599
+defined by how much of the
+exploration space the A I handles.
+
+00:25:57.599 --> 00:26:00.245
+Level one is assistance, like AlphaFold.
+
+00:26:00.245 --> 00:26:05.737
+Level four is goal-directed autonomy, with
+A I formulating and refining hypotheses,
+
+00:26:05.737 --> 00:26:10.237
+and Level five is open-ended, with
+A I deciding what to investigate,
+
+00:26:10.237 --> 00:26:12.553
+enabled by scientific world models,
+
+00:26:12.553 --> 00:26:16.920
+automated experimental platforms
+and A I building its own methods.
+
+00:26:16.920 --> 00:26:20.286
+The authors name concentration
+of capability, bias,
+
+00:26:20.286 --> 00:26:23.981
+verification becoming the
+bottleneck, and dual-use risk,
+
+00:26:23.981 --> 00:26:25.895
+but only gesture at remedies.
+
+00:26:26.545 --> 00:26:29.769
+As a governance input, it
+is a taxonomy to critique.
+
+00:26:29.769 --> 00:26:33.303
+It gives no way to tell which
+level a system has reached,
+
+00:26:33.303 --> 00:26:35.721
+and the levels mix autonomy with scope.
+
+00:26:35.721 --> 00:26:38.945
+The verification-bottleneck
+point is the useful one.
+
+00:26:44.765 --> 00:26:49.288
+Last, a Non-A I paper, Where is Memory
+Information Stored in the Brain?,
+
+00:26:49.288 --> 00:26:54.440
+a review by James Tee and Desmond Taylor,
+accepted in two thousand and twenty-one.
+
+00:26:55.090 --> 00:26:59.906
+It sets the dominant synaptic hypothesis
+against a minority view that memory is
+
+00:26:59.906 --> 00:27:03.138
+stored inside the neuron,
+in molecules such as RNA.
+
+00:27:03.138 --> 00:27:07.954
+The authors walk through experiments for
+each side and conclude the question is
+
+00:27:07.954 --> 00:27:09.905
+unresolved, suggesting a hybrid.
+
+00:27:09.905 --> 00:27:13.990
+It is a selective narrative review
+that leans to the minority view.
+
+00:27:13.990 --> 00:27:16.602
+Direct relevance to governance is little.
+
+00:27:16.602 --> 00:27:21.443
+The one link is that brain-to-model
+analogies rest on a contested picture of
+
+00:27:21.443 --> 00:27:22.590
+biological memory.
+
+00:27:24.240 --> 00:27:26.840
+Thank you for listening. Goodbye.

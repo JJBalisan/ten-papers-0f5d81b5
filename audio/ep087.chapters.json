@@ -1,0 +1,49 @@
+{
+  "version": "1.2.0",
+  "chapters": [
+    {
+      "startTime": 0,
+      "title": "Introduction"
+    },
+    {
+      "startTime": 40.315,
+      "title": "Peer prediction for agent swarms"
+    },
+    {
+      "startTime": 632.76,
+      "title": "Policies for nested agent calls"
+    },
+    {
+      "startTime": 824.88,
+      "title": "An agent that validates exploits"
+    },
+    {
+      "startTime": 999.275,
+      "title": "Shared weaknesses across fine-tunes"
+    },
+    {
+      "startTime": 1151.845,
+      "title": "Emotion reward models"
+    },
+    {
+      "startTime": 1268.639,
+      "title": "Testing harness edits"
+    },
+    {
+      "startTime": 1382.209,
+      "title": "Shared concepts across modalities"
+    },
+    {
+      "startTime": 1469.154,
+      "title": "Pruning dead channels"
+    },
+    {
+      "startTime": 1533.649,
+      "title": "Levels of scientific autonomy"
+    },
+    {
+      "startTime": 1599.594,
+      "title": "Where memory is stored"
+    }
+  ]
+}

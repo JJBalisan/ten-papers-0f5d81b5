@@ -460,5 +460,22 @@
     "transcript": "audio/ep086.transcript.html",
     "vtt": "audio/ep086.vtt",
     "cover": "covers/ep086.jpg"
+  },
+  {
+    "no": 87,
+    "guid": "ten-papers-dated-ep087",
+    "date": "2026-12-15",
+    "title": "Paying swarms for agreement",
+    "summary": "Lead: peer prediction payments for A I agent swarms and the equilibrium that sustains lossy answer merging. Also: policies for nested agent calls; an autonomous agent that validates exploitability.",
+    "file": "audio/ep087.mp3",
+    "bytes": 9977773,
+    "duration": "00:27:37",
+    "published": "2026-12-15T07:25:21Z",
+    "music": true,
+    "music_credit": "Music: \u201cTime to Think\u201d by Lee Rosevere, https://freemusicarchive.org/music/lee-rosevere/music-for-podcasts-serious/time-to-think/ licensed CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/); trimmed, faded and mixed with narration.",
+    "chapters": "audio/ep087.chapters.json",
+    "transcript": "audio/ep087.transcript.html",
+    "vtt": "audio/ep087.vtt",
+    "cover": "covers/ep087.jpg"
   }
 ]
