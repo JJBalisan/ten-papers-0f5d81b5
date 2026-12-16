@@ -1,0 +1,49 @@
+{
+  "version": "1.2.0",
+  "chapters": [
+    {
+      "startTime": 0,
+      "title": "Introduction"
+    },
+    {
+      "startTime": 46.79,
+      "title": "Models rejecting their own claims"
+    },
+    {
+      "startTime": 514.535,
+      "title": "Child-rights audit of classroom AI"
+    },
+    {
+      "startTime": 668.255,
+      "title": "Auditing psychiatric diagnoses"
+    },
+    {
+      "startTime": 802.2,
+      "title": "Smoothing against jailbreaks"
+    },
+    {
+      "startTime": 943.395,
+      "title": "A vaccine for image models"
+    },
+    {
+      "startTime": 1055.69,
+      "title": "Composing several steering modules"
+    },
+    {
+      "startTime": 1181.785,
+      "title": "Packing a grocery box"
+    },
+    {
+      "startTime": 1296.28,
+      "title": "Trimming vision transformer tokens"
+    },
+    {
+      "startTime": 1371.55,
+      "title": "Deciding when to imitate"
+    },
+    {
+      "startTime": 1452.895,
+      "title": "Attractor networks in the brain"
+    }
+  ]
+}

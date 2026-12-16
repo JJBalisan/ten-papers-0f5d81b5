@@ -462,5 +462,22 @@
     "transcript": "audio/ep087.transcript.html",
     "vtt": "audio/ep087.vtt",
     "cover": "covers/ep087.jpg"
+  },
+  {
+    "no": 88,
+    "guid": "ten-papers-dated-ep088",
+    "date": "2026-12-16",
+    "title": "Claims models disown",
+    "summary": "Lead: Language Models Reject Claims Made in Their Own Explanations. Also: a child-rights and AI governance audit of classroom AI tools; ambiguity-aware auditing of psychiatric decision support.",
+    "file": "audio/ep088.mp3",
+    "bytes": 9248071,
+    "duration": "00:25:35",
+    "published": "2026-12-16T14:10:57Z",
+    "music": true,
+    "music_credit": "Music: \u201cTime to Think\u201d by Lee Rosevere, https://freemusicarchive.org/music/lee-rosevere/music-for-podcasts-serious/time-to-think/ licensed CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/); trimmed, faded and mixed with narration.",
+    "chapters": "audio/ep088.chapters.json",
+    "transcript": "audio/ep088.transcript.html",
+    "vtt": "audio/ep088.vtt",
+    "cover": "covers/ep088.jpg"
   }
 ]
