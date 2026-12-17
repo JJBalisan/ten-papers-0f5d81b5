@@ -1,0 +1,49 @@
+{
+  "version": "1.2.0",
+  "chapters": [
+    {
+      "startTime": 0,
+      "title": "Introduction"
+    },
+    {
+      "startTime": 45.915,
+      "title": "Auditing RL environments"
+    },
+    {
+      "startTime": 521.71,
+      "title": "Intent drift in agent chains"
+    },
+    {
+      "startTime": 660.58,
+      "title": "What daily users want"
+    },
+    {
+      "startTime": 786.35,
+      "title": "Guarding the guard hooks"
+    },
+    {
+      "startTime": 928.045,
+      "title": "Social engineering of agents"
+    },
+    {
+      "startTime": 1037.615,
+      "title": "Self-improvement under silent change"
+    },
+    {
+      "startTime": 1165.585,
+      "title": "Repair in looped transformers"
+    },
+    {
+      "startTime": 1280.055,
+      "title": "Fine-tuning on inference chips"
+    },
+    {
+      "startTime": 1382.65,
+      "title": "Agents writing simulation code"
+    },
+    {
+      "startTime": 1509.445,
+      "title": "Smart predators and prey"
+    }
+  ]
+}
