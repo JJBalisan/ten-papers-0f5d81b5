@@ -1,20 +1,5 @@
 [
   {
-    "no": 60,
-    "date": "2026-11-16",
-    "title": "When to stop testing",
-    "summary": "A statistical stopping rule for pre-deployment testing of unseen failures leads the day, with a user study on the accuracy approval gap in sycophancy and a measurement study of what cryptographic proofs of AI computation cost.",
-    "file": "audio/ep060.mp3",
-    "bytes": 17297550,
-    "duration": "00:35:36",
-    "music": true,
-    "music_credit": "Music: \u201cTime to Think\u201d by Lee Rosevere, https://freemusicarchive.org/music/lee-rosevere/music-for-podcasts-serious/time-to-think/ licensed CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/); trimmed, faded and mixed with narration.",
-    "chapters": "audio/ep060.chapters.json",
-    "transcript": "audio/ep060.transcript.html",
-    "vtt": "audio/ep060.vtt",
-    "cover": "covers/ep060.jpg"
-  },
-  {
     "no": 61,
     "date": "2026-11-17",
     "title": "Where AI Act compliance breaks",
