@@ -466,5 +466,22 @@
     "transcript": "audio/ep089.transcript.html",
     "vtt": "audio/ep089.vtt",
     "cover": "covers/ep089.jpg"
+  },
+  {
+    "no": 90,
+    "guid": "ten-papers-dated-ep090",
+    "date": "2026-12-18",
+    "title": "Memory limits for compute checks",
+    "summary": "Lead: Resource Accounting for AI Verification: A Model of Memory and Link Exhaustion. Also: Reckless Self-Improvement: Measuring if AI Can Be Trusted with AI Development; Joint Hiddenness in Risk-Weighted Compute Permit Enforcement.",
+    "file": "audio/ep090.mp3",
+    "bytes": 10825958,
+    "duration": "00:29:58",
+    "published": "2026-12-18T07:27:31Z",
+    "music": true,
+    "music_credit": "Music: \u201cTime to Think\u201d by Lee Rosevere, https://freemusicarchive.org/music/lee-rosevere/music-for-podcasts-serious/time-to-think/ licensed CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/); trimmed, faded and mixed with narration.",
+    "chapters": "audio/ep090.chapters.json",
+    "transcript": "audio/ep090.transcript.html",
+    "vtt": "audio/ep090.vtt",
+    "cover": "covers/ep090.jpg"
   }
 ]

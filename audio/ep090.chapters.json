@@ -1,0 +1,49 @@
+{
+  "version": "1.2.0",
+  "chapters": [
+    {
+      "startTime": 0,
+      "title": "Introduction"
+    },
+    {
+      "startTime": 61.515,
+      "title": "Memory and link exhaustion"
+    },
+    {
+      "startTime": 557.81,
+      "title": "Hidden compute and risk"
+    },
+    {
+      "startTime": 791.13,
+      "title": "Reckless self-improvement"
+    },
+    {
+      "startTime": 1031.675,
+      "title": "Containment without cryptography"
+    },
+    {
+      "startTime": 1199.095,
+      "title": "Alignment in the brain sense"
+    },
+    {
+      "startTime": 1324.94,
+      "title": "Auditing agent trajectories"
+    },
+    {
+      "startTime": 1454.735,
+      "title": "Generative AI, philosophically"
+    },
+    {
+      "startTime": 1550.03,
+      "title": "Faster multimodal inference"
+    },
+    {
+      "startTime": 1629.25,
+      "title": "Recursive harness improvement"
+    },
+    {
+      "startTime": 1718.37,
+      "title": "Science as a game"
+    }
+  ]
+}
