@@ -468,5 +468,22 @@
     "transcript": "audio/ep090.transcript.html",
     "vtt": "audio/ep090.vtt",
     "cover": "covers/ep090.jpg"
+  },
+  {
+    "no": 91,
+    "guid": "ten-papers-dated-ep091",
+    "date": "2026-12-20",
+    "title": "Monitors miss learned bias",
+    "summary": "Lead: To Fool a Judge, Fool Yourself: CoT and White-Box Monitors Can Miss Biases Learned via RL with LLM Judges. Also: Across Six Countries, Many People Feel Understood by AI, Even Though It Misjudges Their Moral Values; Explicit Recursive Self-Improvement via Nested Loops (Recurva).",
+    "file": "audio/ep091.mp3",
+    "bytes": 9629746,
+    "duration": "00:26:39",
+    "published": "2026-12-20T20:53:48Z",
+    "music": true,
+    "music_credit": "Music: \u201cTime to Think\u201d by Lee Rosevere, https://freemusicarchive.org/music/lee-rosevere/music-for-podcasts-serious/time-to-think/ licensed CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/); trimmed, faded and mixed with narration.",
+    "chapters": "audio/ep091.chapters.json",
+    "transcript": "audio/ep091.transcript.html",
+    "vtt": "audio/ep091.vtt",
+    "cover": "covers/ep091.jpg"
   }
 ]

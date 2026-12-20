@@ -1,0 +1,45 @@
+{
+  "version": "1.2.0",
+  "chapters": [
+    {
+      "startTime": 0,
+      "title": "Introduction"
+    },
+    {
+      "startTime": 57.114,
+      "title": "Monitors miss RL-learned bias"
+    },
+    {
+      "startTime": 518.785,
+      "title": "Feeling understood by chatbots"
+    },
+    {
+      "startTime": 685.43,
+      "title": "Testing recursive self-improvement"
+    },
+    {
+      "startTime": 870.925,
+      "title": "Agent negotiation failures"
+    },
+    {
+      "startTime": 1047.895,
+      "title": "Medication question answering"
+    },
+    {
+      "startTime": 1150.465,
+      "title": "Backdoor detection by concepts"
+    },
+    {
+      "startTime": 1290.409,
+      "title": "Compression and acceleration survey"
+    },
+    {
+      "startTime": 1399.305,
+      "title": "Orchestrating exploration"
+    },
+    {
+      "startTime": 1517.375,
+      "title": "Optimising over domains"
+    }
+  ]
+}
