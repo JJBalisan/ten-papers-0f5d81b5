@@ -1,20 +1,5 @@
 [
   {
-    "no": 61,
-    "date": "2026-11-17",
-    "title": "Where AI Act compliance breaks",
-    "summary": "Lead is the participatory workshop study of why EU AI Act compliance arrangements fail in practice, with a survey of 241 language models putting extinction risk at about ten percent and the Detail Guidance jailbreak that looks like ordinary help-seeking.",
-    "file": "audio/ep061.mp3",
-    "bytes": 10757201,
-    "duration": "00:29:19",
-    "music": true,
-    "music_credit": "Music: \u201cTime to Think\u201d by Lee Rosevere, https://freemusicarchive.org/music/lee-rosevere/music-for-podcasts-serious/time-to-think/ licensed CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/); trimmed, faded and mixed with narration.",
-    "chapters": "audio/ep061.chapters.json",
-    "transcript": "audio/ep061.transcript.html",
-    "vtt": "audio/ep061.vtt",
-    "cover": "covers/ep061.jpg"
-  },
-  {
     "no": 62,
     "date": "2026-11-18",
     "title": "Shortcuts and boundaries",
