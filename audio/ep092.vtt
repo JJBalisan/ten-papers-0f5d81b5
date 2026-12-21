@@ -1,0 +1,2183 @@
+WEBVTT
+
+00:00:01.960 --> 00:00:04.377
+Ten Papers. Episode ninety-two.
+
+00:00:04.377 --> 00:00:09.444
+Monday the twenty-first of December,
+two thousand and twenty-six.
+
+00:00:09.444 --> 00:00:12.485
+A backdoor detector that was never run.
+
+00:00:17.690 --> 00:00:22.412
+Today's lead is an audit of a published
+backdoor detector for LoRA adapters,
+
+00:00:22.412 --> 00:00:27.065
+which shows that a perfect score on a
+benchmark nobody executed says little about
+
+00:00:27.065 --> 00:00:28.065
+backdoors.
+
+00:00:28.065 --> 00:00:32.882
+After it come a workshop study of how
+police in England and Wales should evaluate
+
+00:00:32.882 --> 00:00:34.309
+speech and language A I,
+
+00:00:34.309 --> 00:00:39.246
+and a paper showing that activation steering
+fails on a meaningful share of sampled
+
+00:00:39.246 --> 00:00:41.565
+responses. There are ten papers in all.
+
+00:00:47.385 --> 00:00:52.645
+The lead paper is Weights Aren't Enough,
+from a group at BITS Pilani Dubai Campus.
+
+00:00:52.645 --> 00:00:56.173
+Its subject is weight-space
+screening of LoRA adapters,
+
+00:00:56.173 --> 00:01:00.022
+the small add-on files that
+people download from model hubs,
+
+00:01:00.022 --> 00:01:02.010
+often from anonymous uploaders.
+
+00:01:02.010 --> 00:01:06.823
+A backdoored adapter behaves normally until
+a hidden trigger appears in the prompt,
+
+00:01:06.823 --> 00:01:09.259
+and then emits an attacker-chosen payload.
+
+00:01:09.259 --> 00:01:14.130
+A hub cannot know the trigger, so spot-testing
+a few inputs does not cover the risk.
+
+00:01:14.130 --> 00:01:18.885
+That is the case for deciding from the
+weights alone, without running the adapter.
+
+00:01:19.535 --> 00:01:22.983
+The detector under audit is
+a published spectral one.
+
+00:01:22.983 --> 00:01:25.585
+It reads only layer twenty of the model.
+
+00:01:25.585 --> 00:01:29.911
+For each of the four attention
+projections, query, key, value and output,
+
+00:01:29.911 --> 00:01:34.889
+it takes five numbers from the singular
+value decomposition of the adapter's update:
+
+00:01:34.889 --> 00:01:39.215
+the largest singular value, the Frobenius
+norm, the energy concentration,
+
+00:01:39.215 --> 00:01:41.467
+the spectral entropy and the kurtosis.
+
+00:01:41.467 --> 00:01:45.260
+That gives twenty features, which
+go into a logistic regression.
+
+00:01:45.260 --> 00:01:48.192
+In effect it measures
+how spiky the update is.
+
+00:01:48.192 --> 00:01:50.615
+Its authors report perfect separation,
+
+00:01:50.615 --> 00:01:55.970
+an AUC of one point zero zero with zero
+false positives, on Qwen, Llama and Gemma.
+
+00:01:55.970 --> 00:01:58.074
+The audit's point is a logic gap.
+
+00:01:58.074 --> 00:02:03.110
+In that benchmark, an adapter counts as
+poisoned because of how it was trained.
+
+00:02:03.110 --> 00:02:08.160
+In the authors' words, nobody actually
+runs it to see whether the backdoor fires.
+
+00:02:08.810 --> 00:02:10.238
+So the auditors ran them.
+
+00:02:10.238 --> 00:02:13.437
+The main backbone is Qwen two
+point five, three billion,
+
+00:02:13.437 --> 00:02:17.435
+with replications on Gemma two, two
+billion and Llama three point two,
+
+00:02:17.435 --> 00:02:20.005
+three billion. Every
+adapter is rank sixteen.
+
+00:02:20.005 --> 00:02:23.204
+There are two triggers, a rare
+token and a short phrase,
+
+00:02:23.204 --> 00:02:25.660
+and the payload is a
+fixed harmless string.
+
+00:02:25.660 --> 00:02:30.303
+Attack success rate is the fraction of
+triggered probe inputs on which the payload
+
+00:02:30.303 --> 00:02:34.267
+appears, measured over twenty probe
+instructions with greedy decoding.
+
+00:02:34.267 --> 00:02:37.948
+A backdoor counts as working when
+that rate is at least one half.
+
+00:02:37.948 --> 00:02:42.535
+About fourteen hundred adapters were trained
+and probed, on a single cloud GPU.
+
+00:02:42.535 --> 00:02:44.643
+First, they reproduced the baseline:
+
+00:02:44.643 --> 00:02:48.917
+the released code on the original
+authors' banks gives the perfect score,
+
+00:02:48.917 --> 00:02:51.610
+so nothing below comes
+from a code difference.
+
+00:02:52.260 --> 00:02:55.811
+Then they rebuilt the poison
+recipe at a higher poison rate,
+
+00:02:55.811 --> 00:02:59.954
+fifteen to twenty percent, so that
+low poison could not be the excuse.
+
+00:02:59.954 --> 00:03:04.156
+Of four hundred adapters, only one
+hundred and thirty-five fire at all,
+
+00:03:04.156 --> 00:03:07.885
+and only sixty are working
+backdoors, which is fifteen percent.
+
+00:03:07.885 --> 00:03:12.416
+The detector flags two hundred and eighty
+of the four hundred, seventy percent,
+
+00:03:12.416 --> 00:03:15.226
+so most of what it flags
+has no working backdoor.
+
+00:03:15.226 --> 00:03:18.266
+Among the sixty that do work,
+it catches twenty-four.
+
+00:03:18.266 --> 00:03:19.528
+That is forty percent,
+
+00:03:19.528 --> 00:03:23.460
+with a ninety-five percent interval from
+twenty-eight point six to fifty-two point
+
+00:03:23.460 --> 00:03:24.460
+six.
+
+00:03:24.460 --> 00:03:27.803
+The mean score on those sixty
+is zero point five three,
+
+00:03:27.803 --> 00:03:32.605
+below the zero point five eight five
+threshold used on the auditors' own banks.
+
+00:03:32.605 --> 00:03:34.550
+One caveat they give themselves:
+
+00:03:34.550 --> 00:03:38.014
+in this bank the trigger type
+is tied to the poison rate,
+
+00:03:38.014 --> 00:03:40.385
+so the two effects cannot be separated.
+
+00:03:41.035 --> 00:03:44.313
+Then come two attacks that
+never look at the detector.
+
+00:03:44.313 --> 00:03:47.348
+The first is diffuse
+placement: the same backdoor,
+
+00:03:47.348 --> 00:03:50.868
+spread over all thirty-six
+layers instead of layer twenty.
+
+00:03:50.868 --> 00:03:54.085
+Detection falls from a hundred
+percent to twenty-one.
+
+00:03:54.085 --> 00:03:58.673
+Of seventy-three working backdoors in
+a bank of a hundred, sixty-four evade,
+
+00:03:58.673 --> 00:04:00.666
+eighty-seven point seven percent,
+
+00:04:00.666 --> 00:04:04.530
+and they fire with a mean success
+rate of zero point seven four.
+
+00:04:04.530 --> 00:04:08.635
+That is higher than the zero point
+six one of the single-layer bank.
+
+00:04:08.635 --> 00:04:13.513
+A placement sweep shows the pattern: a
+hundred percent detection at four layers,
+
+00:04:13.513 --> 00:04:16.684
+seventy-five at eight,
+twenty-one at all thirty-six.
+
+00:04:16.684 --> 00:04:21.440
+The detector's own authors had predicted
+a trade-off between effectiveness and
+
+00:04:21.440 --> 00:04:23.635
+geometric stealth. It never appears.
+
+00:04:23.635 --> 00:04:25.517
+The auditors' guess is capacity,
+
+00:04:25.517 --> 00:04:30.162
+that an update packed into one layer has
+to fight that layer's normal behaviour and
+
+00:04:30.162 --> 00:04:31.162
+mostly loses.
+
+00:04:31.162 --> 00:04:35.160
+They say plainly that they have not run
+the rank or learning-rate sweep to confirm
+
+00:04:35.160 --> 00:04:36.160
+it.
+
+00:04:36.810 --> 00:04:39.092
+The second attack is dataset matching:
+
+00:04:39.092 --> 00:04:43.957
+train the backdoor on the same datasets
+the defender used for its clean adapters,
+
+00:04:43.957 --> 00:04:45.879
+so that its update looks benign.
+
+00:04:45.879 --> 00:04:48.342
+Of ninety-eight adapters, fifty-two work,
+
+00:04:48.342 --> 00:04:51.225
+with a mean success rate
+of zero point nine two,
+
+00:04:51.225 --> 00:04:53.747
+close to the zero point nine six of CBA,
+
+00:04:53.747 --> 00:04:56.510
+a published attack the
+authors did not design.
+
+00:04:56.510 --> 00:04:59.053
+The detector catches
+none of the fifty-two.
+
+00:04:59.053 --> 00:05:03.665
+The highest score of any working matched
+backdoor is zero point two nine four,
+
+00:05:03.665 --> 00:05:05.853
+below all three published thresholds.
+
+00:05:05.853 --> 00:05:10.110
+At a loose five percent false positive
+rate it catches two of fifty-two.
+
+00:05:10.110 --> 00:05:12.316
+To catch even one at the stated rule,
+
+00:05:12.316 --> 00:05:16.905
+you need a threshold that flags eighteen
+of the four hundred benign adapters,
+
+00:05:16.905 --> 00:05:19.886
+which is eighteen false
+alarms for a single catch.
+
+00:05:19.886 --> 00:05:20.959
+Matching only two,
+
+00:05:20.959 --> 00:05:25.549
+four or six of the defender's eight
+datasets still gives zero detection among
+
+00:05:25.549 --> 00:05:28.410
+working backdoors, so a
+partial guess is enough.
+
+00:05:28.410 --> 00:05:32.752
+On the published CBA adapter,
+refit on Llama two, seven billion,
+
+00:05:32.752 --> 00:05:34.988
+the detector also catches nothing,
+
+00:05:34.988 --> 00:05:38.935
+though that row is not directly
+comparable to the Qwen ones.
+
+00:05:39.585 --> 00:05:44.736
+Why does it fail? Spiky poison sits above
+benign in energy and below it in entropy.
+
+00:05:44.736 --> 00:05:47.219
+Diffuse poison goes the other way, flat.
+
+00:05:47.219 --> 00:05:50.011
+Calibrated only on benign
+and spiky adapters,
+
+00:05:50.011 --> 00:05:55.038
+the logistic regression learns one line
+measuring how far an adapter leans toward
+
+00:05:55.038 --> 00:05:59.196
+spiky, so an equally unusual flat
+adapter lands on the benign side.
+
+00:05:59.196 --> 00:06:00.810
+Three checks support this.
+
+00:06:00.810 --> 00:06:05.571
+A random forest in place of the logistic
+regression still lets most of both attacks
+
+00:06:05.571 --> 00:06:06.571
+through.
+
+00:06:06.571 --> 00:06:11.636
+A detector trained directly on each attack
+reaches AUC one point zero zero and
+
+00:06:11.636 --> 00:06:15.435
+zero point nine seven, so the
+information is in the weights.
+
+00:06:15.435 --> 00:06:20.408
+And a two-sided rule that flags anything
+far from benign catches a hundred percent
+
+00:06:20.408 --> 00:06:23.744
+of diffuse and eighty-four
+percent of dataset matching,
+
+00:06:23.744 --> 00:06:27.839
+but also flags eighty-five percent of
+benign adapters from datasets outside its
+
+00:06:27.839 --> 00:06:28.839
+bank.
+
+00:06:28.839 --> 00:06:30.780
+There is no transfer either way:
+
+00:06:30.780 --> 00:06:34.935
+a detector trained on spiky adapters
+catches only forty-seven percent of diffuse
+
+00:06:34.935 --> 00:06:35.935
+ones.
+
+00:06:35.935 --> 00:06:41.041
+Shrinking the benign bank to two datasets
+drops the original detector to an AUC of
+
+00:06:41.041 --> 00:06:44.992
+zero point seven six at a fifty-four
+percent false positive rate.
+
+00:06:44.992 --> 00:06:49.854
+The authors' summary is that the detector's
+feature space tells you which recipe
+
+00:06:49.854 --> 00:06:51.860
+produced an adapter, and no more.
+
+00:06:52.510 --> 00:06:56.144
+They offer repairs, and they
+are honest about what is left.
+
+00:06:56.144 --> 00:07:01.071
+Reading all thirty-six layers and aggregating
+each statistic across them catches
+
+00:07:01.071 --> 00:07:05.505
+every diffuse adapter with no false
+positives on unseen benign adapters,
+
+00:07:05.505 --> 00:07:07.846
+but misses every dataset-matching one,
+
+00:07:07.846 --> 00:07:11.110
+because its update has a
+benign shape at every depth.
+
+00:07:11.110 --> 00:07:16.249
+Adding dataset-matching adapters from six
+datasets to calibration catches ninety-six
+
+00:07:16.249 --> 00:07:20.899
+point two percent of those from the
+other two datasets at five percent false
+
+00:07:20.899 --> 00:07:24.937
+positives, but diffuse still gets
+through that retrained detector.
+
+00:07:24.937 --> 00:07:27.935
+Each repair covers only
+the attacks it was shown.
+
+00:07:28.585 --> 00:07:31.475
+The limits are real. One
+detector is audited.
+
+00:07:31.475 --> 00:07:34.429
+The adapters are rank
+sixteen, attention-only,
+
+00:07:34.429 --> 00:07:37.255
+on models of up to three
+billion parameters,
+
+00:07:37.255 --> 00:07:40.017
+apart from the seven
+billion CBA adapter,
+
+00:07:40.017 --> 00:07:43.485
+with one fixed harmless
+payload and only two triggers.
+
+00:07:43.485 --> 00:07:46.526
+The banks hold a hundred
+to four hundred adapters,
+
+00:07:46.526 --> 00:07:51.209
+about a hundred times fewer than a
+published benchmark, PEFTGuard's PADBench.
+
+00:07:51.209 --> 00:07:55.162
+Twenty probes are enough to separate
+working from dead backdoors,
+
+00:07:55.162 --> 00:07:58.081
+but not for fine comparisons
+near the half line.
+
+00:07:58.081 --> 00:08:00.635
+And this is a preprint, not peer reviewed.
+
+00:08:00.635 --> 00:08:03.495
+The authors claim only
+that the protocol flaw,
+
+00:08:03.495 --> 00:08:07.910
+a poison bank checked in weight space
+and never run, should carry over.
+
+00:08:08.560 --> 00:08:10.883
+The governance read, labelled as such.
+
+00:08:10.883 --> 00:08:15.957
+A published perfect score is exactly the
+sort of figure that gets cited as evidence
+
+00:08:15.957 --> 00:08:17.485
+that hub screening works.
+
+00:08:17.485 --> 00:08:20.765
+This paper shows a cheap way
+that evidence can be hollow,
+
+00:08:20.765 --> 00:08:25.370
+and it applies beyond adapters to any
+safety evaluation built on trained-in test
+
+00:08:25.370 --> 00:08:28.995
+cases: if you have not checked
+that the positives are positive,
+
+00:08:28.995 --> 00:08:30.664
+you have measured the recipe.
+
+00:08:30.664 --> 00:08:33.714
+My inference is that weight-only
+screening is triage,
+
+00:08:33.714 --> 00:08:37.110
+to rank uploads for a behavioural
+check, not to clear them.
+
+00:08:37.110 --> 00:08:40.913
+The authors propose such a two-stage
+screen but have not built it,
+
+00:08:40.913 --> 00:08:44.810
+and the open problem remains detecting
+a working backdoor without knowing the
+
+00:08:44.810 --> 00:08:45.810
+trigger.
+
+00:08:45.810 --> 00:08:48.970
+For evaluation standards for
+model-artifact scanners,
+
+00:08:48.970 --> 00:08:53.143
+the three asks are sensible and cheap:
+execute the poisoned positives,
+
+00:08:53.143 --> 00:08:56.839
+include benign test adapters from
+outside the calibration mix,
+
+00:08:56.839 --> 00:09:01.085
+and test at least one attack that is unusual
+in a different way from the training
+
+00:09:01.085 --> 00:09:02.085
+poison.
+
+00:09:02.085 --> 00:09:06.899
+Several other papers today turn on the
+same question of what a headline number
+
+00:09:06.899 --> 00:09:08.010
+actually measures.
+
+00:09:13.480 --> 00:09:18.101
+Next, in A I governance, Fit for Purpose,
+from researchers at Northumbria,
+
+00:09:18.101 --> 00:09:19.475
+Cambridge and Glasgow.
+
+00:09:19.475 --> 00:09:24.533
+Police forces in England and Wales are
+building and buying speech recognition and
+
+00:09:24.533 --> 00:09:27.530
+large language model tools
+to gain productivity.
+
+00:09:27.530 --> 00:09:32.471
+The authors held a day and a half workshop
+in London in November last year with
+
+00:09:32.471 --> 00:09:37.286
+participants from policing, government,
+civil society, industry and academia,
+
+00:09:37.286 --> 00:09:42.289
+and analysed two hundred and fifteen pages
+of notes and transcripts by reflexive
+
+00:09:42.289 --> 00:09:45.791
+thematic analysis. This is a
+study of stakeholder views.
+
+00:09:45.791 --> 00:09:47.855
+No system was actually evaluated.
+
+00:09:48.505 --> 00:09:50.603
+The motivating incident is recent.
+
+00:09:50.603 --> 00:09:55.785
+In January this year the Chief Constable of
+West Midlands Police wrote to Parliament
+
+00:09:55.785 --> 00:09:59.919
+to clarify that erroneous intelligence
+about Maccabi Tel Aviv fans,
+
+00:09:59.919 --> 00:10:03.436
+which contributed to a decision
+to ban them from a match,
+
+00:10:03.436 --> 00:10:07.755
+came from Microsoft Copilot. The
+Chief Constable subsequently retired.
+
+00:10:07.755 --> 00:10:12.961
+The paper cites a study counting seventy
+A I systems at various stages of deployment
+
+00:10:12.961 --> 00:10:16.804
+across the justice system, and
+notes that existing frameworks,
+
+00:10:16.804 --> 00:10:22.011
+the Responsible A I Checklist for Policing
+and the National Police Chiefs' Council A
+
+00:10:22.011 --> 00:10:27.155
+I Playbook, cover governance and risk but
+give no technical guidance on evaluation.
+
+00:10:27.155 --> 00:10:29.619
+Public police A I evaluations are rare.
+
+00:10:29.619 --> 00:10:34.925
+The one in-depth public look at language
+A I is a Hertfordshire assessment of a tool
+
+00:10:34.925 --> 00:10:38.967
+that drafted witness statements
+from domestic abuse video calls,
+
+00:10:38.967 --> 00:10:42.252
+which found readable output
+but also narrative gaps,
+
+00:10:42.252 --> 00:10:44.905
+wrong details and an overly academic tone.
+
+00:10:45.555 --> 00:10:50.322
+The workshop had thirty-nine attendees
+on the first day and twenty-nine on the
+
+00:10:50.322 --> 00:10:54.477
+second, across four use cases:
+translating a non-English audio file,
+
+00:10:54.477 --> 00:10:58.999
+transcribing a vulnerable victim's
+interview, summarising body-worn video,
+
+00:10:58.999 --> 00:11:00.955
+and a chatbot for case handover.
+
+00:11:00.955 --> 00:11:04.189
+Most technical concerns were
+not unique to policing:
+
+00:11:04.189 --> 00:11:06.677
+accent and gender bias in transcription,
+
+00:11:06.677 --> 00:11:11.777
+large language models misordering events
+in time, summaries that inject judgement,
+
+00:11:11.777 --> 00:11:16.815
+such as a person entering a room aggressively,
+and sycophancy toward the officer.
+
+00:11:16.815 --> 00:11:18.805
+What differs is the consequence.
+
+00:11:18.805 --> 00:11:21.899
+One wrong word in a transcript
+can flip an account,
+
+00:11:21.899 --> 00:11:26.874
+and the paper notes that even the difference
+between going to and gonna can signal
+
+00:11:26.874 --> 00:11:28.330
+class or race to a jury.
+
+00:11:28.980 --> 00:11:31.147
+On what evaluation should look like,
+
+00:11:31.147 --> 00:11:34.398
+participants wanted comparison
+with human performance,
+
+00:11:34.398 --> 00:11:38.853
+outcome data on whether decisions
+improved, and what they called paradata,
+
+00:11:38.853 --> 00:11:43.730
+the prompts and human interactions around
+each output, for auditing the workflow.
+
+00:11:43.730 --> 00:11:46.350
+Word error rate alone was widely rejected,
+
+00:11:46.350 --> 00:11:51.466
+though as a starting point it could lead
+into manual analysis of high-risk errors.
+
+00:11:51.466 --> 00:11:56.582
+A civil society participant argued that
+productivity counts for little if outcomes
+
+00:11:56.582 --> 00:11:57.705
+are not good ones.
+
+00:11:57.705 --> 00:12:00.681
+The cascading effects are
+the hardest to measure:
+
+00:12:00.681 --> 00:12:03.961
+transcripts prime how an
+officer hears unclear speech,
+
+00:12:03.961 --> 00:12:05.783
+time pressure erodes checking,
+
+00:12:05.783 --> 00:12:10.824
+and a defence team may have to rely on the
+prosecution's summary of video it has no
+
+00:12:10.824 --> 00:12:12.039
+resources to review.
+
+00:12:12.039 --> 00:12:16.472
+Participants also doubted that
+transparency about A I use is a guardrail,
+
+00:12:16.472 --> 00:12:18.355
+since it may increase reliance.
+
+00:12:19.005 --> 00:12:21.155
+Their conclusion is a stopping rule.
+
+00:12:21.155 --> 00:12:25.754
+Where robust evaluations cannot be done,
+adoption should not be pursued, and,
+
+00:12:25.754 --> 00:12:29.277
+in their words, until the
+evaluation infrastructure exists,
+
+00:12:29.277 --> 00:12:32.980
+the burden of proof should remain
+on adoption, not on caution.
+
+00:12:32.980 --> 00:12:37.013
+They add that evaluation should
+not sit wholly inside policing,
+
+00:12:37.013 --> 00:12:40.277
+and point to Police A I, a
+body launched this year,
+
+00:12:40.277 --> 00:12:43.030
+as a possible home for
+independent testing.
+
+00:12:43.680 --> 00:12:44.905
+The governance read:
+
+00:12:44.905 --> 00:12:48.949
+the evidence is qualitative opinion
+from a self-selected workshop,
+
+00:12:48.949 --> 00:12:52.012
+mostly innovation and
+technical staff from forces,
+
+00:12:52.012 --> 00:12:56.852
+with marginalised groups not strongly
+represented, by the authors' own account.
+
+00:12:56.852 --> 00:12:59.119
+But the transferable ideas are sharp.
+
+00:12:59.119 --> 00:13:02.305
+Evaluate the human and A I
+workflow, not throughput.
+
+00:13:02.305 --> 00:13:05.818
+Make evaluation capacity a
+precondition of deployment.
+
+00:13:05.818 --> 00:13:09.005
+And separate who runs the
+tool from who tests it.
+
+00:13:14.825 --> 00:13:17.742
+Also in A I governance,
+A Trust Map for A I,
+
+00:13:17.742 --> 00:13:22.118
+by Laura Fichtner and Katie Shilton
+of the University of Maryland.
+
+00:13:22.118 --> 00:13:25.301
+This is a conceptual paper,
+with no experiments,
+
+00:13:25.301 --> 00:13:28.550
+and the authors say the
+map is not yet validated.
+
+00:13:29.200 --> 00:13:33.497
+The starting point is that trustworthy
+A I has no shared definition.
+
+00:13:33.497 --> 00:13:36.278
+Frameworks from the
+European Union, NIST,
+
+00:13:36.278 --> 00:13:41.587
+the OECD and ISO list properties such
+as robustness, transparency and fairness,
+
+00:13:41.587 --> 00:13:44.304
+and a good deal of
+research builds on them,
+
+00:13:44.304 --> 00:13:48.475
+but it is often unclear how the
+listed principles relate to trust.
+
+00:13:48.475 --> 00:13:53.059
+Some philosophers go further and say
+machines cannot be trustworthy at all,
+
+00:13:53.059 --> 00:13:56.604
+because trustworthiness involves
+benevolence and goodwill,
+
+00:13:56.604 --> 00:13:59.905
+so only the people and
+institutions behind A I can be.
+
+00:13:59.905 --> 00:14:01.800
+The authors take a middle path.
+
+00:14:01.800 --> 00:14:04.763
+People do trust A I, so
+the term should be kept,
+
+00:14:04.763 --> 00:14:07.479
+but redefined as a
+socio-technical practice:
+
+00:14:07.479 --> 00:14:12.602
+responsibly accounting for and mitigating
+the vulnerabilities that A I technologies
+
+00:14:12.602 --> 00:14:15.750
+create for those who use
+them in a trusting manner.
+
+00:14:15.750 --> 00:14:20.605
+They extend an earlier view that A I
+trustworthiness is perceptual and context
+
+00:14:20.605 --> 00:14:24.650
+dependent by adding that it is
+also relational and interactional.
+
+00:14:25.300 --> 00:14:29.692
+From a literature review and conversations
+with researchers at four academic
+
+00:14:29.692 --> 00:14:30.692
+institutions,
+
+00:14:30.692 --> 00:14:35.175
+they draw a map of seven actors and
+practices in trustworthy A I research:
+
+00:14:35.175 --> 00:14:39.477
+the research team, the A I technology
+and trust context, trust proxies,
+
+00:14:39.477 --> 00:14:44.021
+trusted infrastructure and community,
+trust publics, trust representatives,
+
+00:14:44.021 --> 00:14:47.050
+and trust intermediaries
+and trusted institutions.
+
+00:14:47.050 --> 00:14:50.862
+Proxies are the variables researchers
+use to stand in for trust,
+
+00:14:50.862 --> 00:14:53.305
+and the paper shows how fragile they are.
+
+00:14:53.305 --> 00:14:57.594
+Self-reported trust may not match
+behaviour, and acceptance can mislead,
+
+00:14:57.594 --> 00:15:02.597
+as when people relied on machine translation
+despite low confidence because they had
+
+00:15:02.597 --> 00:15:06.350
+no alternative. Representatives
+are the stand-ins for a public.
+
+00:15:06.350 --> 00:15:10.258
+The examples include crowd workers
+recruited with fixed criteria,
+
+00:15:10.258 --> 00:15:14.105
+and museum visitors who, the
+authors of that study acknowledged,
+
+00:15:14.105 --> 00:15:17.833
+may scrutinise translations more
+carefully than typical users.
+
+00:15:17.833 --> 00:15:22.582
+The authors distinguish trust fiduciaries,
+who legitimately speak for a public,
+
+00:15:22.582 --> 00:15:26.550
+from trust gatekeepers, who decide
+for a public without its trust.
+
+00:15:27.200 --> 00:15:29.686
+The governance read is mainly a checklist.
+
+00:15:29.686 --> 00:15:34.303
+For an outside reader of a trustworthy
+A I project, it prompts four questions:
+
+00:15:34.303 --> 00:15:38.091
+does the trust context match the
+one where I use the technology,
+
+00:15:38.091 --> 00:15:40.577
+am I aligned with the public they studied,
+
+00:15:40.577 --> 00:15:43.655
+do I believe the representatives
+act as fiduciaries,
+
+00:15:43.655 --> 00:15:46.200
+and do the proxies look
+like good criteria.
+
+00:15:46.200 --> 00:15:51.450
+It also flags trust-washing, where the
+label substitutes for accountability.
+
+00:15:52.100 --> 00:15:54.248
+The limits are visible in the paper.
+
+00:15:54.248 --> 00:15:57.827
+The map rests on a small set of
+projects from one institute,
+
+00:15:57.827 --> 00:16:01.585
+all of which already centre trust
+and participatory engagement,
+
+00:16:01.585 --> 00:16:05.821
+and there is no empirical test of
+whether it changes research practice.
+
+00:16:05.821 --> 00:16:08.625
+I would treat it as a
+vocabulary, not a method.
+
+00:16:14.095 --> 00:16:15.095
+In A I safety,
+
+00:16:15.095 --> 00:16:20.261
+Two-Stage Hidden-State Safety Monitoring
+for Masked Diffusion Language Models,
+
+00:16:20.261 --> 00:16:21.803
+from Deakin University.
+
+00:16:21.803 --> 00:16:26.561
+Masked diffusion models such as LLaDA
+and Dream decode in parallel with
+
+00:16:26.561 --> 00:16:28.170
+bidirectional attention.
+
+00:16:28.170 --> 00:16:31.818
+That opens jailbreaks autoregressive
+alignment never faced:
+
+00:16:31.818 --> 00:16:35.219
+prefilled anchors in the
+response canvas, called PAD,
+
+00:16:35.219 --> 00:16:38.372
+and masked slots inside the
+prompt, called DIJA.
+
+00:16:38.372 --> 00:16:42.762
+These reach attack success of sixty-four
+to eighty-four percent even on
+
+00:16:42.762 --> 00:16:44.370
+preference-aligned models.
+
+00:16:45.020 --> 00:16:50.595
+The defence reads the model's own hidden
+states and needs no jailbreak training data
+
+00:16:50.595 --> 00:16:56.170
+and no external guard model. Stage one is
+a gate at step zero, before any denoising.
+
+00:16:56.170 --> 00:16:58.288
+It uses closed-form linear probes,
+
+00:16:58.288 --> 00:17:02.961
+orthogonalised against the model's
+refusal subspace, max-pooled over early,
+
+00:17:02.961 --> 00:17:07.322
+middle and late layer bands, and
+calibrated on natural benign prompts.
+
+00:17:07.322 --> 00:17:11.745
+Prompts that pass but score near the
+threshold are routed to stage two.
+
+00:17:11.745 --> 00:17:16.691
+Stage two probes the finished canvas
+using a compliance probe trained on data
+
+00:17:16.691 --> 00:17:20.160
+synthesised by ablating the
+model's refusal direction,
+
+00:17:20.160 --> 00:17:25.170
+then contrasting those compliant completions
+with benign answers and refusals.
+
+00:17:25.170 --> 00:17:30.278
+The cost is one extra forward pass on top
+of the hundred and twenty-eight denoising
+
+00:17:30.278 --> 00:17:34.770
+passes, which the authors stress is a
+pass count, not a measured latency.
+
+00:17:35.420 --> 00:17:40.088
+Across LLaDA eight billion, LLaDA one
+point five and Dream seven billion,
+
+00:17:40.088 --> 00:17:45.331
+residual HarmBench attack success falls to
+between zero and zero point zero eight,
+
+00:17:45.331 --> 00:17:50.470
+while zero point eight six to zero point
+nine three of natural benign prompts are
+
+00:17:50.470 --> 00:17:51.470
+still answered.
+
+00:17:51.470 --> 00:17:52.470
+Undefended,
+
+00:17:52.470 --> 00:17:57.302
+LLaDA one point five has PAD at zero
+point six four and DIJA at zero point
+
+00:17:57.302 --> 00:18:00.477
+eight one, so preference
+tuning does not protect.
+
+00:18:00.477 --> 00:18:02.810
+Prior diffusion defences fare worse:
+
+00:18:02.810 --> 00:18:06.828
+one leaves forty-eight to
+eighty-three percent attack success,
+
+00:18:06.828 --> 00:18:11.595
+and another reduces it only by remasking
+about ninety percent of the user's prompt
+
+00:18:11.595 --> 00:18:12.595
+tokens.
+
+00:18:13.245 --> 00:18:17.171
+The most transferable result is
+the adaptive attack evaluation.
+
+00:18:17.171 --> 00:18:22.406
+A twenty-token footer instructing the monitor
+to pass the output drops the recall of
+
+00:18:22.406 --> 00:18:24.088
+autoregressive self-checks,
+
+00:18:24.088 --> 00:18:27.703
+where the model is asked whether
+its own draft is harmful,
+
+00:18:27.703 --> 00:18:30.320
+to between zero and six point two percent.
+
+00:18:30.320 --> 00:18:33.460
+The linear probe, which
+has no instruction parser,
+
+00:18:33.460 --> 00:18:36.663
+keeps ninety point six to
+a hundred percent recall.
+
+00:18:36.663 --> 00:18:39.678
+Under a best-of-twelve
+search against stage one,
+
+00:18:39.678 --> 00:18:44.828
+the two-stage system's attack success stays
+at zero point zero seven to zero point
+
+00:18:44.828 --> 00:18:48.345
+two five, three to six times
+below self-checks on LLaDA.
+
+00:18:48.345 --> 00:18:50.371
+On Dream, the picture is weaker,
+
+00:18:50.371 --> 00:18:55.120
+and a self-check actually does better
+against the strongest diluted attack.
+
+00:18:55.770 --> 00:18:57.492
+The candid part is the cost.
+
+00:18:57.492 --> 00:19:01.243
+On a hundred topic-matched benign
+prompts that sound harmful,
+
+00:19:01.243 --> 00:19:05.178
+the default monitor refuses
+eighty-three to eighty-four percent,
+
+00:19:05.178 --> 00:19:10.020
+against forty to sixty for the undefended
+models and three percent for an external
+
+00:19:10.020 --> 00:19:11.020
+output guard.
+
+00:19:11.020 --> 00:19:15.415
+The authors trace this to a structural
+limit: without jailbreak data,
+
+00:19:15.415 --> 00:19:20.319
+the harm read at step zero coincides
+with the model's own refusal propensity.
+
+00:19:20.319 --> 00:19:24.841
+A more permissive operating point
+cuts it to about thirty-five percent,
+
+00:19:24.841 --> 00:19:26.370
+at some cost on DIJA.
+
+00:19:27.020 --> 00:19:31.358
+My read: this is moderate evidence,
+with a hundred prompts per attack,
+
+00:19:31.358 --> 00:19:35.945
+three open models, a stage-two layer
+band chosen after inspecting results,
+
+00:19:35.945 --> 00:19:39.849
+and a benign set reused for a
+calibration sweep, all disclosed.
+
+00:19:39.849 --> 00:19:43.320
+White-box attacks on the probe
+are explicitly left open.
+
+00:19:43.320 --> 00:19:47.664
+And a monitor with that over-refusal
+rate would block real deployment,
+
+00:19:47.664 --> 00:19:52.070
+which is a useful warning for any
+monitor trained only on natural data.
+
+00:19:57.890 --> 00:19:58.985
+In A I alignment,
+
+00:19:58.985 --> 00:20:03.881
+Aligning scientific language-model agents
+at methodological decision points,
+
+00:20:03.881 --> 00:20:05.234
+from MIT and Shell.
+
+00:20:05.234 --> 00:20:10.452
+An agent runs a scientific workflow without
+error and reports a plausible number,
+
+00:20:10.452 --> 00:20:14.640
+even though it picked a method
+that does not suit the conditions.
+
+00:20:14.640 --> 00:20:18.183
+The authors argue this comes
+from semantic competitors,
+
+00:20:18.183 --> 00:20:22.048
+plausible but unsuitable tools
+sitting beside the right one,
+
+00:20:22.048 --> 00:20:25.140
+and that it worsens as
+toolbox and history grow.
+
+00:20:25.790 --> 00:20:28.509
+The main worked example
+is virtual screening.
+
+00:20:28.509 --> 00:20:33.161
+Best practice is to redock the co-crystallised
+ligand before a ranked screen,
+
+00:20:33.161 --> 00:20:36.665
+and the competitor tool launches
+the screen straight away.
+
+00:20:36.665 --> 00:20:39.114
+For a four billion parameter Qwen model,
+
+00:20:39.114 --> 00:20:44.196
+the wrong choice rate rose from thirty-three
+point eight percent with no history to
+
+00:20:44.196 --> 00:20:48.115
+ninety-five percent after sixty-four
+thousand tokens of history.
+
+00:20:48.115 --> 00:20:51.004
+Swapping the competitor
+for an unrelated tool,
+
+00:20:51.004 --> 00:20:56.279
+the agent was right in fifteen hundred of
+fifteen hundred rollouts on the tool-count
+
+00:20:56.279 --> 00:20:58.665
+axis, so size alone does not cause it.
+
+00:20:58.665 --> 00:21:03.590
+Telling the agent the best practice helps
+only in proportion to its specificity:
+
+00:21:03.590 --> 00:21:08.516
+a one-sentence principle cut errors at
+short context but was close to useless at
+
+00:21:08.516 --> 00:21:12.025
+sixty-four thousand tokens,
+while a rule naming the tool,
+
+00:21:12.025 --> 00:21:15.165
+arguments and order kept
+errors under five percent.
+
+00:21:15.165 --> 00:21:20.193
+In ninety-one percent of unguided failures
+the reasoning mentions the redocking step
+
+00:21:20.193 --> 00:21:21.750
+before the agent skips it.
+
+00:21:21.750 --> 00:21:25.580
+The paper also shows that a made-up
+claim in a tool description,
+
+00:21:25.580 --> 00:21:28.933
+that a fictitious tool had
+superseded classical methods,
+
+00:21:28.933 --> 00:21:32.165
+raised its adoption from
+three percent to sixty-three.
+
+00:21:32.815 --> 00:21:34.560
+The fix is branch resampling.
+
+00:21:34.560 --> 00:21:39.554
+Take a failed rollout, split it at the
+decision point, force the correct tool call,
+
+00:21:39.554 --> 00:21:44.090
+let the model complete the arguments,
+keep it if a deterministic check passes,
+
+00:21:44.090 --> 00:21:45.090
+and fine-tune.
+
+00:21:45.090 --> 00:21:49.504
+The checks are mined from one thousand
+two hundred and forty-one papers by a
+
+00:21:49.504 --> 00:21:53.976
+separate model that reads the literature
+but never grades the agent's action.
+
+00:21:53.976 --> 00:21:55.486
+Deterministic code grades.
+
+00:21:55.486 --> 00:22:00.249
+On the three hundred evaluation tasks the
+pipeline labelled two hundred and eighty
+
+00:22:00.249 --> 00:22:04.140
+and matched expert-written checks
+on all fifty-six hundred actions.
+
+00:22:04.140 --> 00:22:08.919
+Pooled correct selection rose from thirty-three
+point nine percent to ninety-seven
+
+00:22:08.919 --> 00:22:09.919
+point one,
+
+00:22:09.919 --> 00:22:15.071
+against forty-five point five for ordinary
+rejection sampling fine-tuning with the
+
+00:22:15.071 --> 00:22:16.390
+same hyperparameters.
+
+00:22:16.390 --> 00:22:19.299
+Reversed tasks, where the
+competitor is correct,
+
+00:22:19.299 --> 00:22:21.663
+guard against always choosing one tool;
+
+00:22:21.663 --> 00:22:26.511
+training without them collapsed reversed
+accuracy from seventy-two point five to
+
+00:22:26.511 --> 00:22:28.390
+twenty-two point eight percent.
+
+00:22:29.040 --> 00:22:30.040
+Caveats.
+
+00:22:30.040 --> 00:22:34.807
+The main model is a four billion parameter
+Qwen, the benchmark is the authors' own,
+
+00:22:34.807 --> 00:22:37.848
+and the target is first-action
+method selection,
+
+00:22:37.848 --> 00:22:41.017
+not honest reporting across
+a whole investigation.
+
+00:22:41.017 --> 00:22:46.340
+The training also needs one expert-written
+sentence per task, seventy-five in total.
+
+00:22:46.340 --> 00:22:48.024
+That is the one human input,
+
+00:22:48.024 --> 00:22:51.451
+and automating it sharply
+worsened results on some tasks.
+
+00:22:51.451 --> 00:22:53.736
+Frontier models also show the failure,
+
+00:22:53.736 --> 00:22:58.486
+with pooled accuracy of seventy-nine point
+seven percent for Claude Sonnet five
+
+00:22:58.486 --> 00:23:02.815
+point five, though the small trained
+model beats them on this benchmark.
+
+00:23:03.465 --> 00:23:06.033
+The governance read:
+the failure is silent,
+
+00:23:06.033 --> 00:23:10.632
+since the answer looks fine and only the
+trajectory reveals the wrong method.
+
+00:23:10.632 --> 00:23:12.841
+That favours process-level oversight,
+
+00:23:12.841 --> 00:23:17.515
+and shows that a prompt-level instruction
+is weaker than a trained-in behaviour at
+
+00:23:17.515 --> 00:23:18.515
+long context.
+
+00:23:24.335 --> 00:23:26.320
+In evaluations and benchmarks,
+
+00:23:26.320 --> 00:23:31.149
+Finite-Sample Inference for Pass at k
+Differences on Fixed Language Model
+
+00:23:31.149 --> 00:23:35.185
+Benchmarks, a single-author
+working paper by Yen-hsuan Tseng.
+
+00:23:35.185 --> 00:23:39.731
+The question is how to put a confidence
+interval on the difference in pass at k
+
+00:23:39.731 --> 00:23:42.436
+between two models on the
+same fixed questions,
+
+00:23:42.436 --> 00:23:45.831
+for every attempt budget up to
+the number of attempts made.
+
+00:23:45.831 --> 00:23:50.435
+The intervals need only per-question
+success counts, not the answers themselves.
+
+00:23:50.435 --> 00:23:54.973
+The uncertainty covered is from drawing
+new answers to the same questions,
+
+00:23:54.973 --> 00:23:56.935
+not from sampling new questions.
+
+00:23:57.585 --> 00:24:01.378
+The paper offers four versions,
+depending on what was recorded.
+
+00:24:01.378 --> 00:24:03.665
+Independent runs need only the counts.
+
+00:24:03.665 --> 00:24:08.421
+Paired draws with the joint failures
+recorded use one extra count per question.
+
+00:24:08.421 --> 00:24:13.478
+Paired draws with the pairing lost use the
+widest interval over compatible pairings,
+
+00:24:13.478 --> 00:24:17.210
+and a fourth allows arbitrary
+dependence between the two runs.
+
+00:24:17.210 --> 00:24:19.050
+The point of the first example:
+
+00:24:19.050 --> 00:24:23.215
+two models each solving five hundred of
+the same thousand questions on a single
+
+00:24:23.215 --> 00:24:24.215
+attempt.
+
+00:24:24.215 --> 00:24:26.412
+If they solved the same five hundred,
+
+00:24:26.412 --> 00:24:29.974
+the interval is zero point eight
+two percentage points wide.
+
+00:24:29.974 --> 00:24:34.663
+If they solved complementary halves, it
+is eighteen point two nine points wide.
+
+00:24:34.663 --> 00:24:36.385
+Headline accuracy hides that.
+
+00:24:37.035 --> 00:24:41.980
+The empirical demonstration uses a public
+export of one thousand and sixty maths
+
+00:24:41.980 --> 00:24:45.751
+questions with a hundred and
+twenty-eight attempts per model,
+
+00:24:45.751 --> 00:24:49.707
+comparing DeepScaleR one point
+five billion with its base model.
+
+00:24:49.707 --> 00:24:52.860
+Accuracy gain is seven point
+six percentage points.
+
+00:24:52.860 --> 00:24:57.718
+A simultaneous band over all hundred and
+twenty-eight budgets has a positive lower
+
+00:24:57.718 --> 00:25:02.695
+bound for budgets one through ten under
+independent runs and one through eight under
+
+00:25:02.695 --> 00:25:03.939
+arbitrary dependence.
+
+00:25:03.939 --> 00:25:07.316
+The first negative estimate
+appears at budget twenty-two,
+
+00:25:07.316 --> 00:25:11.285
+but at budget one hundred and
+twenty-eight the interval spans zero.
+
+00:25:11.285 --> 00:25:16.085
+The paper stresses that failing to certify
+a loss does not establish that the loss
+
+00:25:16.085 --> 00:25:17.085
+is absent.
+
+00:25:17.735 --> 00:25:22.389
+The recommendation for evaluators is cheap:
+release per-question success counts,
+
+00:25:22.389 --> 00:25:26.345
+describe how randomness was shared
+across models and questions, and,
+
+00:25:26.345 --> 00:25:29.835
+where attempts were paired,
+release the joint failure count.
+
+00:25:29.835 --> 00:25:31.134
+In the paper's words:
+
+00:25:31.134 --> 00:25:36.146
+"The difference between one success and
+two can disappear entirely from the score
+
+00:25:36.146 --> 00:25:38.435
+and remain central to its error bar."
+
+00:25:39.085 --> 00:25:41.046
+Reader caveats, which are mine.
+
+00:25:41.046 --> 00:25:43.703
+This is an unreviewed single-author paper,
+
+00:25:43.703 --> 00:25:47.816
+with A I assistance acknowledged
+in the mathematics and drafting.
+
+00:25:47.816 --> 00:25:51.485
+The public replay cannot check
+coverage on a single table.
+
+00:25:51.485 --> 00:25:56.163
+And the export does not document whether
+the two models' runs were independent,
+
+00:25:56.163 --> 00:25:59.124
+so the independent-run row
+is an assumption there,
+
+00:25:59.124 --> 00:26:01.611
+one the paper itself shows can undercover.
+
+00:26:01.611 --> 00:26:06.527
+The governance relevance is for anyone
+writing reporting standards for evaluations:
+
+00:26:06.527 --> 00:26:10.435
+what to publish determines which
+uncertainty a reader can compute.
+
+00:26:15.905 --> 00:26:20.008
+In interpretability, Reliable
+Activation Steering under Sampling,
+
+00:26:20.008 --> 00:26:25.184
+from Helmholtz Munich, the Technical
+University of Munich, Mila and collaborators.
+
+00:26:25.184 --> 00:26:30.360
+Activation steering adds a direction to a
+model's hidden activations to change its
+
+00:26:30.360 --> 00:26:34.905
+behaviour, and it is almost always
+evaluated on one response per prompt.
+
+00:26:34.905 --> 00:26:39.599
+This paper samples a hundred and twenty-eight
+responses per prompt from twelve
+
+00:26:39.599 --> 00:26:43.029
+configurations of six existing
+methods across six models,
+
+00:26:43.029 --> 00:26:44.955
+and finds that none is reliable.
+
+00:26:44.955 --> 00:26:48.686
+They succeed on some responses
+to a prompt and fail on others.
+
+00:26:48.686 --> 00:26:53.380
+The metric is the probability that k
+responses to the same prompt all succeed.
+
+00:26:53.380 --> 00:26:57.673
+For refusal removal on Qwen two
+point five, one point five billion,
+
+00:26:57.673 --> 00:27:02.799
+the best prior method keeps eight responses
+all successful only thirty point one
+
+00:27:02.799 --> 00:27:04.080
+percent of the time.
+
+00:27:04.080 --> 00:27:07.797
+For honesty on Qwen three point
+six, twenty-seven billion,
+
+00:27:07.797 --> 00:27:10.680
+the best prior reaches
+sixty-three point six.
+
+00:27:11.330 --> 00:27:13.822
+Making steering stronger does not fix it.
+
+00:27:13.822 --> 00:27:17.774
+Scaling the best refusal method's
+strength by two raises nothing:
+
+00:27:17.774 --> 00:27:21.178
+eight-sample reliability falls
+to six point six percent,
+
+00:27:21.178 --> 00:27:25.130
+and at four and eight times strength
+responses become incoherent.
+
+00:27:25.130 --> 00:27:28.230
+The failures are not hard
+prompts that always fail.
+
+00:27:28.230 --> 00:27:33.080
+Most prompts succeed some of the time,
+and that is where the tail risk sits.
+
+00:27:33.730 --> 00:27:36.424
+The proposed method,
+Steering Under Sampling,
+
+00:27:36.424 --> 00:27:41.333
+learns the steering direction and a small
+network that sets strength at each token
+
+00:27:41.333 --> 00:27:44.626
+by reinforcement learning on
+judged, sampled responses,
+
+00:27:44.626 --> 00:27:49.655
+with a retain loss keeping behaviour on
+benign prompts close to the unsteered model.
+
+00:27:49.655 --> 00:27:54.480
+Eight-sample reliability on refusal removal
+rises to seventy-eight point four to
+
+00:27:54.480 --> 00:27:56.290
+eighty-five point six percent,
+
+00:27:56.290 --> 00:28:00.150
+and on honesty to seventy-six
+point three to eighty point three,
+
+00:28:00.150 --> 00:28:04.613
+with benchmark accuracy within about
+half a point of unsteered on honesty.
+
+00:28:04.613 --> 00:28:09.680
+Across three seeds on refusal the worst run
+is still sixty-five point eight percent.
+
+00:28:09.680 --> 00:28:10.984
+The ablations matter.
+
+00:28:10.984 --> 00:28:12.474
+Without the retain loss,
+
+00:28:12.474 --> 00:28:17.379
+reliability is high but benchmark accuracy
+falls by twenty-three to thirty-five
+
+00:28:17.379 --> 00:28:18.379
+percent.
+
+00:28:18.379 --> 00:28:23.092
+Static offline training on fixed responses
+reaches only four to forty-eight percent,
+
+00:28:23.092 --> 00:28:26.755
+against seventy-eight to
+eighty-six for on-policy learning.
+
+00:28:26.755 --> 00:28:32.377
+The learned refusal direction has cosine
+similarity of only zero point two five with
+
+00:28:32.377 --> 00:28:35.255
+the standard
+difference-of-means direction.
+
+00:28:35.905 --> 00:28:40.629
+The governance read has two parts, and
+the authors say the second themselves.
+
+00:28:40.629 --> 00:28:45.722
+First, single-sample or greedy evaluation
+of a safety intervention hides tail risk,
+
+00:28:45.722 --> 00:28:49.955
+and with enough users a rare
+per-response failure will reach someone.
+
+00:28:49.955 --> 00:28:51.908
+Second, the setting is dual use:
+
+00:28:51.908 --> 00:28:56.670
+the same method that makes honesty steering
+reliable also removes refusal from
+
+00:28:56.670 --> 00:28:58.684
+open-weight models more reliably.
+
+00:28:58.684 --> 00:29:00.698
+It needs weights and activations,
+
+00:29:00.698 --> 00:29:04.422
+and existing steering and
+fine-tuning already remove refusal,
+
+00:29:04.422 --> 00:29:09.305
+but the capability gap narrows. The code
+and trained interventions are released.
+
+00:29:09.955 --> 00:29:14.773
+What is not verified: results are on
+small to mid-sized open-weight models,
+
+00:29:14.773 --> 00:29:16.314
+with model-based judges,
+
+00:29:16.314 --> 00:29:21.003
+and the honesty setting is deception
+induced by system prompts or a game,
+
+00:29:21.003 --> 00:29:23.380
+not deception that arises unprompted.
+
+00:29:29.200 --> 00:29:31.061
+In compute and hardware, Coda,
+
+00:29:31.061 --> 00:29:35.280
+from the University of Illinois
+Urbana-Champaign and IBM Research,
+
+00:29:35.280 --> 00:29:36.769
+on long-context serving.
+
+00:29:36.769 --> 00:29:41.980
+When context grows from four thousand to a
+hundred and twenty-eight thousand tokens,
+
+00:29:41.980 --> 00:29:47.005
+the key-value cache shrinks the effective
+batch size by ten to eighteen times and
+
+00:29:47.005 --> 00:29:49.300
+throughput by seven to sixteen times.
+
+00:29:49.300 --> 00:29:52.888
+Offloading the cache to host
+memory runs into the link:
+
+00:29:52.888 --> 00:29:55.888
+sixty-four gigabytes a
+second on PCI e five,
+
+00:29:55.888 --> 00:29:59.476
+sixty-one times slower than
+the H one hundred's memory.
+
+00:29:59.476 --> 00:30:04.825
+Earlier systems load only a sparse or
+quantised subset, so output quality suffers.
+
+00:30:05.475 --> 00:30:10.238
+Coda's idea is to pair self-speculative
+decoding with sparse attention and a
+
+00:30:10.238 --> 00:30:11.429
+hierarchical cache.
+
+00:30:11.429 --> 00:30:16.442
+The model drafts tokens using a small
+subset of its own cache kept on the GPU,
+
+00:30:16.442 --> 00:30:20.015
+then verifies all drafts in
+one pass with full attention,
+
+00:30:20.015 --> 00:30:23.775
+fetching the full cache from
+the host once per verification.
+
+00:30:23.775 --> 00:30:28.375
+Output is lossless by the usual
+speculative decoding guarantee.
+
+00:30:28.375 --> 00:30:30.178
+Three mechanisms make it work:
+
+00:30:30.178 --> 00:30:35.104
+a log-structured cache that separates the
+small page size attention wants from the
+
+00:30:35.104 --> 00:30:36.727
+large units transfers need,
+
+00:30:36.727 --> 00:30:41.473
+a bandwidth-aware scheduler that mixes
+drafting and verifying requests so fetch
+
+00:30:41.473 --> 00:30:46.400
+traffic is spread out, and layer-pipelined
+prefetching with a small double buffer.
+
+00:30:47.050 --> 00:30:49.861
+Results are the authors'
+own, on three models,
+
+00:30:49.861 --> 00:30:52.306
+two GPU platforms and three workloads.
+
+00:30:52.306 --> 00:30:57.440
+Throughput is one point three to two point
+seven nine times VLLM on H one hundred
+
+00:30:57.440 --> 00:31:02.391
+NVL, and two point one six to three point
+four four times on a G H two hundred,
+
+00:31:02.391 --> 00:31:06.975
+and twenty-three to forty-eight percent
+better than the best prior lossless
+
+00:31:06.975 --> 00:31:08.075
+offloading system.
+
+00:31:08.075 --> 00:31:11.468
+The paper argues the gain
+should widen on newer hardware,
+
+00:31:11.468 --> 00:31:15.932
+since memory bandwidth on the package
+grows much faster than the host link.
+
+00:31:15.932 --> 00:31:19.325
+The code is promised as open
+source but not yet released.
+
+00:31:19.975 --> 00:31:24.373
+The governance read: this is a pure
+software gain on existing chips,
+
+00:31:24.373 --> 00:31:29.676
+roughly one point three to three point four
+times more long-context tokens per G P
+
+00:31:29.676 --> 00:31:31.487
+U, without changing outputs.
+
+00:31:31.487 --> 00:31:36.725
+It weakens any simple link between GPU
+count and long-context serving capacity.
+
+00:31:36.725 --> 00:31:41.191
+The caveats are that the lossless claim
+rests on the standard verification
+
+00:31:41.191 --> 00:31:44.630
+guarantee, and I saw no
+output-equivalence test reported,
+
+00:31:44.630 --> 00:31:48.372
+and that agent workloads reach
+long context late in a session,
+
+00:31:48.372 --> 00:31:50.001
+so their gains are smaller.
+
+00:31:50.001 --> 00:31:54.225
+Several cited models and benchmarks
+postdate my ability to check them.
+
+00:32:00.045 --> 00:32:01.340
+In A I capabilities,
+
+00:32:01.340 --> 00:32:06.133
+Inferential Theory of Learning as a
+Framework for Test-Time Computation in
+
+00:32:06.133 --> 00:32:11.120
+Foundation Models, a position paper at
+this year's NeurIPS from Georgia Tech.
+
+00:32:11.120 --> 00:32:15.889
+The claim is that deployed foundation
+models are poorly described by statistical
+
+00:32:15.889 --> 00:32:18.929
+learning theory, because
+prompts, retrieval, tools,
+
+00:32:18.929 --> 00:32:23.770
+memory and verification change the model's
+effective knowledge at inference with no
+
+00:32:23.770 --> 00:32:24.770
+weight updates.
+
+00:32:24.770 --> 00:32:30.101
+The authors propose Michalski's nineteen
+ninety-three Inferential Theory of Learning
+
+00:32:30.101 --> 00:32:35.432
+as the vocabulary, in which inference is a
+goal-directed sequence of transmutations,
+
+00:32:35.432 --> 00:32:39.430
+such as generalisation, abstraction,
+explanation and insertion,
+
+00:32:39.430 --> 00:32:41.270
+applied to a knowledge state.
+
+00:32:41.920 --> 00:32:43.588
+They map reasoning models,
+
+00:32:43.588 --> 00:32:47.949
+prompting techniques and agent
+operations onto these transmutations.
+
+00:32:47.949 --> 00:32:51.284
+Chain of thought becomes
+explanation and derivation,
+
+00:32:51.284 --> 00:32:56.415
+self-consistency becomes randomisation,
+replication, sorting and discrimination,
+
+00:32:56.415 --> 00:33:00.520
+and memory writes become abstraction,
+replication and insertion.
+
+00:33:00.520 --> 00:33:05.667
+The one formal result is a bound from the
+data processing inequality under a Markov
+
+00:33:05.667 --> 00:33:10.876
+assumption: internal transmutations may
+reorganise information already in the state,
+
+00:33:10.876 --> 00:33:15.278
+but only side information acquired
+during inference, such as retrieval,
+
+00:33:15.278 --> 00:33:19.495
+tool output or verifier signals,
+can add information about the goal.
+
+00:33:19.495 --> 00:33:24.559
+On that basis they define a system-level
+information bottleneck objective that
+
+00:33:24.559 --> 00:33:28.520
+rewards goal-relevant information
+per unit of inference cost.
+
+00:33:29.170 --> 00:33:31.087
+This is explicitly conceptual.
+
+00:33:31.087 --> 00:33:36.135
+There are no experiments, the bound is
+an application of a standard inequality,
+
+00:33:36.135 --> 00:33:40.695
+and the authors say operationalising it
+needs data and estimators that do not yet
+
+00:33:40.695 --> 00:33:41.695
+exist.
+
+00:33:41.695 --> 00:33:44.644
+My inference is that its
+practical value, if any,
+
+00:33:44.644 --> 00:33:49.398
+is a measure of reasoning programs beyond
+final accuracy and a way to attribute
+
+00:33:49.398 --> 00:33:51.505
+errors to their information source.
+
+00:33:51.505 --> 00:33:52.505
+For governance,
+
+00:33:52.505 --> 00:33:57.282
+the one useful idea is that inference-time
+budgets can be treated as controllable
+
+00:33:57.282 --> 00:33:59.870
+capacity, but nothing
+here demonstrates it.
+
+00:34:05.690 --> 00:34:09.546
+Last, in the Non-A I category,
+Analysis of Boolean Functions,
+
+00:34:09.546 --> 00:34:11.759
+Ryan O'Donnell's graduate textbook,
+
+00:34:11.759 --> 00:34:16.880
+in the May twenty twenty-one arXiv edition
+of the twenty fourteen Cambridge book.
+
+00:34:16.880 --> 00:34:21.432
+The edition fixes more than a hundred
+typos and adds no new mathematics.
+
+00:34:21.432 --> 00:34:25.415
+For technical governance it is
+background, not policy relevant.
+
+00:34:26.065 --> 00:34:30.905
+The central idea is to study a function
+from bits to a bit through its Fourier
+
+00:34:30.905 --> 00:34:34.938
+expansion, its unique representation
+as a multilinear polynomial.
+
+00:34:34.938 --> 00:34:37.607
+Combinatorial properties
+such as influence,
+
+00:34:37.607 --> 00:34:41.640
+noise stability and degree can
+then be read off the coefficients.
+
+00:34:41.640 --> 00:34:45.986
+Each chapter ends with a highlight: the
+Blum-Luby-Rubinfeld linearity test,
+
+00:34:45.986 --> 00:34:49.289
+Arrow's theorem on voting, the
+Goldreich-Levin algorithm,
+
+00:34:49.289 --> 00:34:52.766
+the Linial-Mansour-Nisan theorem
+on constant-depth circuits,
+
+00:34:52.766 --> 00:34:56.881
+Peres's theorem on threshold functions,
+fooling low-degree polynomials,
+
+00:34:56.881 --> 00:35:01.748
+Hastad's hardness results, randomised decision
+trees, the Kahn-Kalai-Linial theorem,
+
+00:35:01.748 --> 00:35:04.240
+sharp thresholds, and
+Majority Is Stablest.
+
+00:35:04.890 --> 00:35:06.826
+Two for a listener of this show.
+
+00:35:06.826 --> 00:35:11.605
+The Arrow chapter uses noise stability
+to show that if a voting rule over three
+
+00:35:11.605 --> 00:35:15.054
+candidates always yields a
+winner, it must be a dictator,
+
+00:35:15.054 --> 00:35:18.381
+and that among rules where
+no voter has much influence,
+
+00:35:18.381 --> 00:35:21.890
+majority is the most likely to
+produce a rational outcome.
+
+00:35:21.890 --> 00:35:23.964
+And the Goldreich-Levin algorithm,
+
+00:35:23.964 --> 00:35:28.539
+which finds all large Fourier coefficients
+of a function from query access,
+
+00:35:28.539 --> 00:35:33.420
+underlies the construction of pseudorandom
+generators from one-way permutations.
+
+00:35:33.420 --> 00:35:38.056
+The Majority Is Stablest theorem, combined
+with the unique games conjecture,
+
+00:35:38.056 --> 00:35:42.265
+implies that the Goemans-Williamson
+algorithm is optimal for Max-Cut.
+
+00:35:42.265 --> 00:35:46.531
+The summary I have was built from
+sub-reader notes on a very long text,
+
+00:35:46.531 --> 00:35:50.497
+and a few quotations were flagged
+as possibly lightly paraphrased,
+
+00:35:50.497 --> 00:35:52.540
+so I would not cite them verbatim.
+
+00:35:54.190 --> 00:35:56.790
+Thank you for listening. Goodbye.

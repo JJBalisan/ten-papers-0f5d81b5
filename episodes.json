@@ -470,5 +470,22 @@
     "transcript": "audio/ep091.transcript.html",
     "vtt": "audio/ep091.vtt",
     "cover": "covers/ep091.jpg"
+  },
+  {
+    "no": 92,
+    "guid": "ten-papers-dated-ep092",
+    "date": "2026-12-21",
+    "title": "A backdoor detector that was never run",
+    "summary": "Lead: Weights Aren't Enough: Weight-Space LoRA Backdoor Detection Measures Training Distribution, Not Backdoors. Also: Fit for Purpose? Multi-Stakeholder Perspectives on Evaluations of Language-Based AI in Policing; Reliable Activation Steering under Sampling.",
+    "file": "audio/ep092.mp3",
+    "bytes": 13037461,
+    "duration": "00:36:07",
+    "published": "2026-12-21T07:33:59Z",
+    "music": true,
+    "music_credit": "Music: \u201cTime to Think\u201d by Lee Rosevere, https://freemusicarchive.org/music/lee-rosevere/music-for-podcasts-serious/time-to-think/ licensed CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/); trimmed, faded and mixed with narration.",
+    "chapters": "audio/ep092.chapters.json",
+    "transcript": "audio/ep092.transcript.html",
+    "vtt": "audio/ep092.vtt",
+    "cover": "covers/ep092.jpg"
   }
 ]

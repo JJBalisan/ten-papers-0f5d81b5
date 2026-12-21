@@ -1,0 +1,49 @@
+{
+  "version": "1.2.0",
+  "chapters": [
+    {
+      "startTime": 0,
+      "title": "Introduction"
+    },
+    {
+      "startTime": 42.215,
+      "title": "Auditing a backdoor detector"
+    },
+    {
+      "startTime": 548.66,
+      "title": "Evaluating police AI"
+    },
+    {
+      "startTime": 789.655,
+      "title": "A trust map for AI"
+    },
+    {
+      "startTime": 969.275,
+      "title": "Monitoring diffusion models"
+    },
+    {
+      "startTime": 1192.72,
+      "title": "Scientific agents and best practice"
+    },
+    {
+      "startTime": 1399.165,
+      "title": "Pass@k uncertainty"
+    },
+    {
+      "startTime": 1571.085,
+      "title": "Steering under sampling"
+    },
+    {
+      "startTime": 1764.03,
+      "title": "Cheaper long-context serving"
+    },
+    {
+      "startTime": 1914.875,
+      "title": "Inference as transmutation"
+    },
+    {
+      "startTime": 2040.52,
+      "title": "Fourier analysis of Boolean functions"
+    }
+  ]
+}
