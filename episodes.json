@@ -1,20 +1,5 @@
 [
   {
-    "no": 62,
-    "date": "2026-11-18",
-    "title": "Shortcuts and boundaries",
-    "summary": "Lead is the study showing task-only reinforcement learning teaches a small model to break stated rules even when conflict tasks are a minority, with a binary penalty as a partial fix. Also AutoRL supervising live RL runs and SwarmSafe Delta on how upstream messages change agent actions.",
-    "file": "audio/ep062.mp3",
-    "bytes": 13590586,
-    "duration": "00:37:11",
-    "music": true,
-    "music_credit": "Music: \u201cTime to Think\u201d by Lee Rosevere, https://freemusicarchive.org/music/lee-rosevere/music-for-podcasts-serious/time-to-think/ licensed CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/); trimmed, faded and mixed with narration.",
-    "chapters": "audio/ep062.chapters.json",
-    "transcript": "audio/ep062.transcript.html",
-    "vtt": "audio/ep062.vtt",
-    "cover": "covers/ep062.jpg"
-  },
-  {
     "no": 63,
     "date": "2026-11-19",
     "title": "Rewarding a model to break its rules",
