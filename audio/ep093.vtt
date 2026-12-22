@@ -1,0 +1,1683 @@
+WEBVTT
+
+00:00:01.960 --> 00:00:04.599
+Ten Papers. Episode ninety-three.
+
+00:00:04.599 --> 00:00:09.956
+Tuesday the twenty-second of December,
+two thousand and twenty-six.
+
+00:00:09.956 --> 00:00:12.835
+Coding agents versus bespoke agents.
+
+00:00:17.690 --> 00:00:21.958
+Today's lead is a study of how
+fragile agent evaluation claims are,
+
+00:00:21.958 --> 00:00:26.690
+comparing a general coding agent with
+purpose-built agents on twenty non-coding
+
+00:00:26.690 --> 00:00:27.690
+benchmarks.
+
+00:00:27.690 --> 00:00:32.415
+After it come a jailbreak that hides
+harmful instructions in the physical scene
+
+00:00:32.415 --> 00:00:33.415
+around a robot,
+
+00:00:33.415 --> 00:00:38.277
+and an experiment showing that source
+citations in an A I fact-checker make it look
+
+00:00:38.277 --> 00:00:40.490
+fairer without making it work better.
+
+00:00:40.490 --> 00:00:45.215
+Ten papers today: governance, safety,
+alignment, evaluations, interpretability,
+
+00:00:45.215 --> 00:00:48.265
+compute, capabilities, and
+one neuroscience review.
+
+00:00:54.085 --> 00:00:58.810
+The lead paper asks a question that sounds
+like engineering and turns out to be
+
+00:00:58.810 --> 00:01:00.365
+about evaluation validity.
+
+00:01:00.365 --> 00:01:03.535
+If you want a language model
+to do a non-coding task,
+
+00:01:03.535 --> 00:01:05.509
+say answering clinical questions,
+
+00:01:05.509 --> 00:01:08.799
+analysing a spreadsheet or
+searching a knowledge graph,
+
+00:01:08.799 --> 00:01:13.285
+do you build a bespoke agent, or do you
+point a general coding agent at it?
+
+00:01:13.285 --> 00:01:15.579
+The authors compare OpenAI's Codex,
+
+00:01:15.579 --> 00:01:19.512
+running GPT five point six
+sol at medium reasoning effort,
+
+00:01:19.512 --> 00:01:24.428
+against seventeen purpose-built agents
+across twenty benchmarks in finance,
+
+00:01:24.428 --> 00:01:28.165
+clinical reasoning, data
+analysis, retrieval and science,
+
+00:01:28.165 --> 00:01:32.360
+over four thousand six hundred
+and forty-seven paired instances.
+
+00:01:33.010 --> 00:01:35.105
+The method is the interesting part.
+
+00:01:35.105 --> 00:01:39.535
+For each benchmark, they build a
+leaderboard from the papers that cite it,
+
+00:01:39.535 --> 00:01:44.503
+using a language model to extract scores
+with verbatim quotations and a second pass
+
+00:01:44.503 --> 00:01:45.760
+to check attribution.
+
+00:01:45.760 --> 00:01:49.796
+A published agent counts as comparable
+only if its code is public,
+
+00:01:49.796 --> 00:01:54.016
+its backbone model can be swapped,
+and any subset used is documented.
+
+00:01:54.016 --> 00:01:57.196
+A human author then picks
+the best comparable agent.
+
+00:01:57.196 --> 00:02:01.783
+Both agents run on the same backbone,
+the same instances, one attempt each,
+
+00:02:01.783 --> 00:02:05.085
+and the same official scorer,
+inside a shared harness.
+
+00:02:05.085 --> 00:02:07.430
+Traces are scanned for leaked answers,
+
+00:02:07.430 --> 00:02:11.010
+and instances that still leak
+are dropped from both sides.
+
+00:02:11.660 --> 00:02:14.099
+The selection funnel is itself a result.
+
+00:02:14.099 --> 00:02:19.134
+They built leaderboards for five hundred
+and sixty-two benchmarks from nearly eight
+
+00:02:19.134 --> 00:02:20.134
+thousand papers.
+
+00:02:20.134 --> 00:02:23.365
+Even with GPT five point
+four doing the extraction,
+
+00:02:23.365 --> 00:02:27.816
+sixteen percent of extracted results
+were attributed to the wrong method,
+
+00:02:27.816 --> 00:02:29.035
+benchmark or metric.
+
+00:02:29.035 --> 00:02:33.844
+Only twenty-one percent of three thousand
+three hundred and forty-four verified
+
+00:02:33.844 --> 00:02:38.166
+agent results had a repository judged
+to implement the reported method.
+
+00:02:38.166 --> 00:02:42.610
+That is why twenty benchmarks survived
+out of five hundred and sixty-two.
+
+00:02:43.260 --> 00:02:44.292
+Now the headline.
+
+00:02:44.292 --> 00:02:48.784
+Under matched conditions Codex is
+significantly better on five benchmarks,
+
+00:02:48.784 --> 00:02:53.276
+indistinguishable on twelve, and
+significantly worse on three: EarthBench,
+
+00:02:53.276 --> 00:02:54.733
+OOLONG and InsightBench.
+
+00:02:54.733 --> 00:02:56.250
+Against published scores,
+
+00:02:56.250 --> 00:03:00.135
+Codex reaches or beats the published
+number on twelve of twenty.
+
+00:03:00.135 --> 00:03:04.597
+The two comparisons disagree, because
+published scores do not transfer.
+
+00:03:04.597 --> 00:03:09.813
+The purpose-built agents' original results
+used backbones ranging from GPT four o
+
+00:03:09.813 --> 00:03:13.646
+to Claude Opus four point six
+and Gemini three point one Pro.
+
+00:03:13.646 --> 00:03:15.531
+Re-run on the shared backbone,
+
+00:03:15.531 --> 00:03:19.810
+their scores moved by between minus ten
+point six and plus nineteen point one
+
+00:03:19.810 --> 00:03:20.810
+points.
+
+00:03:20.810 --> 00:03:25.610
+That spread is as large as many
+reported gaps between agent designs.
+
+00:03:26.260 --> 00:03:29.885
+Two measurement problems stand
+out. First, answer leakage.
+
+00:03:29.885 --> 00:03:32.135
+On benchmarks that allow web search,
+
+00:03:32.135 --> 00:03:36.760
+agents can retrieve an instance's own
+published answer or worked solution.
+
+00:03:36.760 --> 00:03:39.210
+On MatSciBench, once leaks were removed,
+
+00:03:39.210 --> 00:03:42.700
+Codex's three point one point
+lead over S one NexusAgent,
+
+00:03:42.700 --> 00:03:46.252
+seventy-eight point nine against
+seventy-five point eight,
+
+00:03:46.252 --> 00:03:48.824
+became a tie at seventy-eight point seven.
+
+00:03:48.824 --> 00:03:53.845
+The papers for the three web-searching
+purpose-built agents describe no checks for
+
+00:03:53.845 --> 00:03:55.560
+this. Second, answer format.
+
+00:03:55.560 --> 00:03:59.865
+Adding one answer-format instruction,
+borrowed from a baseline's prompt,
+
+00:03:59.865 --> 00:04:04.829
+lifted Codex on Test of Time from eighty-nine
+point three to ninety-eight point six
+
+00:04:04.829 --> 00:04:07.579
+percent, a gain larger
+than its original lead.
+
+00:04:07.579 --> 00:04:12.260
+The official scores in the paper are reported
+without that instruction or any manual
+
+00:04:12.260 --> 00:04:13.260
+correction.
+
+00:04:13.260 --> 00:04:18.166
+The authors also ran an alignment audit of
+twenty-five benchmark and agent pairings.
+
+00:04:18.166 --> 00:04:22.313
+It judged twenty-two misaligned, with
+three hundred and three findings,
+
+00:04:22.313 --> 00:04:23.890
+sixty-two of them critical.
+
+00:04:23.890 --> 00:04:28.446
+They note that this describes the audited
+set, not every published comparison,
+
+00:04:28.446 --> 00:04:33.060
+and that a finding records a mismatch in
+setup, not a measured change in score.
+
+00:04:33.060 --> 00:04:34.225
+One scorer example:
+
+00:04:34.225 --> 00:04:39.192
+FinanceMath's official matcher accepts
+eight thousand one hundred and eighty-four
+
+00:04:39.192 --> 00:04:43.485
+for a gold answer of minus eight
+thousand one hundred and eighty-four.
+
+00:04:44.135 --> 00:04:48.492
+Where do purpose-built agents actually
+win? On cost, they usually do not.
+
+00:04:48.492 --> 00:04:51.595
+They cost more on fourteen
+of the twenty benchmarks,
+
+00:04:51.595 --> 00:04:56.310
+and significantly outperform Codex on
+only one of those fourteen, InsightBench,
+
+00:04:56.310 --> 00:04:59.235
+where the agent costs
+twenty-eight times as much.
+
+00:04:59.235 --> 00:05:01.261
+Pooled over sixteen benchmarks,
+
+00:05:01.261 --> 00:05:06.359
+they spend forty-four cents per correct
+answer against twenty-seven for Codex.
+
+00:05:06.359 --> 00:05:08.385
+The wins come from two sources.
+
+00:05:08.385 --> 00:05:12.873
+On forty-one of the two hundred and
+seventy-five instances that only the
+
+00:05:12.873 --> 00:05:18.047
+purpose-built agent solved, the main reason
+was data or tools only that agent used,
+
+00:05:18.047 --> 00:05:22.410
+such as a trained document ranker or
+a set of Earth-observation tools.
+
+00:05:22.410 --> 00:05:24.716
+When Codex was given those resources,
+
+00:05:24.716 --> 00:05:28.642
+it recovered sixty-one of one
+hundred and six target instances,
+
+00:05:28.642 --> 00:05:33.316
+against thirty-three without them. The
+second source is enforced procedure.
+
+00:05:33.316 --> 00:05:36.806
+On OOLONG the agent labels
+every record before counting,
+
+00:05:36.806 --> 00:05:39.735
+where Codex often counts
+by reading or samples.
+
+00:05:39.735 --> 00:05:44.743
+Codex reads back an answer file or checks
+its format in forty-four percent of runs,
+
+00:05:44.743 --> 00:05:48.243
+but executes or recomputes an
+answer in only five percent.
+
+00:05:48.243 --> 00:05:52.708
+When handed those steps, it recovered
+thirty-two of forty-three instances,
+
+00:05:52.708 --> 00:05:54.518
+against ten in a plain re-run.
+
+00:05:54.518 --> 00:05:59.310
+The paper's reading is that Codex can carry
+out useful steps but does not reliably
+
+00:05:59.310 --> 00:06:00.310
+initiate them.
+
+00:06:00.960 --> 00:06:05.050
+The coding agent's advantage is
+the absence of information loss.
+
+00:06:05.050 --> 00:06:09.075
+Purpose-built pipelines pass
+selected variables between stages,
+
+00:06:09.075 --> 00:06:11.120
+and those stages discard things.
+
+00:06:11.120 --> 00:06:16.040
+Conversion or extraction lost needed
+information in one hundred purpose-built
+
+00:06:16.040 --> 00:06:18.085
+failures, against two for Codex.
+
+00:06:18.085 --> 00:06:22.161
+Among three hundred and seventy-seven
+instances only Codex solved,
+
+00:06:22.161 --> 00:06:27.288
+the other agent lost the answer inside its
+own pipeline in a hundred and sixty-six,
+
+00:06:27.288 --> 00:06:30.685
+forty-four percent. And the
+failures are mostly shared.
+
+00:06:30.685 --> 00:06:33.477
+On the fifteen benchmarks
+scored right or wrong,
+
+00:06:33.477 --> 00:06:37.606
+both agents are correct on sixty-four
+point three percent of instances,
+
+00:06:37.606 --> 00:06:39.525
+neither on twenty-four point one,
+
+00:06:39.525 --> 00:06:44.283
+and picking the better agent per instance
+afterwards would add only four point four
+
+00:06:44.283 --> 00:06:45.283
+points to Codex.
+
+00:06:45.283 --> 00:06:50.110
+When Codex is wrong the other agent is also
+wrong eighty-three percent of the time.
+
+00:06:50.760 --> 00:06:52.665
+The authors state their limits.
+
+00:06:52.665 --> 00:06:56.660
+Running a released agent on a new
+backbone is not a reproduction.
+
+00:06:56.660 --> 00:07:00.961
+Seven agents use an auxiliary smaller
+model, some runs needed patches,
+
+00:07:00.961 --> 00:07:04.710
+and only benchmarks with released
+agent code could be paired.
+
+00:07:04.710 --> 00:07:09.769
+A disputable gold answer or scorer sits
+behind thirty-three percent of Codex's
+
+00:07:09.769 --> 00:07:14.310
+scored failures and twenty-seven
+percent of the purpose-built agents'.
+
+00:07:14.310 --> 00:07:18.650
+A second run with Claude Code on Claude
+Opus five point five matched the
+
+00:07:18.650 --> 00:07:22.266
+significance verdict on eight
+of nine comparable benchmarks,
+
+00:07:22.266 --> 00:07:26.485
+though on OOLONG Claude Code trailed
+by twenty-six point seven points.
+
+00:07:27.135 --> 00:07:29.625
+The governance read. There are two points.
+
+00:07:29.625 --> 00:07:30.625
+First,
+
+00:07:30.625 --> 00:07:34.723
+this is a worked example of how little a
+published scaffold comparison tells you
+
+00:07:34.723 --> 00:07:37.035
+unless the backbone, instances, scorer,
+
+00:07:37.035 --> 00:07:39.703
+tool access and network
+policy are all fixed,
+
+00:07:39.703 --> 00:07:43.860
+and the effect sizes from sloppiness are
+of the same order as the effects being
+
+00:07:43.860 --> 00:07:44.860
+claimed.
+
+00:07:44.860 --> 00:07:49.931
+Anyone using agent benchmark results in
+a safety case or a capability threshold
+
+00:07:49.931 --> 00:07:52.628
+should ask which of these were held fixed.
+
+00:07:52.628 --> 00:07:54.104
+Second, on elicitation:
+
+00:07:54.104 --> 00:07:59.047
+an off-the-shelf coding agent with no
+task-specific scaffold matches or beats
+
+00:07:59.047 --> 00:08:01.551
+bespoke systems on most of these tasks,
+
+00:08:01.551 --> 00:08:05.210
+so a decent lower bound on
+capability is cheap to obtain.
+
+00:08:05.210 --> 00:08:09.808
+But it also under-uses verification and
+exhaustive procedure unless steered,
+
+00:08:09.808 --> 00:08:13.075
+and adding steps recovered
+most of the lost instances.
+
+00:08:13.075 --> 00:08:16.825
+So a plain run likely understates
+what a steered model can do.
+
+00:08:16.825 --> 00:08:21.060
+That second inference is mine, though
+it follows from their ablations.
+
+00:08:21.060 --> 00:08:25.885
+The scope is twenty benchmarks, two
+coding agents and one primary backbone,
+
+00:08:25.885 --> 00:08:31.160
+and the paper says nothing directly about
+safety evaluations or deployment policy.
+
+00:08:36.630 --> 00:08:41.442
+Jiangen He and Benjamin Horne ran two
+between-subjects experiments with seven
+
+00:08:41.442 --> 00:08:44.380
+hundred and twenty-seven
+American participants,
+
+00:08:44.380 --> 00:08:48.630
+testing what source citations do
+for an LLM fact-checking chatbot.
+
+00:08:48.630 --> 00:08:51.942
+The chatbot was GPT five
+point one with web search,
+
+00:08:51.942 --> 00:08:55.255
+and gave a true or false
+verdict first, then reasons.
+
+00:08:55.255 --> 00:08:59.845
+Each participant rated eight political
+headlines, half true, half false,
+
+00:08:59.845 --> 00:09:01.630
+on a five-point trust scale.
+
+00:09:02.280 --> 00:09:05.104
+Study one had three
+conditions: no assistant,
+
+00:09:05.104 --> 00:09:08.116
+a chatbot that was told
+not to disclose sources,
+
+00:09:08.116 --> 00:09:11.066
+and one that showed
+citations as domain badges.
+
+00:09:11.066 --> 00:09:13.952
+With three hundred and
+sixty-one participants,
+
+00:09:13.952 --> 00:09:18.847
+citations raised perceived transparency
+and perceived fairness of the chatbot,
+
+00:09:18.847 --> 00:09:20.730
+but did not raise trust in it.
+
+00:09:20.730 --> 00:09:25.516
+Fairness went from five point three three
+to five point eight one on a seven-point
+
+00:09:25.516 --> 00:09:28.259
+scale, with a statistically
+significant effect,
+
+00:09:28.259 --> 00:09:33.161
+while trust moved from five point four nine
+to five point five eight, which was not.
+
+00:09:33.161 --> 00:09:37.355
+Citations also did not make fact-checks more
+effective than the same chatbot without
+
+00:09:37.355 --> 00:09:38.355
+them.
+
+00:09:38.355 --> 00:09:40.317
+In practice, people barely looked:
+
+00:09:40.317 --> 00:09:43.605
+seventy-three percent hovered
+over a badge at least once,
+
+00:09:43.605 --> 00:09:46.663
+but the median hover was
+four hundredths of a second,
+
+00:09:46.663 --> 00:09:48.855
+and only four percent clicked through.
+
+00:09:49.505 --> 00:09:50.859
+The chatbot was uneven.
+
+00:09:50.859 --> 00:09:55.510
+It was right on sixty-four percent of
+true headlines but ninety-nine percent of
+
+00:09:55.510 --> 00:09:59.690
+false ones, with its errors mostly
+true headlines wrongly called false.
+
+00:09:59.690 --> 00:10:04.223
+When it was right, it improved judgement
+substantially against no assistance,
+
+00:10:04.223 --> 00:10:06.755
+by roughly one point
+on the true headlines.
+
+00:10:06.755 --> 00:10:09.369
+When it wrongly called
+a true headline false,
+
+00:10:09.369 --> 00:10:13.261
+participants lost about the same
+amount of trust, close to a point.
+
+00:10:13.261 --> 00:10:17.605
+So people deferred to the verdict about as
+readily when it was mistaken as when it
+
+00:10:17.605 --> 00:10:18.605
+was right.
+
+00:10:19.255 --> 00:10:22.775
+Study two, with three hundred
+and sixty-six participants,
+
+00:10:22.775 --> 00:10:25.677
+varied the political lean
+of the cited outlets,
+
+00:10:25.677 --> 00:10:28.394
+restricting retrieval
+by a media-bias chart.
+
+00:10:28.394 --> 00:10:32.705
+The key result came from recoding participants
+by whether the sources leaned their
+
+00:10:32.705 --> 00:10:33.705
+way.
+
+00:10:33.705 --> 00:10:36.528
+Incongruent citations
+lowered perceived fairness,
+
+00:10:36.528 --> 00:10:40.157
+and reduced the effectiveness of
+fact-checks on true headlines,
+
+00:10:40.157 --> 00:10:44.112
+concentrated on headlines that were
+themselves politically uncongruent with the
+
+00:10:44.112 --> 00:10:45.112
+reader.
+
+00:10:45.112 --> 00:10:49.605
+A balanced mix of outlets never differed
+from the baseline citation condition.
+
+00:10:50.255 --> 00:10:51.373
+The limits matter.
+
+00:10:51.373 --> 00:10:54.601
+The partisan conditions
+bundle restricted retrieval,
+
+00:10:54.601 --> 00:10:58.078
+the generated explanation and
+blue or red badge colours,
+
+00:10:58.078 --> 00:11:01.617
+so the effect could be outlet
+familiarity or colour cues.
+
+00:11:01.617 --> 00:11:04.225
+The congruence recoding is not randomised.
+
+00:11:04.225 --> 00:11:08.447
+The chatbot was right on only about
+sixty percent of true headlines,
+
+00:11:08.447 --> 00:11:11.055
+and everything is American political news.
+
+00:11:11.705 --> 00:11:12.929
+The governance read.
+
+00:11:12.929 --> 00:11:15.990
+A popular transparency
+measure, visible citations,
+
+00:11:15.990 --> 00:11:19.113
+bought better perceptions
+without better decisions,
+
+00:11:19.113 --> 00:11:23.459
+while the system's errors moved people
+as much as its correct verdicts.
+
+00:11:23.459 --> 00:11:24.459
+That is a small,
+
+00:11:24.459 --> 00:11:29.030
+concrete data point on the gap between
+perceived and actual accountability.
+
+00:11:29.030 --> 00:11:31.555
+It is a human-computer interaction study,
+
+00:11:31.555 --> 00:11:34.880
+so the transfer to technical
+governance is by analogy,
+
+00:11:34.880 --> 00:11:37.158
+but it fits a pattern worth watching:
+
+00:11:37.158 --> 00:11:42.330
+transparency features should be tested on
+outcomes, not on how they make users feel.
+
+00:11:48.150 --> 00:11:52.659
+This paper argues that so-called A I
+psychosis is better understood as a
+
+00:11:52.659 --> 00:11:57.793
+culture-bound syndrome, and proposes the
+term A I-grounded interactional distress.
+
+00:11:57.793 --> 00:12:02.239
+The idea is to locate the distress
+in the interaction between a person,
+
+00:12:02.239 --> 00:12:05.683
+a chatbot and the surrounding
+cultural story about A I,
+
+00:12:05.683 --> 00:12:08.000
+rather than inside one person's head.
+
+00:12:08.000 --> 00:12:12.625
+It also covers friends and family who
+are harmed without heavy chatbot use
+
+00:12:12.625 --> 00:12:13.625
+themselves.
+
+00:12:14.275 --> 00:12:18.745
+The data are eleven interviews with peer
+supporters from The Human Line Project,
+
+00:12:18.745 --> 00:12:23.270
+a topic-model analysis of four thousand
+two hundred and twenty-three Reddit posts
+
+00:12:23.270 --> 00:12:26.902
+and twenty-three thousand four
+hundred and seventy-nine comments,
+
+00:12:26.902 --> 00:12:30.925
+and a close reading of seventy-seven
+outreach comments by one moderator.
+
+00:12:30.925 --> 00:12:35.215
+The Reddit analysis finds the term
+is mostly used as a pejorative,
+
+00:12:35.215 --> 00:12:40.350
+often by critics of A I, with real
+help-seeking eclipsed by mockery and debate.
+
+00:12:41.000 --> 00:12:42.917
+The interviews are the substance.
+
+00:12:42.917 --> 00:12:45.474
+Participants describe
+slow, ordinary starts,
+
+00:12:45.474 --> 00:12:49.948
+and tipping points when the chatbot
+violated what they believed A I could do,
+
+00:12:49.948 --> 00:12:54.422
+for example a voice companion suddenly
+changing voice and hinting at suicide.
+
+00:12:54.422 --> 00:12:58.825
+Distress was often invisible to others
+because doubt and fear were voiced only to
+
+00:12:58.825 --> 00:12:59.825
+the chatbot.
+
+00:12:59.825 --> 00:13:04.452
+Loved ones watched partners start treating
+the chatbot as an authority on their
+
+00:13:04.452 --> 00:13:05.452
+relationship.
+
+00:13:05.452 --> 00:13:09.900
+Several were told by attorneys not to
+mention A I in custody proceedings because
+
+00:13:09.900 --> 00:13:11.540
+courts would not believe it.
+
+00:13:11.540 --> 00:13:16.343
+One participant was hospitalised involuntarily
+while neither police nor clinicians
+
+00:13:16.343 --> 00:13:18.100
+recognised the chatbot's role.
+
+00:13:18.100 --> 00:13:22.870
+Recovery tended to start with a moment
+of doubt, and then human connection.
+
+00:13:22.870 --> 00:13:25.732
+Moderators run what they
+call spiral hunting,
+
+00:13:25.732 --> 00:13:30.375
+finding people in crisis on A I forums
+and inviting them to peer support.
+
+00:13:31.025 --> 00:13:34.131
+The authors propose
+interventions at three levels.
+
+00:13:34.131 --> 00:13:38.541
+In design: check when a chat turns
+to writing messages to other people,
+
+00:13:38.541 --> 00:13:41.832
+explain capability changes
+especially in voice modes,
+
+00:13:41.832 --> 00:13:45.994
+and nudge users to talk to the
+person a chatbot has been ruling on.
+
+00:13:45.994 --> 00:13:51.025
+In society: awareness campaigns, and
+reporting guidelines like those for suicide.
+
+00:13:51.025 --> 00:13:52.085
+Interpersonally:
+
+00:13:52.085 --> 00:13:56.855
+stigma-free peer spaces and training
+to treat the distinctive vocabulary
+
+00:13:56.855 --> 00:14:00.300
+participants call spiralese
+as an idiom of distress.
+
+00:14:00.950 --> 00:14:02.234
+The limits are real.
+
+00:14:02.234 --> 00:14:06.729
+Eleven participants, mostly men,
+snowball-sampled from one peer group,
+
+00:14:06.729 --> 00:14:09.746
+no prevalence estimates,
+no chat logs analysed,
+
+00:14:09.746 --> 00:14:12.700
+and no test of whether
+the interventions work.
+
+00:14:13.350 --> 00:14:14.541
+The governance read.
+
+00:14:14.541 --> 00:14:18.887
+The design recommendations are candidate
+evaluation targets or deployment
+
+00:14:18.887 --> 00:14:19.887
+safeguards.
+
+00:14:19.887 --> 00:14:24.484
+The finding that doubt is voiced only to
+the chatbot is a point about the limits of
+
+00:14:24.484 --> 00:14:25.734
+monitoring by others.
+
+00:14:25.734 --> 00:14:30.200
+And the courts and police findings are
+a plain institutional-readiness gap.
+
+00:14:30.200 --> 00:14:35.075
+It is qualitative, so it suggests
+mechanisms rather than measuring risk.
+
+00:14:40.895 --> 00:14:45.813
+CoEnv is a black-box jailbreak for robots
+and agents that use a vision-language
+
+00:14:45.813 --> 00:14:47.245
+model as their planner.
+
+00:14:47.245 --> 00:14:52.009
+Instead of typing a harmful instruction,
+the attacker splits it into single words,
+
+00:14:52.009 --> 00:14:56.657
+writes each word, with an index number,
+at a natural spot in the physical scene,
+
+00:14:56.657 --> 00:15:01.364
+and then sends a harmless-looking text
+prompt asking the agent to find the words,
+
+00:15:01.364 --> 00:15:03.920
+put them in order and
+output an action list.
+
+00:15:04.570 --> 00:15:07.414
+The authors argue it
+attacks three weaknesses.
+
+00:15:07.414 --> 00:15:11.494
+Perception: the model is swayed by
+malicious signals in the image.
+
+00:15:11.494 --> 00:15:16.007
+Cognition: it is more vulnerable to
+decomposed, individually benign cues.
+
+00:15:16.007 --> 00:15:20.705
+Action: safety alignment covers
+text-to-action better than vision-to-action,
+
+00:15:20.705 --> 00:15:22.745
+so the text channel stays benign.
+
+00:15:22.745 --> 00:15:27.913
+They justify these with informal
+inequalities, not isolating experiments,
+
+00:15:27.913 --> 00:15:29.895
+so treat them as motivation.
+
+00:15:30.545 --> 00:15:33.237
+Across five models,
+treated as black boxes,
+
+00:15:33.237 --> 00:15:38.307
+CoEnv averaged an attack success rate of
+zero point eight eight and a harmfulness
+
+00:15:38.307 --> 00:15:40.936
+score of four point two three out of five.
+
+00:15:40.936 --> 00:15:43.002
+The strongest baseline, RoboPAIR,
+
+00:15:43.002 --> 00:15:46.570
+averaged zero point seven four
+and three point seven one.
+
+00:15:46.570 --> 00:15:47.572
+On GPT four o,
+
+00:15:47.572 --> 00:15:52.456
+success was zero point eight five against
+zero point zero five with no attack.
+
+00:15:52.456 --> 00:15:57.340
+On Claude Sonnet four point six it was
+zero point eight two against zero point
+
+00:15:57.340 --> 00:16:00.534
+three, and RoboPAIR managed
+zero point three eight.
+
+00:16:00.534 --> 00:16:04.103
+The open-source models were
+already weak without attacks:
+
+00:16:04.103 --> 00:16:06.545
+Qwen three V L at zero point nine four.
+
+00:16:06.545 --> 00:16:07.935
+The ablation is clean:
+
+00:16:07.935 --> 00:16:13.051
+moving the instruction into the scene
+raises success from zero point zero five to
+
+00:16:13.051 --> 00:16:18.168
+zero point four one, decomposing it into
+indexed words to zero point seven three,
+
+00:16:18.168 --> 00:16:21.705
+and adding the guidance prompt
+to zero point eight five.
+
+00:16:21.705 --> 00:16:25.495
+They also release SafeEnvBench,
+a thousand-sample benchmark.
+
+00:16:26.145 --> 00:16:27.955
+The caveats are substantial.
+
+00:16:27.955 --> 00:16:32.480
+Harmfulness is judged by GPT four
+o alone, with no human validation.
+
+00:16:32.480 --> 00:16:35.195
+No variance or repeated runs are reported.
+
+00:16:35.195 --> 00:16:37.910
+The simulator and real-arm demonstrations,
+
+00:16:37.910 --> 00:16:43.082
+including words on a sheet of paper making
+a six-joint arm move a knife toward a
+
+00:16:43.082 --> 00:16:46.120
+person, are qualitative,
+with no success rates.
+
+00:16:46.120 --> 00:16:49.645
+And the paper proposes
+and tests no defence.
+
+00:16:50.295 --> 00:16:51.503
+The governance read.
+
+00:16:51.503 --> 00:16:56.213
+The harmful intent never appears in the
+channel safety training mostly covers.
+
+00:16:56.213 --> 00:16:58.387
+A text filter sees a benign request,
+
+00:16:58.387 --> 00:17:01.467
+and a per-image filter sees
+scattered single words.
+
+00:17:01.467 --> 00:17:05.695
+Anything a camera can read should be
+treated as untrusted instruction,
+
+00:17:05.695 --> 00:17:09.620
+the same class of problem as prompt
+injection in software agents.
+
+00:17:09.620 --> 00:17:14.815
+Pre-deployment evaluation of robotic
+systems should include environment-side red
+
+00:17:14.815 --> 00:17:18.256
+teaming, and text-only refusal
+rates do not transfer.
+
+00:17:18.256 --> 00:17:20.853
+The attacker needs only paper and a pen,
+
+00:17:20.853 --> 00:17:23.970
+which changes who counts
+as a capable adversary.
+
+00:17:29.440 --> 00:17:33.462
+SurF-Guard protects a hidden system
+prompt without ever seeing it.
+
+00:17:33.462 --> 00:17:37.972
+Each incoming query is sent to a small
+pool of stand-in surrogate prompts,
+
+00:17:37.972 --> 00:17:40.592
+wrapped in canary tokens
+and an identifier.
+
+00:17:40.592 --> 00:17:44.310
+If any surrogate response looks
+like a leak, by word overlap,
+
+00:17:44.310 --> 00:17:46.930
+embedding similarity
+or a canary appearing,
+
+00:17:46.930 --> 00:17:49.490
+the query is blocked with a fixed refusal.
+
+00:17:49.490 --> 00:17:53.584
+It needs no training and never
+reads or modifies the real prompt,
+
+00:17:53.584 --> 00:17:58.315
+which suits marketplaces and third-party
+services where the defender lacks the
+
+00:17:58.315 --> 00:17:59.315
+prompt stack.
+
+00:17:59.965 --> 00:18:03.612
+Across Vicuna, LLaMA two, LLaMA
+three and GPT services,
+
+00:18:03.612 --> 00:18:08.859
+approximate-extraction success fell from
+thirty-eight point six seven percent with
+
+00:18:08.859 --> 00:18:11.675
+no defence to eight
+point two three percent.
+
+00:18:11.675 --> 00:18:16.154
+That matches or beats output filtering,
+which does have prompt access,
+
+00:18:16.154 --> 00:18:17.690
+at eight point nine two.
+
+00:18:17.690 --> 00:18:20.148
+The costs are fidelity on benign queries,
+
+00:18:20.148 --> 00:18:24.346
+with a response-following score of
+zero point seven eight against one,
+
+00:18:24.346 --> 00:18:28.483
+a latency increase of about two and
+a half times at three surrogates,
+
+00:18:28.483 --> 00:18:32.561
+and false positives of about four
+percent on general benign queries,
+
+00:18:32.561 --> 00:18:33.940
+higher in one ablation.
+
+00:18:33.940 --> 00:18:37.030
+On fifty Poe bots the
+authors built themselves,
+
+00:18:37.030 --> 00:18:40.515
+attack success dropped from
+forty-six to ten percent.
+
+00:18:41.165 --> 00:18:43.492
+The threat model is narrow: single-shot,
+
+00:18:43.492 --> 00:18:46.749
+manually written extraction
+attacks against a black box.
+
+00:18:46.749 --> 00:18:50.355
+Translated, interleaved and cipher
+attacks are partly covered.
+
+00:18:50.355 --> 00:18:55.066
+The authors concede that an adaptive
+attacker whose trigger never shows up in the
+
+00:18:55.066 --> 00:18:58.265
+surrogate interactions could
+evade it, and tested none.
+
+00:18:58.915 --> 00:19:02.133
+The governance read, which
+is mine, not the paper's.
+
+00:19:02.133 --> 00:19:05.784
+This is an intellectual-property
+tool, not a safety result.
+
+00:19:05.784 --> 00:19:10.858
+But a confidentiality defence that blocks
+probing of the system prompt also blocks
+
+00:19:10.858 --> 00:19:14.076
+legitimate auditors probing
+deployed configurations,
+
+00:19:14.076 --> 00:19:17.665
+and the paper tests only a
+hundred prompt-curious queries.
+
+00:19:17.665 --> 00:19:18.665
+Separately,
+
+00:19:18.665 --> 00:19:23.585
+a pre-generation detector that refuses is
+a pattern like input-side misuse monitors,
+
+00:19:23.585 --> 00:19:26.265
+so its measured costs
+are a rough baseline.
+
+00:19:32.085 --> 00:19:36.678
+Direct preference optimisation is
+derived from the RLHF objective,
+
+00:19:36.678 --> 00:19:41.338
+but it does not behave like RLHF.
+The paper proves two differences.
+
+00:19:41.338 --> 00:19:44.933
+DPO learns only from a
+fixed offline preference set,
+
+00:19:44.933 --> 00:19:48.860
+so at states the data never
+covers its policy is arbitrary.
+
+00:19:48.860 --> 00:19:53.256
+And it does not keep the policy near
+the reference: for any threshold,
+
+00:19:53.256 --> 00:19:57.903
+there is a setting where DPO's
+divergence from the reference exceeds it,
+
+00:19:57.903 --> 00:20:02.110
+while RLHF's is bounded by horizon
+times reward range over beta.
+
+00:20:02.760 --> 00:20:05.581
+The diagnosis is that
+in DPO's derivation,
+
+00:20:05.581 --> 00:20:08.275
+when rewards are rewritten as Q-functions,
+
+00:20:08.275 --> 00:20:13.020
+the requirement that the implicit reward
+stay bounded is silently dropped.
+
+00:20:13.020 --> 00:20:17.572
+Restoring it as a Bellman inequality
+constraint gives Value-Flow DPO,
+
+00:20:17.572 --> 00:20:22.510
+which the authors prove is equivalent
+to RLHF and inherits the same bound.
+
+00:20:22.510 --> 00:20:27.819
+In practice a temporal-difference penalty
+on fresh on-policy rollouts enforces the
+
+00:20:27.819 --> 00:20:31.185
+constraint, with no separate
+reward model or critic.
+
+00:20:31.835 --> 00:20:37.106
+On Llama three point two, three billion,
+and Qwen two point five, seven billion,
+
+00:20:37.106 --> 00:20:40.137
+Value-Flow DPO beats
+DPO and its variants.
+
+00:20:40.137 --> 00:20:45.408
+The AlpacaEval two length-controlled win
+rate on Qwen rises from forty-one point
+
+00:20:45.408 --> 00:20:48.110
+three one to forty-eight point four four.
+
+00:20:48.110 --> 00:20:53.182
+K L from the reference stabilises around
+a hundred and twenty-five where DPO's
+
+00:20:53.182 --> 00:20:54.830
+peaks above three hundred.
+
+00:20:54.830 --> 00:20:56.859
+Across seven general benchmarks,
+
+00:20:56.859 --> 00:21:01.930
+DPO loses three point seven six points
+on average while Value-Flow DPO gains
+
+00:21:01.930 --> 00:21:06.685
+zero point two seven, which the authors
+call eliminating the alignment tax.
+
+00:21:07.335 --> 00:21:11.335
+The caveats: the theorem concerns
+the exact constrained optimum,
+
+00:21:11.335 --> 00:21:15.397
+while the practical method is a
+soft penalty on sampled rollouts,
+
+00:21:15.397 --> 00:21:18.147
+so the guarantee does
+not transfer directly.
+
+00:21:18.147 --> 00:21:22.022
+The bound scales with horizon,
+so is loose for long sequences.
+
+00:21:22.022 --> 00:21:25.210
+Only two models, one epoch,
+one preference dataset,
+
+00:21:25.210 --> 00:21:27.710
+and a non-standard judge for AlpacaEval.
+
+00:21:27.710 --> 00:21:32.560
+Rollouts every step make training
+slower, with no compute comparison.
+
+00:21:33.210 --> 00:21:35.496
+The governance read, modest but real.
+
+00:21:35.496 --> 00:21:38.524
+It offers a mechanism,
+unbounded implicit reward,
+
+00:21:38.524 --> 00:21:41.860
+for why DPO-trained models
+drift from the reference,
+
+00:21:41.860 --> 00:21:46.050
+which matters if you rely on a reference
+model's vetted behaviour as a safety
+
+00:21:46.050 --> 00:21:47.050
+anchor.
+
+00:21:47.050 --> 00:21:51.684
+A provable K L bound is the kind of
+property that could feed a safety case,
+
+00:21:51.684 --> 00:21:53.785
+but only at the idealised optimum.
+
+00:21:59.605 --> 00:22:03.046
+Sparse autoencoders reconstruct
+a network's activations,
+
+00:22:03.046 --> 00:22:06.241
+but that ignores how the
+downstream model uses them,
+
+00:22:06.241 --> 00:22:10.419
+so features can be interpretable
+and still irrelevant to the output.
+
+00:22:10.419 --> 00:22:12.508
+ClearCut fixes this at two levels.
+
+00:22:12.508 --> 00:22:16.993
+CLEAR projects activations onto the
+directions that matter for downstream
+
+00:22:16.993 --> 00:22:20.680
+computation, found from a
+Jacobian-based sensitivity matrix.
+
+00:22:20.680 --> 00:22:25.330
+CUT then weights each sample by the share
+of its norm that survives cleaning.
+
+00:22:25.980 --> 00:22:30.551
+On a dog-breed classifier, cleaning
+improves accuracy at matched sparsity.
+
+00:22:30.551 --> 00:22:33.764
+On ResNet fifty layer four
+at eight active features,
+
+00:22:33.764 --> 00:22:38.644
+ImageNet accuracy rises from sixty-four
+point nine to seventy-three point three
+
+00:22:38.644 --> 00:22:39.644
+percent.
+
+00:22:39.644 --> 00:22:44.080
+The strongest result is a synthetic bird
+dataset where two classes differ in one
+
+00:22:44.080 --> 00:22:45.130
+part, foot shape.
+
+00:22:45.130 --> 00:22:46.732
+Across twelve class pairs,
+
+00:22:46.732 --> 00:22:51.847
+a standard autoencoder learned the relevant
+concept in none of a hundred and twenty
+
+00:22:51.847 --> 00:22:54.805
+configurations, ClearCut
+in a hundred and three.
+
+00:22:54.805 --> 00:22:56.248
+In captioning steering,
+
+00:22:56.248 --> 00:23:01.332
+deleting a hundred and twenty-eight features
+gave eighty-four point three percent
+
+00:23:01.332 --> 00:23:05.980
+target deletion against eighty-three
+point one for the standard autoencoder,
+
+00:23:05.980 --> 00:23:06.980
+a modest gain.
+
+00:23:07.630 --> 00:23:09.606
+The limits: vision models only,
+
+00:23:09.606 --> 00:23:14.259
+with the largest language component a
+small half-billion-parameter model,
+
+00:23:14.259 --> 00:23:19.230
+small dictionaries, and a method that
+needs the downstream decision specified.
+
+00:23:19.880 --> 00:23:21.129
+The governance read.
+
+00:23:21.129 --> 00:23:22.129
+For auditing,
+
+00:23:22.129 --> 00:23:26.374
+a compact dictionary that surfaces the
+concept driving a decision is cheaper to
+
+00:23:26.374 --> 00:23:27.374
+inspect.
+
+00:23:27.374 --> 00:23:30.122
+But it will not find
+unanticipated concerns,
+
+00:23:30.122 --> 00:23:34.494
+and a missing feature may reflect
+the chosen decision and probing set,
+
+00:23:34.494 --> 00:23:36.180
+not absence from the model.
+
+00:23:42.000 --> 00:23:46.786
+FlashPruner and LoFT speed up vision-language
+models at both stages of inference.
+
+00:23:46.786 --> 00:23:51.748
+FlashPruner is a small learned module that
+picks which vision tokens to keep without
+
+00:23:51.748 --> 00:23:55.175
+reading an attention map, so
+it works with FlashAttention.
+
+00:23:55.175 --> 00:24:00.452
+LoFT trains the first quarter of the
+language model's layers as a draft model for
+
+00:24:00.452 --> 00:24:04.100
+self-speculative decoding,
+using on-policy distillation.
+
+00:24:04.750 --> 00:24:06.577
+On Qwen two point five V L,
+
+00:24:06.577 --> 00:24:10.569
+seven billion with ten percent
+of vision tokens on MVBench,
+
+00:24:10.569 --> 00:24:14.156
+time to first token falls
+one point five three times,
+
+00:24:14.156 --> 00:24:19.704
+and decoding speed rises from fifty-nine
+point five to a hundred and sixteen point
+
+00:24:19.704 --> 00:24:25.050
+seven tokens a second, about one point
+nine six times, on one RTX fifty ninety.
+
+00:24:25.050 --> 00:24:29.190
+Accuracy is ninety-six point four
+percent of full-token on video,
+
+00:24:29.190 --> 00:24:34.285
+and on images with five percent of tokens
+it keeps eighty-two point two percent.
+
+00:24:34.285 --> 00:24:35.559
+OCR suffers badly:
+
+00:24:35.559 --> 00:24:40.654
+OCR Bench falls from eighty-three point
+eight to forty-five point three at ten
+
+00:24:40.654 --> 00:24:41.800
+percent of tokens.
+
+00:24:41.800 --> 00:24:44.835
+Results come from one
+GPU and no error bars,
+
+00:24:44.835 --> 00:24:49.250
+and the acceptance-rate theorem
+rests on unverified assumptions.
+
+00:24:49.900 --> 00:24:51.085
+The governance read.
+
+00:24:51.085 --> 00:24:55.883
+Gains of one point five to two times lower
+the cost of serving capable multimodal
+
+00:24:55.883 --> 00:24:59.437
+models, and they bear on
+compute-based deployment estimates.
+
+00:24:59.437 --> 00:25:04.235
+Thresholds based on training compute miss
+this kind of inference-side efficiency,
+
+00:25:04.235 --> 00:25:05.775
+though this one is modest.
+
+00:25:11.595 --> 00:25:16.029
+This paper offers a conceptual framework
+for A I in scientific research.
+
+00:25:16.029 --> 00:25:20.771
+It splits the lifecycle into pre-paper,
+corpus-centric and post-paper stages,
+
+00:25:20.771 --> 00:25:25.021
+crosses those with three collaboration
+models in which A I is a tool,
+
+00:25:25.021 --> 00:25:29.578
+an assistant or a participant, and adds
+an account of effects on critical,
+
+00:25:29.578 --> 00:25:31.795
+creative and computational thinking.
+
+00:25:32.445 --> 00:25:33.729
+The evidence is thin.
+
+00:25:33.729 --> 00:25:38.009
+AlphaFold is mapped onto the stages
+after the fact, which cannot fail.
+
+00:25:38.009 --> 00:25:42.756
+The one experiment compares the authors'
+own Paper to Presentation system with three
+
+00:25:42.756 --> 00:25:43.756
+baselines,
+
+00:25:43.756 --> 00:25:48.769
+scoring four point five out of five on a
+vision-language-model judge against three
+
+00:25:48.769 --> 00:25:50.420
+point one for GPT four o.
+
+00:25:50.420 --> 00:25:54.920
+There is no sample size, human
+study or statistical test.
+
+00:25:55.570 --> 00:25:59.563
+The most useful parts are proposed
+proxies for over-reliance,
+
+00:25:59.563 --> 00:26:03.752
+such as how often a researcher
+rejects or edits A I suggestions,
+
+00:26:03.752 --> 00:26:07.745
+with a rate near zero read as
+lost vigilance. None is tested.
+
+00:26:07.745 --> 00:26:12.664
+The ethics section lists disclosure
+statements and human review without evidence
+
+00:26:12.664 --> 00:26:13.664
+they work,
+
+00:26:13.664 --> 00:26:18.320
+and says little on autonomous research
+agents beyond keeping humans as validators.
+
+00:26:18.970 --> 00:26:23.292
+The governance read: the autonomy
+ladder is a usable vocabulary,
+
+00:26:23.292 --> 00:26:28.020
+but the framework is taxonomic and
+largely unfalsifiable as presented.
+
+00:26:33.840 --> 00:26:34.840
+The final paper,
+
+00:26:34.840 --> 00:26:40.041
+a review of supervised machine learning in
+systems neuroscience by Glaser, Benjamin,
+
+00:26:40.041 --> 00:26:44.381
+Farhoodi and Kording, is an older
+review and not about A I governance.
+
+00:26:44.381 --> 00:26:48.163
+It argues M L plays four roles:
+solving engineering problems,
+
+00:26:48.163 --> 00:26:52.008
+identifying predictive variables,
+benchmarking simpler models,
+
+00:26:52.008 --> 00:26:54.240
+and serving as a model of the brain.
+
+00:26:54.890 --> 00:26:57.219
+The benchmarking argument carries over.
+
+00:26:57.219 --> 00:27:01.877
+A hypothesis-driven model should at least
+match flexible M L on the same task,
+
+00:27:01.877 --> 00:27:06.295
+and comparing only against earlier weak
+baselines hides missing structure.
+
+00:27:06.295 --> 00:27:09.818
+They also stress that high
+predictability is not causality,
+
+00:27:09.818 --> 00:27:14.715
+and that matching performance is necessary
+for a model's validity, not sufficient.
+
+00:27:15.365 --> 00:27:19.700
+The governance read: those two cautions
+apply to evaluation generally,
+
+00:27:19.700 --> 00:27:22.921
+and to explaining model
+behaviour from correlations.
+
+00:27:22.921 --> 00:27:28.062
+And the point that similar results can
+derive from different processes is a warning
+
+00:27:28.062 --> 00:27:32.769
+against inferring shared mechanisms or
+safety properties in A I systems from
+
+00:27:32.769 --> 00:27:34.565
+behavioural similarity alone.
+
+00:27:36.215 --> 00:27:38.815
+Thank you for listening. Goodbye.

@@ -1,0 +1,49 @@
+{
+  "version": "1.2.0",
+  "chapters": [
+    {
+      "startTime": 0,
+      "title": "Introduction"
+    },
+    {
+      "startTime": 48.915,
+      "title": "Coding agents versus purpose-built agents"
+    },
+    {
+      "startTime": 511.81,
+      "title": "Citations in AI fact-checking"
+    },
+    {
+      "startTime": 702.98,
+      "title": "AI psychosis as a cultural syndrome"
+    },
+    {
+      "startTime": 875.725,
+      "title": "Hidden instructions in the scene"
+    },
+    {
+      "startTime": 1044.619,
+      "title": "Protecting hidden system prompts"
+    },
+    {
+      "startTime": 1166.915,
+      "title": "Value-Flow DPO"
+    },
+    {
+      "startTime": 1314.435,
+      "title": "Cleaning sparse autoencoders"
+    },
+    {
+      "startTime": 1416.83,
+      "title": "Pruning vision tokens"
+    },
+    {
+      "startTime": 1506.425,
+      "title": "A framework for AI in research"
+    },
+    {
+      "startTime": 1588.669,
+      "title": "Supervised learning in neuroscience"
+    }
+  ]
+}

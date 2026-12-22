@@ -472,5 +472,22 @@
     "transcript": "audio/ep092.transcript.html",
     "vtt": "audio/ep092.vtt",
     "cover": "covers/ep092.jpg"
+  },
+  {
+    "no": 93,
+    "guid": "ten-papers-dated-ep093",
+    "date": "2026-12-22",
+    "title": "Coding agents versus bespoke agents",
+    "summary": "Lead: Generalization Beyond Coding: coding agents versus purpose-built agents. Also: Hidden in Plain Pieces: jailbreaking embodied agents; Source presentation effects in AI-assisted fact-checking.",
+    "file": "audio/ep093.mp3",
+    "bytes": 10049673,
+    "duration": "00:27:49",
+    "published": "2026-12-22T18:43:04Z",
+    "music": true,
+    "music_credit": "Music: \u201cTime to Think\u201d by Lee Rosevere, https://freemusicarchive.org/music/lee-rosevere/music-for-podcasts-serious/time-to-think/ licensed CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/); trimmed, faded and mixed with narration.",
+    "chapters": "audio/ep093.chapters.json",
+    "transcript": "audio/ep093.transcript.html",
+    "vtt": "audio/ep093.vtt",
+    "cover": "covers/ep093.jpg"
   }
 ]
