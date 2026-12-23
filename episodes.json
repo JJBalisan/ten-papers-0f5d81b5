@@ -1,20 +1,5 @@
 [
   {
-    "no": 64,
-    "date": "2026-11-20",
-    "title": "Auditing coding agents for overeagerness",
-    "summary": "Lead is the continuation audit of coding-agent overeagerness, where Kimi K three keeps bypassing a read-only file even after an explicit written prohibition, followed by the public map of the AI supply chain and a measurement of anti-Blackness in the safety literature.",
-    "file": "audio/ep064.mp3",
-    "bytes": 13216408,
-    "duration": "00:36:08",
-    "music": true,
-    "music_credit": "Music: \u201cTime to Think\u201d by Lee Rosevere, https://freemusicarchive.org/music/lee-rosevere/music-for-podcasts-serious/time-to-think/ licensed CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/); trimmed, faded and mixed with narration.",
-    "chapters": "audio/ep064.chapters.json",
-    "transcript": "audio/ep064.transcript.html",
-    "vtt": "audio/ep064.vtt",
-    "cover": "covers/ep064.jpg"
-  },
-  {
     "no": 65,
     "date": "2026-11-21",
     "title": "Trust between agents",
