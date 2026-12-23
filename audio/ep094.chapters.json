@@ -1,0 +1,49 @@
+{
+  "version": "1.2.0",
+  "chapters": [
+    {
+      "startTime": 0,
+      "title": "Introduction"
+    },
+    {
+      "startTime": 58.19,
+      "title": "Suppressed, not removed"
+    },
+    {
+      "startTime": 585.635,
+      "title": "Closing the AI trust gap"
+    },
+    {
+      "startTime": 779.605,
+      "title": "AI-written academic texts"
+    },
+    {
+      "startTime": 941.675,
+      "title": "Chain of thought faithfulness"
+    },
+    {
+      "startTime": 1166.945,
+      "title": "Interpretable policies from preferences"
+    },
+    {
+      "startTime": 1331.514,
+      "title": "Governing an AI-built evaluation"
+    },
+    {
+      "startTime": 1523.01,
+      "title": "Concept explanations for audio"
+    },
+    {
+      "startTime": 1684.58,
+      "title": "Edge token offloading"
+    },
+    {
+      "startTime": 1821.3,
+      "title": "Reinforcement learning around frozen models"
+    },
+    {
+      "startTime": 1979.52,
+      "title": "Beating the bookies"
+    }
+  ]
+}

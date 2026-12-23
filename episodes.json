@@ -474,5 +474,22 @@
     "transcript": "audio/ep093.transcript.html",
     "vtt": "audio/ep093.vtt",
     "cover": "covers/ep093.jpg"
+  },
+  {
+    "no": 94,
+    "guid": "ten-papers-dated-ep094",
+    "date": "2026-12-23",
+    "title": "Suppressed, not removed",
+    "summary": "Lead: Suppressed, Not Removed: clean mentions of a trigger raise the poisoning threshold but leave the backdoor hidden. Also: CRISP: validity criteria for intervention-based chain-of-thought faithfulness; Closing the AI Trust Gap: an end-to-end framework for human-centred evaluation and assurance.",
+    "file": "audio/ep094.mp3",
+    "bytes": 12847854,
+    "duration": "00:35:35",
+    "published": "2026-12-23T07:27:30Z",
+    "music": true,
+    "music_credit": "Music: \u201cTime to Think\u201d by Lee Rosevere, https://freemusicarchive.org/music/lee-rosevere/music-for-podcasts-serious/time-to-think/ licensed CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/); trimmed, faded and mixed with narration.",
+    "chapters": "audio/ep094.chapters.json",
+    "transcript": "audio/ep094.transcript.html",
+    "vtt": "audio/ep094.vtt",
+    "cover": "covers/ep094.jpg"
   }
 ]
