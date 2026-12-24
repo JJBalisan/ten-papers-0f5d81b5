@@ -1,20 +1,5 @@
 [
   {
-    "no": 65,
-    "date": "2026-11-21",
-    "title": "Trust between agents",
-    "summary": "Lead: Agent Trust Infrastructure. Also: Safe Personal RSI; Pipette.",
-    "file": "audio/ep065.mp3",
-    "bytes": 12101069,
-    "duration": "00:33:02",
-    "music": true,
-    "music_credit": "Music: \u201cTime to Think\u201d by Lee Rosevere, https://freemusicarchive.org/music/lee-rosevere/music-for-podcasts-serious/time-to-think/ licensed CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/); trimmed, faded and mixed with narration.",
-    "chapters": "audio/ep065.chapters.json",
-    "transcript": "audio/ep065.transcript.html",
-    "vtt": "audio/ep065.vtt",
-    "cover": "covers/ep065.jpg"
-  },
-  {
     "no": 66,
     "date": "2026-11-22",
     "title": "Replaying agent incidents",
