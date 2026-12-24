@@ -476,5 +476,22 @@
     "transcript": "audio/ep094.transcript.html",
     "vtt": "audio/ep094.vtt",
     "cover": "covers/ep094.jpg"
+  },
+  {
+    "no": 95,
+    "guid": "ten-papers-dated-ep095",
+    "date": "2026-12-24",
+    "title": "Forged reasoning jailbreaks",
+    "summary": "Lead: AdvCoT: Jailbreaking LLMs through Reasoning Trajectory Hijacking. Also: An Ethical Standard for AI-led Interviews; LOKI: Debate Network Safety via Local Kernels.",
+    "file": "audio/ep095.mp3",
+    "bytes": 10959088,
+    "duration": "00:30:21",
+    "published": "2026-12-24T07:20:45Z",
+    "music": true,
+    "music_credit": "Music: \u201cTime to Think\u201d by Lee Rosevere, https://freemusicarchive.org/music/lee-rosevere/music-for-podcasts-serious/time-to-think/ licensed CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/); trimmed, faded and mixed with narration.",
+    "chapters": "audio/ep095.chapters.json",
+    "transcript": "audio/ep095.transcript.html",
+    "vtt": "audio/ep095.vtt",
+    "cover": "covers/ep095.jpg"
   }
 ]

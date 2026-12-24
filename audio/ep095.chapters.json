@@ -1,0 +1,49 @@
+{
+  "version": "1.2.0",
+  "chapters": [
+    {
+      "startTime": 0,
+      "title": "Introduction"
+    },
+    {
+      "startTime": 48.44,
+      "title": "Forged reasoning jailbreak"
+    },
+    {
+      "startTime": 584.06,
+      "title": "Ethics of AI-led interviews"
+    },
+    {
+      "startTime": 771.455,
+      "title": "Debate network contagion"
+    },
+    {
+      "startTime": 935.4,
+      "title": "Instructions and guardrails"
+    },
+    {
+      "startTime": 1071.67,
+      "title": "Reward degeneration in DPO"
+    },
+    {
+      "startTime": 1220.39,
+      "title": "Long-horizon emotional support"
+    },
+    {
+      "startTime": 1350.585,
+      "title": "Sparse autoencoder monosemanticity"
+    },
+    {
+      "startTime": 1468.155,
+      "title": "Activation-driven pruning"
+    },
+    {
+      "startTime": 1574.4,
+      "title": "Judging thinking patterns"
+    },
+    {
+      "startTime": 1710.395,
+      "title": "Quantification horizon theory"
+    }
+  ]
+}
