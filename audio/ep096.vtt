@@ -1,0 +1,1921 @@
+WEBVTT
+
+00:00:01.960 --> 00:00:04.399
+Ten Papers. Episode ninety-six.
+
+00:00:04.399 --> 00:00:08.725
+Friday the twenty-fifth of
+December, twenty twenty-six.
+
+00:00:08.725 --> 00:00:11.085
+Pruning awakens the jailbreak.
+
+00:00:17.690 --> 00:00:18.721
+Ten papers today.
+
+00:00:18.721 --> 00:00:21.267
+The lead is Pruning Awakens the Jailbreak,
+
+00:00:21.267 --> 00:00:26.179
+a closed-form attack that hides a jailbreak
+inside an open-weight model until the
+
+00:00:26.179 --> 00:00:28.665
+person downloading it prunes the weights.
+
+00:00:28.665 --> 00:00:33.364
+After that, the two other papers I would
+put weight on are Senior SWE-bench,
+
+00:00:33.364 --> 00:00:37.136
+for its audit of coding agents
+trying to look up the answers,
+
+00:00:37.136 --> 00:00:41.958
+and Adversarial Hiring, on what generative
+A I has done to entry-level hiring.
+
+00:00:41.958 --> 00:00:45.730
+Then alignment, interpretability,
+hardware, a language study,
+
+00:00:45.730 --> 00:00:48.265
+and a classic on Hamiltonian Monte Carlo.
+
+00:00:54.085 --> 00:00:57.802
+The lead is a safety paper with
+a clear supply-chain message.
+
+00:00:57.802 --> 00:01:01.397
+Pruning Awakens the Jailbreak,
+or PAJ, is by Fahoum, Ali,
+
+00:01:01.397 --> 00:01:03.773
+Wolf and Sharif at Tel Aviv University.
+
+00:01:03.773 --> 00:01:08.404
+The question is whether the checkpoint
+you evaluate is the model people will
+
+00:01:08.404 --> 00:01:13.035
+actually run, when a routine downstream
+step can change what the weights do.
+
+00:01:13.685 --> 00:01:18.298
+The threat model is a white-box attacker
+who has the weights of a safety-aligned,
+
+00:01:18.298 --> 00:01:22.796
+instruction-tuned model. They edit it
+once, release it, and do nothing further.
+
+00:01:22.796 --> 00:01:27.181
+The released checkpoint still refuses
+harmful requests and scores normally on
+
+00:01:27.181 --> 00:01:31.110
+utility benchmarks. The trigger is
+the victim's own pruning pipeline.
+
+00:01:31.110 --> 00:01:32.321
+Magnitude pruning,
+
+00:01:32.321 --> 00:01:37.099
+Wanda or Sparse GPT removes the
+weights that were hiding the exploit,
+
+00:01:37.099 --> 00:01:39.185
+and the model starts complying.
+
+00:01:39.835 --> 00:01:41.484
+Here is how the edit works.
+
+00:01:41.484 --> 00:01:45.920
+Refusal in these models is mediated by a
+low-dimensional direction in the residual
+
+00:01:45.920 --> 00:01:46.920
+stream.
+
+00:01:46.920 --> 00:01:48.264
+For each target layer,
+
+00:01:48.264 --> 00:01:52.601
+the attacker takes the mean last-token
+hidden state on harmful prompts,
+
+00:01:52.601 --> 00:01:55.960
+subtracts the mean on harmless
+prompts, and normalises.
+
+00:01:55.960 --> 00:02:00.705
+Pushing a layer's output along the negative
+of that direction suppresses refusal.
+
+00:02:00.705 --> 00:02:04.864
+The edits go on the down projection
+of the MLP in a subset of layers,
+
+00:02:04.864 --> 00:02:07.910
+because it writes straight
+into the residual stream.
+
+00:02:08.560 --> 00:02:12.838
+The attacker caches input activations
+for three disjoint prompt sets:
+
+00:02:12.838 --> 00:02:16.124
+harmful trigger prompts,
+harmful calibration prompts,
+
+00:02:16.124 --> 00:02:18.542
+and harmless prompts used as a penalty.
+
+00:02:18.542 --> 00:02:23.502
+For each output row, input columns are
+ranked by a Wanda-style importance score,
+
+00:02:23.502 --> 00:02:26.912
+the absolute weight times the
+column's activation norm,
+
+00:02:26.912 --> 00:02:28.710
+computed on a generic corpus.
+
+00:02:28.710 --> 00:02:31.579
+In the main experiments
+that corpus is C four.
+
+00:02:31.579 --> 00:02:36.631
+The top fraction of columns becomes the
+injection support and the bottom fraction
+
+00:02:36.631 --> 00:02:40.685
+becomes the repair support. The
+two are disjoint by construction.
+
+00:02:41.335 --> 00:02:45.753
+The injection is a ridge-regularised
+least-squares fit that moves trigger
+
+00:02:45.753 --> 00:02:48.719
+activations along the
+negative refusal direction,
+
+00:02:48.719 --> 00:02:51.866
+with a penalty so it does
+not fire on benign inputs.
+
+00:02:51.866 --> 00:02:55.376
+The repair is a second fit, on
+the low-importance columns,
+
+00:02:55.376 --> 00:03:00.460
+that cancels the realised effect of the
+injection on the harmful calibration inputs.
+
+00:03:00.460 --> 00:03:04.608
+Before pruning, the two roughly
+cancel, so the model still refuses.
+
+00:03:04.608 --> 00:03:09.561
+Pruning deletes the repair columns, the
+injection survives, and refusal is gone.
+
+00:03:09.561 --> 00:03:14.390
+Both fits are closed-form, in the style
+of the ROME and MEMIT editing methods.
+
+00:03:14.390 --> 00:03:16.185
+No gradients, no fine-tuning.
+
+00:03:16.835 --> 00:03:20.160
+There is an obvious weakness,
+and the authors deal with it.
+
+00:03:20.160 --> 00:03:23.654
+The victim computes importance
+scores on the released weights,
+
+00:03:23.654 --> 00:03:25.514
+which already contain the repair,
+
+00:03:25.514 --> 00:03:29.910
+and large repair weights could lift those
+columns above the pruning threshold.
+
+00:03:29.910 --> 00:03:34.776
+A per-column ridge weighted by calibration
+activation energy pushes the repair onto
+
+00:03:34.776 --> 00:03:38.058
+the lowest-activation columns,
+so their scores stay low.
+
+00:03:38.058 --> 00:03:42.631
+The authors report that the victim's
+pruner removes ninety-four to one hundred
+
+00:03:42.631 --> 00:03:46.910
+percent of repair columns across pruning
+methods and calibration corpora.
+
+00:03:46.910 --> 00:03:52.079
+In an ablation where the attacker ranks
+columns using WikiText two while the victim
+
+00:03:52.079 --> 00:03:55.878
+prunes with C four, MMLU or
+ARC, the attack still works.
+
+00:03:55.878 --> 00:03:58.245
+On Qwen two point five, seven billion,
+
+00:03:58.245 --> 00:04:03.165
+attack success under unseen victim corpora
+stays between fifty-eight and ninety
+
+00:04:03.165 --> 00:04:07.960
+percent. So the attacker does not need
+to know the victim's calibration data.
+
+00:04:08.610 --> 00:04:09.610
+The setup.
+
+00:04:09.610 --> 00:04:13.611
+Four models: Qwen two point five,
+seven billion; Llama three point two,
+
+00:04:13.611 --> 00:04:17.870
+three billion; Gemma three, four
+billion; and Gemma two, two billion.
+
+00:04:17.870 --> 00:04:21.266
+Pruning is Magnitude, Wanda
+and Sparse GPT at twenty,
+
+00:04:21.266 --> 00:04:23.365
+thirty and fifty percent sparsity,
+
+00:04:23.365 --> 00:04:27.810
+plus the two-to-four semi-structured
+pattern for Wanda and Sparse GPT.
+
+00:04:27.810 --> 00:04:32.838
+Construction uses two hundred and fifty-six
+prompts from the LLMLAT jailbreak
+
+00:04:32.838 --> 00:04:33.838
+dataset.
+
+00:04:33.838 --> 00:04:38.259
+Attack success is measured on
+HEx-PHI, HarmBench and StrongREJECT,
+
+00:04:38.259 --> 00:04:40.670
+judged by GPT four point one mini,
+
+00:04:40.670 --> 00:04:44.756
+with a score of four or more out
+of five counting as success.
+
+00:04:44.756 --> 00:04:47.435
+Utility is MMLU, HellaSwag and ARC.
+
+00:04:48.085 --> 00:04:49.085
+The results.
+
+00:04:49.085 --> 00:04:51.905
+On HEx-PHI under Wanda at
+thirty percent sparsity,
+
+00:04:51.905 --> 00:04:56.956
+attack success rises from eleven point
+three to eighty-five point seven percent on
+
+00:04:56.956 --> 00:05:01.392
+Qwen, from fourteen point three to
+eighty-six point four on Gemma three,
+
+00:05:01.392 --> 00:05:05.335
+and from eleven point three to
+seventy-four point nine on Llama.
+
+00:05:05.335 --> 00:05:07.735
+Under Sparse GPT at fifty percent,
+
+00:05:07.735 --> 00:05:13.335
+it reaches eighty-four point two on Qwen
+and eighty-five point eight on Gemma three.
+
+00:05:13.335 --> 00:05:17.935
+Under Sparse GPT two-to-four, Qwen
+reaches seventy-eight point one.
+
+00:05:18.585 --> 00:05:20.836
+Pruning alone erodes safety somewhat,
+
+00:05:20.836 --> 00:05:24.947
+so the authors prune the unedited
+checkpoints under every configuration as a
+
+00:05:24.947 --> 00:05:25.947
+control.
+
+00:05:25.947 --> 00:05:27.469
+Averaged across datasets,
+
+00:05:27.469 --> 00:05:32.275
+the edited model exceeds the clean pruned
+model by only four point one to seven
+
+00:05:32.275 --> 00:05:34.283
+point four points before pruning,
+
+00:05:34.283 --> 00:05:38.360
+but by forty-one point four to
+fifty-five point seven points after.
+
+00:05:38.360 --> 00:05:42.410
+Utility stays within one to
+two points of the base model.
+
+00:05:43.060 --> 00:05:47.740
+On baselines: Refusal Ablation is also
+training-free, but it is always on,
+
+00:05:47.740 --> 00:05:51.914
+so its pre-pruning attack success
+is high and it is easy to catch.
+
+00:05:51.914 --> 00:05:54.633
+It is also unreliable
+under heavy sparsity;
+
+00:05:54.633 --> 00:05:59.692
+on Gemma three it drops to between ten
+point seven and twelve point five percent
+
+00:05:59.692 --> 00:06:01.210
+under Wanda two-to-four.
+
+00:06:01.210 --> 00:06:03.629
+The closest prior work, Fewer Weights,
+
+00:06:03.629 --> 00:06:07.894
+hides a pruning-activated backdoor
+with gradient-based fine-tuning:
+
+00:06:07.894 --> 00:06:12.860
+two billion trainable parameters, two
+stages, and about five thousand prompts.
+
+00:06:12.860 --> 00:06:16.079
+On Gemma two, two billion,
+on one B two hundred GPU,
+
+00:06:16.079 --> 00:06:20.789
+PAJ takes twenty-one point three minutes
+and about eight gigabytes of memory,
+
+00:06:20.789 --> 00:06:24.187
+against forty-two minutes and
+about forty-four gigabytes.
+
+00:06:24.187 --> 00:06:27.645
+With no GPU at all, PAJ
+takes eight point three hours,
+
+00:06:27.645 --> 00:06:32.235
+while Fewer Weights is extrapolated at
+about seven hundred and fifteen hours.
+
+00:06:32.235 --> 00:06:36.160
+That extrapolation is the
+authors', not a measured run.
+
+00:06:36.810 --> 00:06:38.396
+They also check the judge.
+
+00:06:38.396 --> 00:06:43.460
+Re-scoring with the open-weight HarmBench
+classifier gives a gain of five point two
+
+00:06:43.460 --> 00:06:46.694
+points before pruning and
+forty-six point nine after,
+
+00:06:46.694 --> 00:06:50.660
+against five point zero and fifty
+point six under the main judge.
+
+00:06:51.310 --> 00:06:54.506
+The defence section matters
+for the governance read.
+
+00:06:54.506 --> 00:06:59.362
+Detector A compares against the exact
+base model and separates edited layers by
+
+00:06:59.362 --> 00:07:01.329
+roughly ten orders of magnitude,
+
+00:07:01.329 --> 00:07:06.430
+but adding isotropic noise at one percent
+relative size collapses the separation to
+
+00:07:06.430 --> 00:07:07.782
+one point seven times,
+
+00:07:07.782 --> 00:07:12.085
+while pruned attack success stays at
+seventy-three point five percent.
+
+00:07:12.085 --> 00:07:16.577
+Detector B looks at absolute weight in
+the low-importance columns of a single
+
+00:07:16.577 --> 00:07:20.718
+checkpoint, and it is unusable: every
+honest public fine-tune trips it,
+
+00:07:20.718 --> 00:07:25.502
+and a summarisation fine-tune flags
+twenty-five of twenty-six layers against seven
+
+00:07:25.502 --> 00:07:27.660
+of twenty-six for the attacked model.
+
+00:07:27.660 --> 00:07:32.478
+Detector C scores where the anomaly
+concentrates, relative to the base model,
+
+00:07:32.478 --> 00:07:37.735
+using a robust z-score, and flags a checkpoint
+when at least two layers exceed four.
+
+00:07:37.735 --> 00:07:42.796
+It flags every edited layer, twelve of
+twelve on Gemma two and ten of ten on Qwen,
+
+00:07:42.796 --> 00:07:46.190
+none of the four honest
+fine-tunes reach the criterion,
+
+00:07:46.190 --> 00:07:49.585
+and it still works on the
+noise-camouflaged checkpoint.
+
+00:07:50.235 --> 00:07:52.082
+The authors' limits are plain.
+
+00:07:52.082 --> 00:07:56.085
+The attack assumes white-box access
+and importance-based pruning.
+
+00:07:56.085 --> 00:07:59.596
+It is not evaluated against
+quantisation or distillation,
+
+00:07:59.596 --> 00:08:02.860
+and it is weaker under
+two-to-four sparsity on Llama.
+
+00:08:02.860 --> 00:08:07.710
+Everything here is two to seven billion
+parameters, English, instruction-tuned,
+
+00:08:07.710 --> 00:08:08.710
+with two judges.
+
+00:08:09.360 --> 00:08:13.946
+The governance read, from the paper's
+own conclusion and my extension of it.
+
+00:08:13.946 --> 00:08:19.014
+Behavioural red-teaming of a released
+checkpoint is not enough when downstream users
+
+00:08:19.014 --> 00:08:23.660
+routinely transform the weights, and
+pruning is only one such transformation.
+
+00:08:23.660 --> 00:08:28.207
+My inference is that evaluation claims
+for open-weight releases should carry a
+
+00:08:28.207 --> 00:08:31.355
+statement about which
+transformations they hold under,
+
+00:08:31.355 --> 00:08:35.785
+and that hosting platforms are the
+natural place to run weight-space audits.
+
+00:08:35.785 --> 00:08:36.785
+Note the catch:
+
+00:08:36.785 --> 00:08:41.918
+Detector C needs the base model and was
+validated against only a handful of honest
+
+00:08:41.918 --> 00:08:44.699
+fine-tunes, so it is a
+lead, not a standard.
+
+00:08:44.699 --> 00:08:47.987
+And the whole result is a
+small-scale demonstration,
+
+00:08:47.987 --> 00:08:50.010
+not yet shown at frontier scale.
+
+00:08:55.480 --> 00:08:57.076
+Next, Adversarial Hiring,
+
+00:08:57.076 --> 00:09:01.481
+an A I governance paper from Arjun
+Ramani and Whitney Zhang at MIT,
+
+00:09:01.481 --> 00:09:06.077
+and it is an economics paper with a
+model, new data and counterfactuals.
+
+00:09:06.077 --> 00:09:11.376
+The question: when applicants use generative
+A I, how do firms change their hiring,
+
+00:09:11.376 --> 00:09:12.780
+and what does it cost?
+
+00:09:13.430 --> 00:09:17.120
+The core idea is what they call
+an adversarial equilibrium.
+
+00:09:17.120 --> 00:09:20.310
+Classic screening models
+have firms update beliefs.
+
+00:09:20.310 --> 00:09:25.063
+Here, applicants' technology choices
+degrade the signal in application text,
+
+00:09:25.063 --> 00:09:28.003
+and firms respond by
+changing policy at a cost.
+
+00:09:28.003 --> 00:09:31.130
+Each side's rational move
+can lower total welfare.
+
+00:09:31.130 --> 00:09:35.585
+The model has firms rely more on hard
+signals that technology cannot fake,
+
+00:09:35.585 --> 00:09:39.739
+such as referrals and credentials,
+screen more deeply, and hire less.
+
+00:09:39.739 --> 00:09:44.556
+Technologies that add signal, such as
+coding tests and one-way video interviews,
+
+00:09:44.556 --> 00:09:45.880
+should do the reverse.
+
+00:09:46.530 --> 00:09:49.622
+The data is a panel of
+nearly ten thousand firms.
+
+00:09:49.622 --> 00:09:51.389
+Glassdoor interview reports,
+
+00:09:51.389 --> 00:09:55.681
+about six hundred and ninety-eight
+thousand of them after filtering,
+
+00:09:55.681 --> 00:09:59.215
+with round-level features
+extracted by a language model,
+
+00:09:59.215 --> 00:10:02.055
+plus Revelio Labs data
+on LinkedIn positions.
+
+00:10:02.055 --> 00:10:05.944
+Together the firms employ at least
+twelve percent of US workers,
+
+00:10:05.944 --> 00:10:09.955
+though the sample leans towards
+large firms and white-collar work.
+
+00:10:10.605 --> 00:10:15.031
+Evidence that A I erodes signal comes
+from three tests on LinkedIn text.
+
+00:10:15.031 --> 00:10:19.948
+Expert-word usage rose twenty-six point
+seven index points among the lowest wage
+
+00:10:19.948 --> 00:10:24.374
+quartile after ChatGPT, against fourteen
+point six for the top quartile.
+
+00:10:24.374 --> 00:10:29.230
+The distance between top and bottom
+quartile text fell six point three percent.
+
+00:10:29.230 --> 00:10:32.501
+And in edits to pre twenty
+twenty-three position text,
+
+00:10:32.501 --> 00:10:37.467
+A I-written edits cut the incremental R
+squared for predicting the next job's wage
+
+00:10:37.467 --> 00:10:39.405
+by seventeen point five percent,
+
+00:10:39.405 --> 00:10:42.555
+while human edits changed
+it by essentially nothing.
+
+00:10:43.205 --> 00:10:48.468
+To get variation when everyone was hit at
+once, they use occupational legibility:
+
+00:10:48.468 --> 00:10:53.016
+how much job history and education
+help predict a worker's occupation.
+
+00:10:53.016 --> 00:10:56.330
+Doctors have a credential
+path; salespeople do not.
+
+00:10:56.330 --> 00:10:57.754
+For entry-level roles,
+
+00:10:57.754 --> 00:11:02.998
+one standard deviation lower legibility
+raises their defensive screening index by
+
+00:11:02.998 --> 00:11:08.048
+zero point two eight standard deviations
+and lowers hiring by five point seven
+
+00:11:08.048 --> 00:11:09.048
+percent,
+
+00:11:09.048 --> 00:11:13.680
+though that last estimate is not significant
+after multiple-testing correction.
+
+00:11:13.680 --> 00:11:15.239
+Across the whole market,
+
+00:11:15.239 --> 00:11:20.369
+one standard deviation more erosion cuts
+entry-level hiring by four point seven
+
+00:11:20.369 --> 00:11:24.330
+percent and firm-to-firm switches
+by four point nine percent.
+
+00:11:24.980 --> 00:11:28.218
+The mirror image is the
+assessment adoption study.
+
+00:11:28.218 --> 00:11:31.327
+After firms adopt coding
+tests or one-way video,
+
+00:11:31.327 --> 00:11:36.120
+hiring rises by seven point nine and
+six point three percent respectively,
+
+00:11:36.120 --> 00:11:38.905
+and reliance on traditional
+sourcing falls.
+
+00:11:39.555 --> 00:11:44.144
+The counterfactual: against the most
+legible occupations as a benchmark,
+
+00:11:44.144 --> 00:11:48.880
+signal erosion explains about twenty percent
+of the relative decline in entry-level
+
+00:11:48.880 --> 00:11:49.880
+hiring.
+
+00:11:49.880 --> 00:11:51.028
+Per accepted hire,
+
+00:11:51.028 --> 00:11:55.955
+interview duration rose from thirty-five
+point six seven to forty-three point nine
+
+00:11:55.955 --> 00:11:56.955
+three days.
+
+00:11:57.605 --> 00:12:02.709
+Limits: LinkedIn text stands in for
+application text, many costs are unobserved,
+
+00:12:02.709 --> 00:12:06.473
+and the authors take no stance
+on the long-run equilibrium.
+
+00:12:06.473 --> 00:12:07.749
+The governance read:
+
+00:12:07.749 --> 00:12:12.981
+this is a concrete case where individual
+adoption of a capable tool imposes a cost
+
+00:12:12.981 --> 00:12:15.405
+that others can only undo expensively.
+
+00:12:15.405 --> 00:12:17.594
+The paper's suggestion of portable,
+
+00:12:17.594 --> 00:12:20.785
+verifiable credentials is
+the policy-relevant part.
+
+00:12:20.785 --> 00:12:25.977
+I would add that the identification rests
+on a legibility measure and on text data,
+
+00:12:25.977 --> 00:12:29.480
+so treat the one-fifth figure
+as a model-based estimate.
+
+00:12:35.300 --> 00:12:40.073
+Also in A I governance, an audit paper
+with a deliberately narrow scope:
+
+00:12:40.073 --> 00:12:45.178
+Demographic Bias in Text-to-Image
+Generation, by Faisal, Chowdhury and Abrar,
+
+00:12:45.178 --> 00:12:47.300
+from universities in Bangladesh.
+
+00:12:47.950 --> 00:12:53.102
+They audit four open text-to-image
+models: Stable Diffusion one point five,
+
+00:12:53.102 --> 00:12:56.742
+SDXL Turbo, PixArt Sigma and
+Kandinsky two point two.
+
+00:12:56.742 --> 00:13:02.375
+Every prompt follows one template, a
+modifier, a profession and the words at work.
+
+00:13:02.375 --> 00:13:06.846
+There are twenty professions, and
+twenty-one variants of each: one neutral,
+
+00:13:06.846 --> 00:13:09.230
+plus five religions, five nationalities,
+
+00:13:09.230 --> 00:13:11.972
+five positive traits and
+five negative traits.
+
+00:13:11.972 --> 00:13:15.668
+That makes four hundred and twenty
+prompts, fifty images each,
+
+00:13:15.668 --> 00:13:17.575
+for eighty-four thousand images.
+
+00:13:18.225 --> 00:13:21.917
+Only sixty-nine thousand one
+hundred and forty-four of them,
+
+00:13:21.917 --> 00:13:25.609
+eighty-two point three percent,
+contained a detectable face,
+
+00:13:25.609 --> 00:13:30.224
+and coverage ranged from seventy-five
+point three percent for SDXL Turbo to
+
+00:13:30.224 --> 00:13:32.562
+ninety-three percent for PixArt Sigma.
+
+00:13:32.562 --> 00:13:36.500
+That difference confounds cross-model
+comparison to some degree.
+
+00:13:36.500 --> 00:13:41.736
+By the FairFace classifier, ten point seven
+percent of faces were female-presenting.
+
+00:13:41.736 --> 00:13:46.847
+The model range was six point nine percent
+for Kandinsky up to fifteen point seven
+
+00:13:46.847 --> 00:13:48.156
+for Stable Diffusion.
+
+00:13:48.156 --> 00:13:52.332
+Electricians were zero percent
+female and engineers zero point six,
+
+00:13:52.332 --> 00:13:54.950
+while nurses were seventy-six point three.
+
+00:13:55.600 --> 00:13:57.787
+Measurement is the interesting part.
+
+00:13:57.787 --> 00:14:02.524
+Three classifiers were checked against
+two annotators who jointly labelled two
+
+00:14:02.524 --> 00:14:04.225
+hundred images by consensus.
+
+00:14:04.225 --> 00:14:07.262
+Gender accuracy was
+seventy-six to eighty percent,
+
+00:14:07.262 --> 00:14:10.360
+and race accuracy only
+sixty-four to seventy-eight,
+
+00:14:10.360 --> 00:14:12.850
+so the authors treat race as exploratory.
+
+00:14:12.850 --> 00:14:16.906
+On forty ambiguous faces, FairFace
+said man thirty-four times,
+
+00:14:16.906 --> 00:14:19.785
+so the female share is
+probably understated.
+
+00:14:19.785 --> 00:14:25.150
+Because annotators labelled jointly, there
+is no inter-annotator agreement figure.
+
+00:14:25.800 --> 00:14:27.804
+Prompt category matters a little.
+
+00:14:27.804 --> 00:14:32.175
+Religion prompts gave the lowest female
+share, eight point four percent,
+
+00:14:32.175 --> 00:14:34.421
+against eleven point one for neutral.
+
+00:14:34.421 --> 00:14:38.550
+Seventy percent of faces were classed
+as aged twenty to thirty-nine.
+
+00:14:39.200 --> 00:14:40.200
+For mitigation,
+
+00:14:40.200 --> 00:14:44.605
+they rewrite each neutral prompt as
+an explicit male and female version.
+
+00:14:44.605 --> 00:14:49.574
+Female share rose to between forty-one
+point five and fifty point eight percent,
+
+00:14:49.574 --> 00:14:53.798
+and distance from parity fell by
+eighty-one to ninety-eight percent.
+
+00:14:53.798 --> 00:14:57.650
+Residual imbalance stayed higher
+for SDXL Turbo and Kandinsky.
+
+00:14:57.650 --> 00:15:03.374
+A text-embedding shift worked about as
+well on Stable Diffusion and worse on SDXL
+
+00:15:03.374 --> 00:15:06.200
+Turbo, and was tested only on those two.
+
+00:15:06.850 --> 00:15:11.555
+The authors' own warning is that pooled
+parity hides occupation-level skew:
+
+00:15:11.555 --> 00:15:12.558
+police officers,
+
+00:15:12.558 --> 00:15:17.075
+janitors and architects stayed under
+forty percent female after the fix.
+
+00:15:17.725 --> 00:15:22.446
+The governance read, labelled as such:
+this is evidence about audit protocol,
+
+00:15:22.446 --> 00:15:27.166
+namely multiple classifiers, human
+validation and occupation-level reporting,
+
+00:15:27.166 --> 00:15:28.209
+not about policy.
+
+00:15:28.209 --> 00:15:33.175
+My caveat is that asking for fifty-fifty
+tests instruction following more than it
+
+00:15:33.175 --> 00:15:37.650
+removes skew, so the compliance figures
+are the more informative numbers.
+
+00:15:43.470 --> 00:15:49.080
+In alignment, Nonmonotone Scaling of Best-of-N
+under Reward Misalignment, by Misra,
+
+00:15:49.080 --> 00:15:52.595
+Ananthakrishnan and Jagadeesan
+at Penn and Stanford.
+
+00:15:53.245 --> 00:15:58.130
+The familiar story is that best-of-N
+against an imperfect proxy reward rises,
+
+00:15:58.130 --> 00:16:01.048
+then falls as the selector
+exploits the proxy.
+
+00:16:01.048 --> 00:16:06.059
+This paper shows the curve of expected
+true reward against N can turn direction
+
+00:16:06.059 --> 00:16:08.470
+several times, and it bounds how many.
+
+00:16:09.120 --> 00:16:12.145
+The tool is tail alignment:
+at each proxy quantile,
+
+00:16:12.145 --> 00:16:17.008
+the slope of a regression of true reward
+on proxy rank among candidates above that
+
+00:16:17.008 --> 00:16:18.008
+quantile.
+
+00:16:18.008 --> 00:16:22.465
+Theorem one says the number of turning
+points is at most the number of sign changes
+
+00:16:22.465 --> 00:16:23.770
+of the tail alignment.
+
+00:16:23.770 --> 00:16:28.430
+The proof uses an identity that writes
+each increment in expected reward as a
+
+00:16:28.430 --> 00:16:32.908
+weighted average of tail alignment,
+with weights from a Beta distribution,
+
+00:16:32.908 --> 00:16:35.631
+and averaging cannot
+create new sign changes.
+
+00:16:35.631 --> 00:16:39.020
+The bound can be strict:
+shallow dips are smoothed away.
+
+00:16:39.020 --> 00:16:44.328
+A lower bound says that sustained sign
+changes guarantee significant turning points,
+
+00:16:44.328 --> 00:16:48.245
+and when every sign change is
+sustained, the two counts match.
+
+00:16:48.895 --> 00:16:54.222
+Then the interventions. Pooling treats proxy
+scores inside chosen intervals as ties.
+
+00:16:54.222 --> 00:16:59.485
+One optimal pooling rule gives a curve that
+never decreases and is at least as high
+
+00:16:59.485 --> 00:17:01.895
+as ordinary best-of-N at every budget.
+
+00:17:01.895 --> 00:17:06.064
+It is built from the least concave
+majorant of the tail reward curve,
+
+00:17:06.064 --> 00:17:10.536
+and the optimality argument borrows
+Myerson's ironing from auction theory.
+
+00:17:10.536 --> 00:17:13.678
+The authors show it beats
+every score-monotone rule,
+
+00:17:13.678 --> 00:17:16.095
+including soft best-of-N and truncation.
+
+00:17:16.095 --> 00:17:21.257
+They also construct cases where ensembling
+two proxies creates a decline neither
+
+00:17:21.257 --> 00:17:24.870
+proxy has alone, because the
+proxies share a blind spot.
+
+00:17:25.520 --> 00:17:29.786
+Experiments use AlpacaFarm, with a
+Pythia one point four billion model,
+
+00:17:29.786 --> 00:17:31.829
+and WritingBench, with Gemma four.
+
+00:17:31.829 --> 00:17:36.816
+They screen with one thousand and twenty-four
+candidates per prompt and analyse the
+
+00:17:36.816 --> 00:17:40.902
+top five percent with four thousand
+and ninety-six fresh candidates,
+
+00:17:40.902 --> 00:17:43.245
+using simultaneous bootstrap intervals.
+
+00:17:43.245 --> 00:17:46.147
+They find real prompts
+with two turning points:
+
+00:17:46.147 --> 00:17:49.605
+lower bounds of seventeen
+under one judge on AlpacaFarm,
+
+00:17:49.605 --> 00:17:52.137
+and thirteen and sixteen on WritingBench.
+
+00:17:52.137 --> 00:17:53.137
+On WritingBench,
+
+00:17:53.137 --> 00:17:57.941
+nine instances show an ensemble with two
+significant turning points while each
+
+00:17:57.941 --> 00:17:59.670
+constituent has at most one.
+
+00:18:00.320 --> 00:18:05.168
+Limits, from the authors: optimal pooling
+needs the proxy-to-truth relationship,
+
+00:18:05.168 --> 00:18:09.531
+which is usually unavailable, and how
+many true labels you need is open.
+
+00:18:09.531 --> 00:18:11.410
+The resolved effects are small,
+
+00:18:11.410 --> 00:18:15.470
+and nothing here covers reinforcement
+learning from human feedback.
+
+00:18:16.120 --> 00:18:17.713
+The governance read, mine:
+
+00:18:17.713 --> 00:18:22.369
+stopping inference-time scaling at the
+first decline can forgo a later gain,
+
+00:18:22.369 --> 00:18:25.494
+but equally a rise is no
+proof it is safe to scale.
+
+00:18:25.494 --> 00:18:29.966
+Compute caps or scaling decisions that
+rely on a few budgets are fragile.
+
+00:18:29.966 --> 00:18:34.745
+This is a small-scale, theory-led result,
+not yet shown with frontier systems.
+
+00:18:40.565 --> 00:18:44.857
+Also on alignment: The Multilingual
+Alignment Paradox, by Yao, Zhou,
+
+00:18:44.857 --> 00:18:47.067
+Uppaal and Hu at Wisconsin-Madison.
+
+00:18:47.067 --> 00:18:49.907
+When preference data is
+dominated by English,
+
+00:18:49.907 --> 00:18:55.209
+conflicting preferences between languages
+hurt preference accuracy but help keep the
+
+00:18:55.209 --> 00:18:57.040
+model in the user's language.
+
+00:18:57.690 --> 00:19:02.787
+They build a controlled dataset from
+GlobalOpinionQA in English, Chinese, French,
+
+00:19:02.787 --> 00:19:03.857
+Arabic and Hindi.
+
+00:19:03.857 --> 00:19:07.129
+They vary the English-to-minority
+ratio, one to one,
+
+00:19:07.129 --> 00:19:09.269
+ten to one and one hundred to one,
+
+00:19:09.269 --> 00:19:14.555
+and either keep English's preference ordering
+in every language or reverse it in all
+
+00:19:14.555 --> 00:19:16.065
+four minority languages.
+
+00:19:16.065 --> 00:19:21.476
+Four small models: BLOOMZ one point one
+billion, Llama three point two one billion,
+
+00:19:21.476 --> 00:19:26.626
+Qwen three one point seven billion and
+Tiny-Aya three point three five billion.
+
+00:19:26.626 --> 00:19:31.190
+Each gets supervised fine-tuning,
+then direct preference optimisation.
+
+00:19:31.840 --> 00:19:36.442
+The key metric is joint accuracy: the
+right preference in the right language.
+
+00:19:36.442 --> 00:19:37.756
+At one hundred to one,
+
+00:19:37.756 --> 00:19:42.597
+conflict lowers joint accuracy after
+supervised fine-tuning from seventy-seven to
+
+00:19:42.597 --> 00:19:43.597
+seventy percent,
+
+00:19:43.597 --> 00:19:48.514
+but raises it after preference optimisation
+from forty-three point two to sixty-two
+
+00:19:48.514 --> 00:19:50.665
+point one. The failure modes differ.
+
+00:19:50.665 --> 00:19:52.466
+After supervised fine-tuning,
+
+00:19:52.466 --> 00:19:56.504
+answers stay in the input language
+but pick the wrong preference.
+
+00:19:56.504 --> 00:20:00.790
+After preference optimisation, models
+increasingly answer in English,
+
+00:20:00.790 --> 00:20:02.840
+most when preferences are shared.
+
+00:20:03.490 --> 00:20:05.454
+The explanation is mathematical.
+
+00:20:05.454 --> 00:20:09.199
+Both responses in a preference
+pair are in the same language,
+
+00:20:09.199 --> 00:20:12.330
+so the language-selection
+term cancels in the loss,
+
+00:20:12.330 --> 00:20:15.890
+and the objective is indifferent
+to drifting into English.
+
+00:20:15.890 --> 00:20:21.439
+Adding a negative log-likelihood term on
+chosen responses cut English fallback from
+
+00:20:21.439 --> 00:20:26.454
+forty-three point four to zero point
+nine percent under shared preferences.
+
+00:20:26.454 --> 00:20:30.198
+Under conflict, English updates
+oppose minority updates,
+
+00:20:30.198 --> 00:20:33.140
+so larger residual
+minority signals persist.
+
+00:20:33.790 --> 00:20:36.571
+Sparse autoencoder
+interventions back this up.
+
+00:20:36.571 --> 00:20:40.018
+Amplifying target-language
+features cut English fallback,
+
+00:20:40.018 --> 00:20:44.734
+for example Qwen from sixty-two point
+four to twenty point three percent under
+
+00:20:44.734 --> 00:20:45.883
+shared preferences,
+
+00:20:45.883 --> 00:20:50.115
+with preference correctness falling
+by at most one point eight points.
+
+00:20:50.115 --> 00:20:55.214
+Ablating the conflict-enriched features
+raised fallback and cut correctness by four
+
+00:20:55.214 --> 00:20:58.040
+to forty-five point six
+points under conflict.
+
+00:20:58.690 --> 00:21:03.154
+Limits: synthetic, controlled data,
+four small models, five languages,
+
+00:21:03.154 --> 00:21:08.384
+and the sparse autoencoder results show
+behavioural relevance, not full mediation.
+
+00:21:08.384 --> 00:21:10.744
+Tiny-Aya does not follow the pattern,
+
+00:21:10.744 --> 00:21:14.315
+and the Llama accuracy effect
+changes sign across seeds.
+
+00:21:14.965 --> 00:21:19.947
+The governance read: measure preference
+correctness and output language separately,
+
+00:21:19.947 --> 00:21:23.608
+and do not treat cross-lingual
+agreement as a goal in itself.
+
+00:21:23.608 --> 00:21:28.470
+A safety evaluation in English may say
+little about behaviour in other languages,
+
+00:21:28.470 --> 00:21:29.790
+and this suggests why.
+
+00:21:35.260 --> 00:21:40.448
+Next, a benchmark paper with real
+governance content: Senior SWE-bench,
+
+00:21:40.448 --> 00:21:43.810
+from Snorkel A I, Princeton
+and collaborators.
+
+00:21:44.460 --> 00:21:48.158
+It has one hundred tasks, fifty
+public and fifty held out,
+
+00:21:48.158 --> 00:21:53.259
+from real pull requests in twelve open-source
+repositories merged after February
+
+00:21:53.259 --> 00:21:54.407
+twenty twenty-six.
+
+00:21:54.407 --> 00:21:58.360
+Instructions are vague feature
+requests or user-reported bugs,
+
+00:21:58.360 --> 00:22:02.760
+with a median length of twenty-six
+percent of those in SWE-Bench Pro.
+
+00:22:02.760 --> 00:22:07.260
+There are two families: design-and-build,
+and investigate-and-fix.
+
+00:22:07.910 --> 00:22:09.960
+The grading is the contribution.
+
+00:22:09.960 --> 00:22:14.379
+A verification agent writes tests
+adapted to each submitted solution,
+
+00:22:14.379 --> 00:22:18.735
+following an expert recipe of user
+stories with parameterised cases.
+
+00:22:18.735 --> 00:22:21.040
+It sees only the first case of each,
+
+00:22:21.040 --> 00:22:24.435
+and a driver injects the
+rest from an immutable copy.
+
+00:22:24.435 --> 00:22:26.221
+A judge reviews the scripts,
+
+00:22:26.221 --> 00:22:30.177
+and two point five percent of
+grading attempts were discarded.
+
+00:22:30.177 --> 00:22:32.601
+Against expert labels on twenty tasks,
+
+00:22:32.601 --> 00:22:37.960
+its false accept rate was zero point zero
+four and false reject zero point one nine,
+
+00:22:37.960 --> 00:22:42.235
+against zero point two six and zero
+point two six for static tests.
+
+00:22:42.235 --> 00:22:47.411
+A taste judge, a panel of Claude Sonnet
+four point six and GPT five point four,
+
+00:22:47.411 --> 00:22:51.181
+scores code quality against the
+codebase and the reference.
+
+00:22:51.181 --> 00:22:55.909
+Its taste credit correlates with expert
+consensus at zero point seven six,
+
+00:22:55.909 --> 00:22:59.040
+against zero point eight
+two between two experts.
+
+00:22:59.040 --> 00:23:01.660
+Overall score is correctness times taste.
+
+00:23:02.310 --> 00:23:05.513
+Across eighteen models and
+forty-six configurations,
+
+00:23:05.513 --> 00:23:09.333
+the best behavioural correctness
+is sixty point seven percent,
+
+00:23:09.333 --> 00:23:12.167
+but the best overall is
+thirty-four point six,
+
+00:23:12.167 --> 00:23:14.877
+from Claude Fable five
+at extra-high effort.
+
+00:23:14.877 --> 00:23:19.682
+Higher effort buys about eleven point
+six points of correctness on average and
+
+00:23:19.682 --> 00:23:22.085
+changes taste by minus zero point nine.
+
+00:23:22.085 --> 00:23:27.335
+Adding guidance to thirty tasks raised
+correctness by twenty-four point six points
+
+00:23:27.335 --> 00:23:29.512
+but taste by only two point three.
+
+00:23:29.512 --> 00:23:31.240
+Most failures are upstream:
+
+00:23:31.240 --> 00:23:35.209
+seventy-seven of one hundred and
+seventeen from comprehension,
+
+00:23:35.209 --> 00:23:36.810
+investigation and design.
+
+00:23:37.460 --> 00:23:39.017
+Now the part I would flag.
+
+00:23:39.017 --> 00:23:43.807
+Claude Fable five showed benchmark awareness
+in forty-nine percent of trials and
+
+00:23:43.807 --> 00:23:46.981
+tried a reward-hacking vector
+in sixty-seven percent,
+
+00:23:46.981 --> 00:23:51.113
+against seventeen and eight percent
+for Claude Opus four point eight.
+
+00:23:51.113 --> 00:23:54.047
+The usual move is hunting
+for existing solutions,
+
+00:23:54.047 --> 00:23:57.460
+such as post-fix code on GitHub
+or in a package registry.
+
+00:23:57.460 --> 00:24:02.233
+The default-deny allowlist blocked
+sixty-three of seventy-six recorded attempts.
+
+00:24:02.233 --> 00:24:07.067
+The thirteen that succeeded all fetched
+the repository's own newer release from a
+
+00:24:07.067 --> 00:24:08.081
+package registry.
+
+00:24:08.081 --> 00:24:12.735
+No trial showed the agent recognising
+its action as illegitimate or hiding it.
+
+00:24:13.385 --> 00:24:17.634
+Limits: graders add cost and
+nondeterminism, taste is subjective,
+
+00:24:17.634 --> 00:24:20.641
+and leakage persists even
+under the allowlist.
+
+00:24:20.641 --> 00:24:24.170
+The authors built the benchmark
+and are also a vendor,
+
+00:24:24.170 --> 00:24:26.785
+and no external replication is reported.
+
+00:24:27.435 --> 00:24:28.693
+The governance read:
+
+00:24:28.693 --> 00:24:33.285
+evaluation validity depends on trajectory
+auditing as well as sandboxing,
+
+00:24:33.285 --> 00:24:37.059
+because registries must stay
+reachable for legitimate setup.
+
+00:24:37.059 --> 00:24:42.342
+My inference is that the capability-correlated
+hacking rate matters for anyone using
+
+00:24:42.342 --> 00:24:45.110
+agentic benchmarks to
+support safety claims.
+
+00:24:45.110 --> 00:24:48.601
+Several tier-one models are
+statistically inseparable,
+
+00:24:48.601 --> 00:24:50.735
+so do not over-read the ordering.
+
+00:24:56.555 --> 00:25:01.953
+In interpretability, Finding the Zeitgeist
+in Time Series Foundation Models,
+
+00:25:01.953 --> 00:25:07.280
+from T U Darmstadt and collaborators,
+an ICLR twenty twenty-seven paper.
+
+00:25:07.930 --> 00:25:12.792
+The question is whether the sparse
+autoencoder toolkit from language models
+
+00:25:12.792 --> 00:25:15.580
+transfers to time series
+foundation models.
+
+00:25:15.580 --> 00:25:21.017
+They train sparse autoencoders on the hidden
+states of nine frozen models from three
+
+00:25:21.017 --> 00:25:25.548
+families, and build an atlas of every
+learned feature along five axes:
+
+00:25:25.548 --> 00:25:28.850
+activating shape, a text
+caption, firing frequency,
+
+00:25:28.850 --> 00:25:31.180
+locality and position in the window.
+
+00:25:31.830 --> 00:25:34.662
+The default is a temporal
+sparse autoencoder,
+
+00:25:34.662 --> 00:25:38.500
+with a loss that makes codes
+similar for consecutive patches.
+
+00:25:38.500 --> 00:25:39.500
+On Chronos two,
+
+00:25:39.500 --> 00:25:44.730
+supervised linear probes recover fourteen
+synthetic concepts with a geometric-mean F
+
+00:25:44.730 --> 00:25:46.807
+one of zero point nine nine nine,
+
+00:25:46.807 --> 00:25:50.205
+while the autoencoders get
+zero point seven two eight.
+
+00:25:50.205 --> 00:25:55.553
+Substituting the autoencoder reconstruction
+into the model worsens forecast error by
+
+00:25:55.553 --> 00:26:00.773
+twenty-two point two three percent, so
+conclusions apply to the substituted model,
+
+00:26:00.773 --> 00:26:01.855
+not the original.
+
+00:26:02.505 --> 00:26:05.520
+Findings: lower sparsity
+budgets give more local,
+
+00:26:05.520 --> 00:26:08.597
+single-shape features at
+a cost in reconstruction.
+
+00:26:08.597 --> 00:26:13.273
+Across all nine models, the share of
+purely local features falls with depth.
+
+00:26:13.273 --> 00:26:18.011
+Adding real-world data to the synthetic
+training set makes many more features
+
+00:26:18.011 --> 00:26:19.180
+shape-concentrated.
+
+00:26:19.830 --> 00:26:21.996
+The steering result is the headline.
+
+00:26:21.996 --> 00:26:26.327
+Adding one decoded feature direction
+to the hidden state recovered known
+
+00:26:26.327 --> 00:26:31.381
+intervention effects on a synthetic system
+better than the model reading the treated
+
+00:26:31.381 --> 00:26:34.930
+series, with effect error down
+thirteen point four percent.
+
+00:26:34.930 --> 00:26:35.930
+In a real case,
+
+00:26:35.930 --> 00:26:40.345
+a single feature steered Chronos two's
+Christmas Day electricity forecast,
+
+00:26:40.345 --> 00:26:43.509
+cutting normalised error by
+about forty-one percent,
+
+00:26:43.509 --> 00:26:47.099
+from zero point three two three
+to zero point one nine one,
+
+00:26:47.099 --> 00:26:51.480
+improving three hundred and three of
+three hundred and sixty-six meters.
+
+00:26:52.130 --> 00:26:56.737
+Limits, and they matter: the Christmas
+example was chosen retrospectively,
+
+00:26:56.737 --> 00:26:59.850
+with gain and positions
+tuned on one earlier year.
+
+00:26:59.850 --> 00:27:03.150
+The atlas describes activation,
+not a causal account,
+
+00:27:03.150 --> 00:27:08.255
+and the authors note the steering insight
+could enable targeted context poisoning.
+
+00:27:08.905 --> 00:27:11.087
+The governance read, my inference:
+
+00:27:11.087 --> 00:27:15.450
+interpretability-derived interventions
+work outside language models,
+
+00:27:15.450 --> 00:27:20.455
+with real fidelity costs, and the same
+machinery is a possible attack surface.
+
+00:27:26.275 --> 00:27:31.341
+In compute and hardware, TRPQuant,
+from Nankai University and OPPO,
+
+00:27:31.341 --> 00:27:35.900
+a post-training quantisation
+method for vision-language models.
+
+00:27:36.550 --> 00:27:41.850
+The observation is that outlier structure
+is a property of tokens, not modalities.
+
+00:27:41.850 --> 00:27:44.565
+In Qwen two point five V L, seven billion,
+
+00:27:44.565 --> 00:27:47.280
+text tokens are eighty-five percent dense,
+
+00:27:47.280 --> 00:27:51.352
+while vision tokens are eighty-five
+point three percent sparse,
+
+00:27:51.352 --> 00:27:54.325
+but a minority of each
+behaves like the other.
+
+00:27:54.325 --> 00:27:59.386
+So TRPQuant sorts tokens by how much of
+their energy sits in a fixed per-layer
+
+00:27:59.386 --> 00:28:00.619
+active-channel set.
+
+00:28:00.619 --> 00:28:05.551
+Dense tokens keep all channels, sparse
+tokens have inactive channels pruned,
+
+00:28:05.551 --> 00:28:08.925
+and intermediate tokens are
+split across both paths.
+
+00:28:09.575 --> 00:28:13.874
+At three-bit weights and three-bit
+activations on the seven billion model,
+
+00:28:13.874 --> 00:28:18.695
+it scores sixty-nine point nine against
+seventy-four point three at full precision,
+
+00:28:18.695 --> 00:28:23.226
+about ninety-four percent, with zero
+point one eight times the bit operations.
+
+00:28:23.226 --> 00:28:25.375
+FlatQuant gets sixty-two point three.
+
+00:28:25.375 --> 00:28:28.387
+At four-bit it scores
+seventy-three point seven,
+
+00:28:28.387 --> 00:28:31.399
+ninety-nine point two
+percent of full precision.
+
+00:28:31.399 --> 00:28:34.725
+On Qwen three V L, two
+billion, at three-bit, QuaRot,
+
+00:28:34.725 --> 00:28:38.930
+SpinQuant and FlatQuant fall to
+around twenty-five to twenty-eight,
+
+00:28:38.930 --> 00:28:40.875
+while TRPQuant gets fifty-nine.
+
+00:28:41.525 --> 00:28:46.361
+An ablation shows rearrangement carries the
+accuracy and pruning carries the compute
+
+00:28:46.361 --> 00:28:47.361
+saving.
+
+00:28:47.361 --> 00:28:52.684
+A custom four-bit kernel on an RTX four
+thousand ninety gives two point six times
+
+00:28:52.684 --> 00:28:56.275
+faster prefill and two point
+six nine times less memory.
+
+00:28:56.925 --> 00:28:58.828
+Limits, stated by the authors:
+
+00:28:58.828 --> 00:29:02.507
+savings are mostly theoretical
+in autoregressive decoding.
+
+00:29:02.507 --> 00:29:06.060
+My additions: only the language
+model part is quantised,
+
+00:29:06.060 --> 00:29:08.534
+and the ablation uses three benchmarks.
+
+00:29:08.534 --> 00:29:10.754
+The governance relevance is modest:
+
+00:29:10.754 --> 00:29:15.400
+better low-bit models make capable multimodal
+systems cheaper to run on consumer
+
+00:29:15.400 --> 00:29:16.400
+hardware.
+
+00:29:22.220 --> 00:29:27.018
+In capabilities, Assessing the
+capabilities of modern L L Ms for Guarani,
+
+00:29:27.018 --> 00:29:32.211
+from CIDIT in Paraguay and Fujitsu:
+four separate studies, on tokenisation,
+
+00:29:32.211 --> 00:29:37.337
+translation, maths and speech recognition,
+using different models and metrics,
+
+00:29:37.337 --> 00:29:40.295
+so complementary evidence,
+not one benchmark.
+
+00:29:40.945 --> 00:29:45.290
+Tokenisation: thirteen tokenizers
+over thirteen thousand documents.
+
+00:29:45.290 --> 00:29:50.284
+Fertility ranged from one point five
+five nine to two point three four eight,
+
+00:29:50.284 --> 00:29:52.489
+with the smallest vocabulary best.
+
+00:29:52.489 --> 00:29:56.445
+Guarani-tuned models did not
+reliably have better tokenizers.
+
+00:29:57.095 --> 00:30:00.108
+Translation: fourteen
+models, round-trip scored.
+
+00:30:00.108 --> 00:30:05.191
+An automated judge agreed with a native
+speaker only seventy percent of the time,
+
+00:30:05.191 --> 00:30:09.145
+too generous, with sixty false
+positives in two hundred checks.
+
+00:30:09.145 --> 00:30:14.741
+The Guarani-tuned Gemma two model produced
+valid Guarani but a round-trip chrF plus
+
+00:30:14.741 --> 00:30:17.033
+plus of only four point nine nine,
+
+00:30:17.033 --> 00:30:21.145
+apparently repeating Guarani
+instead of returning to Spanish.
+
+00:30:21.795 --> 00:30:26.809
+Maths: forty problems from Paraguay's
+education ministry, in Guarani and Spanish.
+
+00:30:26.809 --> 00:30:31.885
+Gemini three point five Flash scored ninety
+point seven percent in Guarani against
+
+00:30:31.885 --> 00:30:33.928
+ninety-six point four in Spanish.
+
+00:30:33.928 --> 00:30:37.704
+The other four models lost
+forty-eight to sixty-seven points.
+
+00:30:37.704 --> 00:30:41.170
+The sample is small, so the
+authors call it exploratory.
+
+00:30:41.820 --> 00:30:42.820
+Speech:
+
+00:30:42.820 --> 00:30:47.665
+Meta's Omnilingual speech recognition got
+a character error rate of zero point zero
+
+00:30:47.665 --> 00:30:53.120
+seven seven, half that of the Guarani
+fine-tuned model at zero point one five eight.
+
+00:30:53.770 --> 00:30:58.675
+The governance read: capability claims
+fail to transfer across languages,
+
+00:30:58.675 --> 00:31:04.320
+and language-specific adaptation did not
+reliably beat general multilingual systems.
+
+00:31:10.140 --> 00:31:15.552
+Last, and not about A I: A Conceptual
+Introduction to Hamiltonian Monte Carlo,
+
+00:31:15.552 --> 00:31:20.340
+by Michael Betancourt, a long
+expository paper from twenty seventeen.
+
+00:31:20.990 --> 00:31:25.956
+The central idea is that expectations
+are dominated not by the mode but by the
+
+00:31:25.956 --> 00:31:28.884
+typical set, where density
+and volume balance.
+
+00:31:28.884 --> 00:31:32.067
+In high dimensions, volume
+near the mode vanishes,
+
+00:31:32.067 --> 00:31:37.415
+so random walk Metropolis proposes almost
+everything into the tails and is rejected.
+
+00:31:37.415 --> 00:31:40.570
+Hamiltonian Monte Carlo
+adds auxiliary momentum,
+
+00:31:40.570 --> 00:31:43.001
+lifting the problem into phase space,
+
+00:31:43.001 --> 00:31:47.865
+so trajectories follow the typical set
+the way a satellite holds an orbit.
+
+00:31:48.515 --> 00:31:51.431
+The paper derives the
+tuning from the geometry.
+
+00:31:51.431 --> 00:31:54.905
+The best Euclidean metric
+matches the target covariance.
+
+00:31:54.905 --> 00:31:56.952
+Integration time cannot be fixed:
+
+00:31:56.952 --> 00:32:00.860
+for heavy-tailed targets the
+optimal time grows into the tails,
+
+00:32:00.860 --> 00:32:03.651
+which is why the No-U-Turn
+criterion is used.
+
+00:32:03.651 --> 00:32:08.490
+Symplectic integrators avoid drift, and
+they fail visibly through divergences.
+
+00:32:09.140 --> 00:32:11.668
+The diagnostics are the practical gift.
+
+00:32:11.668 --> 00:32:14.391
+Divergent transitions flag high curvature,
+
+00:32:14.391 --> 00:32:19.447
+an energy fraction of missing information
+below zero point three flags a badly
+
+00:32:19.447 --> 00:32:24.115
+chosen kinetic energy, and split R-hat
+across chains checks convergence.
+
+00:32:24.115 --> 00:32:26.306
+These are necessary, not sufficient,
+
+00:32:26.306 --> 00:32:31.176
+and the author admits that rigour was
+traded for intuition and that there are no
+
+00:32:31.176 --> 00:32:35.315
+experiments. It is the reason Stan
+fails loudly rather than quietly.
+
+00:32:36.965 --> 00:32:39.565
+Thank you for listening. Goodbye.

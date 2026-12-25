@@ -478,5 +478,22 @@
     "transcript": "audio/ep095.transcript.html",
     "vtt": "audio/ep095.vtt",
     "cover": "covers/ep095.jpg"
+  },
+  {
+    "no": 96,
+    "guid": "ten-papers-dated-ep096",
+    "date": "2026-12-25",
+    "title": "Pruning awakens the jailbreak",
+    "summary": "Lead: Pruning Awakens the Jailbreak. Also: Senior SWE-bench; Adversarial Hiring.",
+    "file": "audio/ep096.mp3",
+    "bytes": 11854252,
+    "duration": "00:32:50",
+    "published": "2026-12-25T07:26:16Z",
+    "music": true,
+    "music_credit": "Music: \u201cTime to Think\u201d by Lee Rosevere, https://freemusicarchive.org/music/lee-rosevere/music-for-podcasts-serious/time-to-think/ licensed CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/); trimmed, faded and mixed with narration.",
+    "chapters": "audio/ep096.chapters.json",
+    "transcript": "audio/ep096.transcript.html",
+    "vtt": "audio/ep096.vtt",
+    "cover": "covers/ep096.jpg"
   }
 ]

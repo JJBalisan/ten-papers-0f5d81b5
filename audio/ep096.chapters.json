@@ -1,0 +1,49 @@
+{
+  "version": "1.2.0",
+  "chapters": [
+    {
+      "startTime": 0,
+      "title": "Introduction"
+    },
+    {
+      "startTime": 48.915,
+      "title": "Pruning-activated backdoors"
+    },
+    {
+      "startTime": 530.66,
+      "title": "Adversarial hiring"
+    },
+    {
+      "startTime": 750.13,
+      "title": "Bias in image generators"
+    },
+    {
+      "startTime": 938.3,
+      "title": "Best-of-N turning points"
+    },
+    {
+      "startTime": 1115.395,
+      "title": "Multilingual alignment"
+    },
+    {
+      "startTime": 1290.44,
+      "title": "Senior SWE-bench"
+    },
+    {
+      "startTime": 1491.385,
+      "title": "Time series interpretability"
+    },
+    {
+      "startTime": 1641.105,
+      "title": "Quantising vision-language models"
+    },
+    {
+      "startTime": 1757.05,
+      "title": "Guarani capabilities"
+    },
+    {
+      "startTime": 1864.97,
+      "title": "Hamiltonian Monte Carlo"
+    }
+  ]
+}
