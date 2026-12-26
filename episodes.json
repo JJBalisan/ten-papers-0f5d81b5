@@ -480,5 +480,22 @@
     "transcript": "audio/ep096.transcript.html",
     "vtt": "audio/ep096.vtt",
     "cover": "covers/ep096.jpg"
+  },
+  {
+    "no": 97,
+    "guid": "ten-papers-dated-ep097",
+    "date": "2026-12-26",
+    "title": "Audit starvation in agent oversight",
+    "summary": "Lead: Audit Starvation: When Budget-Constrained Oversight of LLM Agents Neglects Violation Types, and What Fixes It. Also: The LLM as Social Actor: Toward a Dyadic Psychology of Conversational AI; Fail or Foul: Evaluating Unsafe Goal-Seeking in LLM Agents When Legitimate Reward Acquisition Is Blocked.",
+    "file": "audio/ep097.mp3",
+    "bytes": 12378867,
+    "duration": "00:34:17",
+    "published": "2026-12-26T07:24:33Z",
+    "music": true,
+    "music_credit": "Music: \u201cTime to Think\u201d by Lee Rosevere, https://freemusicarchive.org/music/lee-rosevere/music-for-podcasts-serious/time-to-think/ licensed CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/); trimmed, faded and mixed with narration.",
+    "chapters": "audio/ep097.chapters.json",
+    "transcript": "audio/ep097.transcript.html",
+    "vtt": "audio/ep097.vtt",
+    "cover": "covers/ep097.jpg"
   }
 ]

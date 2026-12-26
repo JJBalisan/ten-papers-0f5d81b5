@@ -1,0 +1,49 @@
+{
+  "version": "1.2.0",
+  "chapters": [
+    {
+      "startTime": 0,
+      "title": "Introduction"
+    },
+    {
+      "startTime": 56.614,
+      "title": "Audit starvation"
+    },
+    {
+      "startTime": 646.885,
+      "title": "The LLM as social actor"
+    },
+    {
+      "startTime": 870.855,
+      "title": "Fail or Foul"
+    },
+    {
+      "startTime": 1105.325,
+      "title": "Jailbreak defence with QSPrompt"
+    },
+    {
+      "startTime": 1257.495,
+      "title": "Outcome rewards and permission checks"
+    },
+    {
+      "startTime": 1408.44,
+      "title": "Judge biases in decision models"
+    },
+    {
+      "startTime": 1548.96,
+      "title": "Probes and self-knowledge"
+    },
+    {
+      "startTime": 1694.68,
+      "title": "Strassen-like matrix multiplication"
+    },
+    {
+      "startTime": 1825.65,
+      "title": "Agentic project management"
+    },
+    {
+      "startTime": 1920.145,
+      "title": "Why Bayesian is called Bayesian"
+    }
+  ]
+}
